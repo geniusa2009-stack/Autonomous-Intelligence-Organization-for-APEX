@@ -1,0 +1,327 @@
+{
+  "verdict": "PASS",
+  "model": "qwen3-vl-4b-q4kxl",
+  "real_model": true,
+  "mode": "PRODUCTION_MODE",
+  "at": "2026-11-01T19:52:38",
+  "commit": "e14c610",
+  "scenarios": [
+    {
+      "scenario": "single_job",
+      "verdict": "PASS",
+      "done": 1,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 13.02,
+      "queue_delay_s": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "latency_s": {
+        "p50": 4.53,
+        "p95": 4.53
+      },
+      "model_s_p50": 3.06,
+      "render_s_p50": 1.47,
+      "min_available_gb": 11.24,
+      "server_peak_rss_gb": 7.31,
+      "cpu_avg_pct": 76.3,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 1,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "small_burst",
+      "verdict": "PASS",
+      "done": 5,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 16.64,
+      "queue_delay_s": {
+        "p50": 3.93,
+        "p95": 10.88
+      },
+      "latency_s": {
+        "p50": 7.14,
+        "p95": 7.5
+      },
+      "model_s_p50": 6.25,
+      "render_s_p50": 1.03,
+      "min_available_gb": 11.19,
+      "server_peak_rss_gb": 7.32,
+      "cpu_avg_pct": 95.8,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 5,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "concurrent_safe",
+      "verdict": "PASS",
+      "done": 6,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 16.78,
+      "queue_delay_s": {
+        "p50": 0.07,
+        "p95": 11.59
+      },
+      "latency_s": {
+        "p50": 9.83,
+        "p95": 11.55
+      },
+      "model_s_p50": 9.03,
+      "render_s_p50": 1.13,
+      "min_available_gb": 11.04,
+      "server_peak_rss_gb": 7.39,
+      "cpu_avg_pct": 96.0,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 6,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "queue_saturation",
+      "verdict": "PASS",
+      "done": 6,
+      "failed": 0,
+      "rejected_backpressure": 14,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 16.94,
+      "queue_delay_s": {
+        "p50": 4.06,
+        "p95": 14.38
+      },
+      "latency_s": {
+        "p50": 6.85,
+        "p95": 7.52
+      },
+      "model_s_p50": 5.81,
+      "render_s_p50": 1.06,
+      "min_available_gb": 10.96,
+      "server_peak_rss_gb": 7.45,
+      "cpu_avg_pct": 96.5,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 6,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "model_busy",
+      "verdict": "PASS",
+      "done": 4,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 17.61,
+      "queue_delay_s": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "latency_s": {
+        "p50": 10.42,
+        "p95": 13.57
+      },
+      "model_s_p50": 9.34,
+      "render_s_p50": 1.03,
+      "min_available_gb": 10.94,
+      "server_peak_rss_gb": 7.5,
+      "cpu_avg_pct": 95.5,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 4,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "renderer_busy",
+      "verdict": "PASS",
+      "done": 4,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 17.37,
+      "queue_delay_s": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "latency_s": {
+        "p50": 10.67,
+        "p95": 13.69
+      },
+      "model_s_p50": 9.42,
+      "render_s_p50": 1.16,
+      "min_available_gb": 10.82,
+      "server_peak_rss_gb": 7.54,
+      "cpu_avg_pct": 95.4,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 4,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "database_busy",
+      "verdict": "PASS",
+      "done": 3,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 17.63,
+      "queue_delay_s": {
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "latency_s": {
+        "p50": 8.21,
+        "p95": 10.14
+      },
+      "model_s_p50": 6.21,
+      "render_s_p50": 1.05,
+      "min_available_gb": 10.81,
+      "server_peak_rss_gb": 7.58,
+      "cpu_avg_pct": 95.3,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 3,
+        "DEFER": 0
+      },
+      "recovery_time_s": null,
+      "commit": "cb34d4a",
+      "notes": null
+    },
+    {
+      "scenario": "restart_recovery",
+      "verdict": "PASS",
+      "done": 5,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 16.83,
+      "queue_delay_s": {
+        "p50": 3.34,
+        "p95": 6.9
+      },
+      "latency_s": {
+        "p50": 3.5,
+        "p95": 3.56
+      },
+      "model_s_p50": 2.72,
+      "render_s_p50": 0.77,
+      "min_available_gb": 11.07,
+      "server_peak_rss_gb": 7.35,
+      "cpu_avg_pct": 82.9,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 3,
+        "DEFER": 0
+      },
+      "recovery_time_s": 10.8,
+      "commit": "cb34d4a",
+      "notes": "db_rows=5; duplicate_side_effects=0"
+    },
+    {
+      "scenario": "memory_pressure",
+      "verdict": "PASS",
+      "done": 4,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 13.93,
+      "queue_delay_s": {
+        "p50": 0.0,
+        "p95": 0.01
+      },
+      "latency_s": {
+        "p50": 16.23,
+        "p95": 17.04
+      },
+      "model_s_p50": 8.37,
+      "render_s_p50": 11.27,
+      "min_available_gb": 2.69,
+      "server_peak_rss_gb": 5.52,
+      "cpu_avg_pct": 72.9,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 4,
+        "DEFER": 63
+      },
+      "recovery_time_s": null,
+      "commit": "cbfb77d",
+      "notes": "ballast_gb=8.61"
+    },
+    {
+      "scenario": "server_crash",
+      "verdict": "PASS",
+      "done": 4,
+      "failed": 0,
+      "rejected_backpressure": 0,
+      "failure_rate": 0.0,
+      "throughput_jobs_per_min": 8.31,
+      "queue_delay_s": {
+        "p50": 17.74,
+        "p95": 21.74
+      },
+      "latency_s": {
+        "p50": 17.73,
+        "p95": 21.73
+      },
+      "model_s_p50": 15.69,
+      "render_s_p50": 1.59,
+      "min_available_gb": 11.08,
+      "server_peak_rss_gb": 7.31,
+      "cpu_avg_pct": 75.8,
+      "cpu_max_pct": 100.0,
+      "swap_peak_gb": 0.0,
+      "admissions": {
+        "ADMIT": 4,
+        "DEFER": 0
+      },
+      "recovery_time_s": 8.9,
+      "commit": "e14c610",
+      "notes": "server_killed=True; restarts=1; recovery_events=1"
+    }
+  ],
+  "provenance": {
+    "kind": "transcribed",
+    "transcribed_from": "MODEL_SERVER_RELIABILITY.md (section 'Production load test')",
+    "source_report_commit": "5438723",
+    "source_report_sha256": "71e32f8d0edad920b8d86d6e230e46180df0554d8d897423a5bb1ff7092dcd4a",
+    "why": "the original artifacts/bench/load_test/report.json was gitignored and was deleted when the container was rebuilt; the committed report above was generated from it at 17c6ca3. Values are parsed from that table, not re-measured. Replace this file by re-running `python -m apex_one.lab.load_test` on a machine with the model and then `apex-one reports`."
+  }
+}

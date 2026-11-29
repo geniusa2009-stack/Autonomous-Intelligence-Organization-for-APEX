@@ -57,7 +57,9 @@ A font without all three is treated as unlicensed and rejected. Fonts are embedd
 Copy this, then replace every `<...>`:
 
 ```yaml
-schema_version: 1
+schema_version: 1                # the only supported manifest version
+brand: APEX                      # optional; if given it must be exactly APEX
+package_version: "<your label>"  # optional, e.g. 2026.12; recorded at import
 approved_by: "<full name of the person who approves this brand>"
 approved_at: "<YYYY-MM-DD>"
 
@@ -107,12 +109,24 @@ The checksums prove that the files that arrive are exactly the ones you approved
 apex-one brand checksums brand/
 ```
 
-Paste its output (a `checksums:` block) at the end of `manifest.yaml`, replacing the empty `checksums:` line.
+Paste its output (a `checksums:` block) at the end of `manifest.yaml`, replacing the empty `checksums:` line. Re-run it
+after **any** file change.
+
+Templates for both files are in `docs/brand-intake/`: `manifest.example.yaml` and `usage_rules.example.md`.
+
+These are rejected until you replace them:
+- any `REPLACE_WITH_VERIFIED_VALUE` left in the manifest;
+- any `OWNER DECISION REQUIRED` or `EXAMPLE ONLY` left in the usage rules;
+- a key written twice in the manifest;
+- one file used for two roles;
+- a background that is not a palette colour;
+- file types outside .svg / font files / .txt .md .pdf.
 
 ## 7. Import and validate
 
 ```
-apex-one brand import brand/ --dry-run     # checks everything, installs nothing; lists every problem
+apex-one brand doctor brand/               # READY_FOR_IMPORT, or every problem grouped with its exact reason
+apex-one brand import brand/ --dry-run     # the same checks once more, nothing installed
 apex-one brand import brand/               # installs only if every check passes
 apex-one brand validate                    # VALID | INCOMPLETE | INVALID, with the exact reasons
 ```

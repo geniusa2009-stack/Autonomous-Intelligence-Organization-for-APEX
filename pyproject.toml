@@ -26,6 +26,7 @@ dependencies = [
   "pillow>=10",
   "numpy>=1.26",
   "playwright>=1.44",
+  "tinycss2>=1.2",          # page_compare CSS validity (model-written pages vs native)
 ]
 
 [project.optional-dependencies]
@@ -33,7 +34,8 @@ pdf-fallback = ["weasyprint>=62"]
 postgres = ["psycopg[binary]>=3.1", "pgvector>=0.2"]
 docling = ["docling>=2"]
 browser-agent = ["browser-use"]
-dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "lica-gdb==0.2.1"]   # lica-gdb: GraphicDesignBench provider tests
+bench = ["lica-gdb==0.2.1"]
 
 [project.scripts]
 apex-one = "apex_one.apps.cli.main:app"

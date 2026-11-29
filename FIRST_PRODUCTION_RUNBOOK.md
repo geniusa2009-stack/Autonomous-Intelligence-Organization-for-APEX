@@ -9,14 +9,16 @@ accepted (PRODUCTION_ACCEPTANCE.md).
 
 ## Step 1 — Install and validate the brand
 
-1. Assemble the folder exactly as described in **BRAND_PACKAGE_INTAKE.md**.
+1. Assemble the folder exactly as described in **BRAND_PACKAGE_INTAKE.md**. The templates and the checklist of
+   what to supply are in `docs/brand-intake/` (start with BRAND_HANDOFF_CHECKLIST.md).
 2. Generate the checksums and paste them into `manifest.yaml`:
    ```
    apex-one brand checksums brand/
    ```
 3. Run:
    ```
-   apex-one brand import brand/ --dry-run      # fix everything it lists
+   apex-one brand doctor brand/                # READY_FOR_IMPORT — otherwise fix each listed reason, repeat 2–3
+   apex-one brand import brand/ --dry-run
    apex-one brand import brand/
    apex-one brand validate                     # must print VALID
    ```

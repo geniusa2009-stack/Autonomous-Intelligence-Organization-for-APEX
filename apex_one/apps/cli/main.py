@@ -230,6 +230,21 @@ def brand_checksums(folder: Path):
     print(checksums_block(folder), end="")
 
 
+@brand_app.command("doctor")
+def brand_doctor(folder: Path):
+    """Preflight a brand package WITHOUT installing anything: the importer's own checks (dry run), grouped with exact
+    reasons. Prints READY_FOR_IMPORT (exit 0) or NOT_READY_FOR_IMPORT (exit 1)."""
+    from apex_one.release.assets import doctor
+
+    rep = doctor(folder)
+    print(rep["status"])
+    for head, probs in rep["groups"].items():
+        print(f"{head}:")
+        for x in probs:
+            print(f"  - {x}")
+    raise typer.Exit(0 if rep["status"] == "READY_FOR_IMPORT" else 1)
+
+
 @brand_app.command("validate")
 def brand_validate(as_json: bool = typer.Option(False, "--json")):
     """VALID / INCOMPLETE / INVALID for the installed APEX brand package (config/asset_contract.yaml).

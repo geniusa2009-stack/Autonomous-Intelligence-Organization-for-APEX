@@ -48,7 +48,8 @@ apex-one evidence check <pack>
 ```
 
 Fix every listed problem: missing file, wrong type (only .html/.htm/.pdf), an empty file, a missing URL, or a
-duplicate. A pack that uses test domains (`.invalid`, `.test`, `example.com`, ...) is reported as a TEST PACK. It
+duplicate. The check prints the SHA-256 of every saved file and of the whole pack. The run stores them in the job
+(`evidence_pack.json`), so the guide can always be traced to the exact bytes it was built from. A pack that uses test domains (`.invalid`, `.test`, `example.com`, ...) is reported as a TEST PACK. It
 never counts as a real opportunity.
 
 ## 4–8. Extract facts, Fact Lock, build the guide, deterministic QA

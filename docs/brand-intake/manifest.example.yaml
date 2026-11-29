@@ -1,0 +1,65 @@
+# ============================================================================================================
+#  EXAMPLE ONLY — NOT A MANIFEST. THIS FILE CAN NEVER BE IMPORTED.
+#  It lives in docs/brand-intake/ (not in a brand package), is named *.example.yaml (the importer only reads
+#  manifest.yaml), and every value you must supply is REPLACE_WITH_VERIFIED_VALUE, which the importer rejects.
+#
+#  To use it: copy it into your package folder as brand/manifest.yaml, replace EVERY REPLACE_WITH_VERIFIED_VALUE
+#  with the verified value, delete the comment lines you no longer need, then run `apex-one brand doctor brand/`.
+#  Field names below are exactly the ones the importer reads (apex_one/release/assets.py).
+# ============================================================================================================
+
+schema_version: 1                       # manifest format version; 1 is the only supported value
+brand: APEX                             # optional metadata; if present it must be exactly APEX
+package_version: REPLACE_WITH_VERIFIED_VALUE      # optional: your label for this brand release, e.g. 2026.12
+
+approved_by: REPLACE_WITH_VERIFIED_VALUE          # full name of the person who approves this brand package
+approved_at: REPLACE_WITH_VERIFIED_VALUE          # date of that approval, YYYY-MM-DD (quote it: "2026-12-01")
+
+# ---- logo and mascot roles -------------------------------------------------------------------------------
+# Only needed if your file names differ from the standard layout:
+#   logo/logo.svg   logo/logo-on-dark.svg   mascot/robot.svg   (logo/watermark.svg optional)
+# Each role needs its OWN file (the dark variant may not be the light logo).
+files:
+  logo: logo/logo.svg                   # REQUIRED role: main logo, transparent background, for light pages
+  logo_on_dark: logo/logo-on-dark.svg   # REQUIRED role: light-coloured variant for navy pages
+  robot: mascot/robot.svg               # REQUIRED role: the APEX robot / mascot signature
+  # watermark: logo/watermark.svg       # optional role
+
+# ---- colour tokens ---------------------------------------------------------------------------------------
+# Official colours, exactly #RRGGBB. The names on the left are free; logos may use ONLY these colours.
+# Candidate values exist in config/apex_brand.yaml (the current design genome) but are NOT confirmed APEX colours:
+#   navy_900 #0A1A33, navy_700 #13294B, navy_500 #24426E, silver_400 #A9B3C1, silver_200 #D5DBE3,
+#   silver_100 #ECEFF3, white #FFFFFF, ink #0B1424, signal #C8A75A, warning #B2452F
+palette:
+  navy_900: REPLACE_WITH_VERIFIED_VALUE
+  white: REPLACE_WITH_VERIFIED_VALUE
+  # <colour name>: "#RRGGBB"            # one line per official colour
+
+# ---- fonts -----------------------------------------------------------------------------------------------
+# role -> family name. Candidate families exist in the repository (IBM Plex Sans Arabic, Readex Pro, IBM Plex Mono)
+# but are NOT confirmed as the official APEX fonts.
+fonts:
+  display: REPLACE_WITH_VERIFIED_VALUE
+  arabic_text: REPLACE_WITH_VERIFIED_VALUE
+  # figures: REPLACE_WITH_VERIFIED_VALUE
+
+# family name -> font file inside the package (.woff2 / .woff / .ttf / .otf)
+font_files:
+  REPLACE_WITH_VERIFIED_VALUE: fonts/REPLACE_WITH_VERIFIED_VALUE
+
+# family name -> licence name + the licence text / receipt file (at least 200 bytes) in fonts/licences/
+font_licences:
+  REPLACE_WITH_VERIFIED_VALUE: {licence: REPLACE_WITH_VERIFIED_VALUE, evidence: fonts/licences/REPLACE_WITH_VERIFIED_VALUE}
+
+# ---- usage constraints (machine-applied) -----------------------------------------------------------------
+usage:
+  min_logo_width_px: REPLACE_WITH_VERIFIED_VALUE    # number > 0: never render the logo narrower
+  clear_space_ratio: REPLACE_WITH_VERIFIED_VALUE    # number in (0, 1]: empty margin as a fraction of logo height
+  allowed_backgrounds: [REPLACE_WITH_VERIFIED_VALUE] # palette names (above) the logo may sit on
+
+# ---- checksums -------------------------------------------------------------------------------------------
+# Never type these. When every file is in place, run:   apex-one brand checksums brand/
+# and paste its output here, replacing this whole block. Roles: logo, logo_on_dark, robot, (watermark),
+# font:<family>, licence:<family>, usage_rules.
+checksums:
+  logo: REPLACE_WITH_VERIFIED_VALUE

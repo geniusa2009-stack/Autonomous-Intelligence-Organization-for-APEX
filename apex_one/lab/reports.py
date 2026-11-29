@@ -385,6 +385,9 @@ def build_reports(repo: Path | None = None) -> dict[str, str]:
     for src in (bench / "server_reliability" / "resources.jsonl",):
         if src.exists():
             shutil.copy(src, evidence / f"server_{src.name}")
+    if (bench / "load_test" / "report.json").exists():   # acceptance evidence must survive a container rebuild
+        shutil.copy(bench / "load_test" / "report.json", evidence / "load_test_report.json")
+    (evidence / "REPORT_REGENERATION_PENDING.json").unlink(missing_ok=True)      # regenerated: nothing pending
     from apex_one.lab.blockers import (blockers_md, evaluate, human_actions_md, licence_review_md, maturity,
                                        update_current_state)
 

@@ -1,6 +1,6 @@
 # APEX ONE ULTRA — Progress log
 
-Last updated: 2026-11-03 (session 6: production closure)
+Last updated: 2026-11-29 (session 7: brand-intake readiness)
 
 **Overall maturity: ARCHITECTURE_COMPLETE + OFFLINE_PIPELINE_VALIDATED; LOCAL_MODEL_ROUTING_VALIDATED (evaluation
 scope); DESIGN_MODEL_VALIDATION and VISION_GATE PARTIAL; remote compute, real opportunity and production NOT
@@ -107,3 +107,19 @@ Test status: `.venv/bin/python -m pytest` → 230 passed, 0 failed (code identic
 | `apex-one local serve` | FIXED | now refused unless PRODUCTION_MODE admits the model beside a renderer |
 
 Test status: `.venv/bin/python -m pytest` → 248 passed, 0 failed (code identical to the final commit of 2026-11-03).
+
+## Session 7 — brand-intake readiness (2026-11-29)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Brand asset audit | DONE | docs/brand-intake/ASSET_INVENTORY.md: both SVGs are placeholders; 8 OFL fonts are technically fine but lack the full licence text; the palette is a design-genome candidate, not confirmed |
+| Intake workspace | DONE | docs/brand-intake/ (README, manifest.example.yaml, usage_rules.example.md, checklists); holds no importable asset |
+| `apex-one brand doctor` | DONE | runs the importer's own dry run; importer now also rejects duplicate keys, unsupported manifest version, template markers, one file serving two roles, unsupported file types, unknown backgrounds and unfinished usage rules |
+| Checksum workflow | VERIFIED | deterministic; generate → paste → doctor/dry-run pass → one changed byte fails → an unlisted file fails |
+| Approver preflight | VERIFIED | in a throwaway auth folder: token shown once, store holds hashes only (mode 600), revocation re-blocks the release check, ledger intact |
+| Pilot preflight | VERIFIED | test brand + test pack: release candidate → approval bound to the artifact hash → FINAL → release verify → export; a test pack never counts as real |
+| Bug: `evidence run` reported release_candidate = False at a real release candidate | FIXED | the flag reads the job status |
+| Bug: acceptance evidence lived only in gitignored artifacts | FIXED | probes fall back to committed docs/evidence; the load-test record is a labelled transcription of the committed report; `apex-one reports` now keeps a copy |
+| Reports | NOT regenerated (deliberate) | docs/evidence/REPORT_REGENERATION_PENDING.json |
+
+Test status: `.venv/bin/python -m pytest` → 264 passed, 0 failed (code identical to the final commit of 2026-11-29).

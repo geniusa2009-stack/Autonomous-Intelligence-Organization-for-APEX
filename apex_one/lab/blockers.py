@@ -49,6 +49,16 @@ def _bench() -> Path:
     return get_settings().artifacts_dir / "bench"
 
 
+def _evidence(name: str, live: Path) -> tuple[Any, str]:
+    """The live artifact when present, else its committed copy in docs/evidence (artifacts/bench is gitignored and is
+    lost when a container is rebuilt; acceptance must not depend on it). Returns (data, where it came from)."""
+    data = _load(live)
+    if data is not None:
+        return data, str(live)
+    committed = get_settings().home / "docs" / "evidence" / name
+    return _load(committed), f"docs/evidence/{name}"
+
+
 def _load(p: Path) -> Any:
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -101,11 +111,15 @@ def _test_pack_job(job: dict[str, Any]) -> bool:
 
 
 def probe_load_test_passed() -> tuple[bool, str]:
-    rep = _load(_bench() / "load_test" / "report.json")
+    rep, where = _evidence("load_test_report.json", _bench() / "load_test" / "report.json")
     if not rep:
-        return False, "no load-test report (artifacts/bench/load_test/report.json)"
-    return rep.get("verdict") == "PASS" and rep.get("real_model", False), \
-        f"load test {rep.get('verdict')} (model {rep.get('model')}, real model: {rep.get('real_model')})"
+        return False, "no load-test report (artifacts/bench/load_test/report.json or docs/evidence/load_test_report.json)"
+    scen = rep.get("scenarios") or []
+    ok = rep.get("verdict") == "PASS" and rep.get("real_model", False) and bool(scen) \
+        and all(x.get("verdict") == "PASS" for x in scen)
+    how = " — transcribed from the committed report" if (rep.get("provenance") or {}).get("kind") == "transcribed" else ""
+    return ok, (f"load test {rep.get('verdict')} ({sum(x.get('verdict') == 'PASS' for x in scen)}/{len(scen)} scenarios, "
+                f"model {rep.get('model')}, real model: {rep.get('real_model')}; {where}{how})")
 
 
 def probe_gemini_key_present() -> tuple[bool, str]:
@@ -144,7 +158,7 @@ def probe_gdb_full() -> tuple[bool, str]:
 
 
 def probe_large_models_admitted() -> tuple[bool, str]:
-    q = _load(_bench() / "queue_state.json") or {}
+    q = _evidence("queue_state.json", _bench() / "queue_state.json")[0] or {}
     blocked = sorted({k.split(":")[0] for k, v in (q.get("failed") or {}).items()
                       if str(v.get("info", "")).startswith("RESOURCE_BLOCKED")})
     return not blocked, f"RESOURCE_BLOCKED on this machine: {blocked}" if blocked else "none blocked"

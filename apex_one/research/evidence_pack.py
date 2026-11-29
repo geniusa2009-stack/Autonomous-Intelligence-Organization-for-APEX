@@ -174,7 +174,8 @@ def run(pack: Path, quality: str = "standard", seed: int = 20271) -> dict[str, A
                       "needs_human": sorted({c.slot for c in r.rd.state.claims if c.status.value == "NEEDS_HUMAN"}),
                       "citations_mapped": r.ws.exists("evidence.json"),
                       "guide_built": r.ws.exists("final.html"), "qa_report": r.ws.exists("quality_report.json"),
-                      "release_candidate": job.state == "RELEASE_CANDIDATE" and not job.blockers},
+                      # a release candidate waits at the human gate (state HUMAN_APPROVAL, status RELEASE_CANDIDATE)
+                      "release_candidate": job.status.value in ("RELEASE_CANDIDATE", "FINAL")},
            "counts_as_real_opportunity": not rep["test_pack"]}
     r.ws.write_json("evidence_pack_run.json", out)
     return out

@@ -1,6 +1,6 @@
 {
   "branch": "claude/charming-archimedes-2guzc9",
-  "updated": "2026-11-03",
+  "updated": "2026-11-29",
   "maturity": {
     "BRAND_ASSETS_VALIDATED": "NO",
     "AUTHORIZED_APPROVER_CONFIGURED": "NO",
@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "248 passed, 0 failed (full suite at the final commit of 2026-11-03)",
+  "last_test_result": "264 passed, 0 failed (full suite at the final commit of 2026-11-29)",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,
@@ -91,7 +91,8 @@
     "approve": "APEX_APPROVER_TOKEN=<token> apex-one approve <job> --artifact-sha256 <sha>",
     "export": "apex-one release export <job>",
     "verify": "apex-one release verify <job>",
-    "gemini (experimental)": "apex-one vision validate-gemini"
+    "gemini (experimental)": "apex-one vision validate-gemini",
+    "brand_doctor": "apex-one brand doctor <folder>"
   },
   "mode": "PRODUCTION_CLOSURE",
   "baseline": {
@@ -114,5 +115,7 @@
       "AUTHORIZED_APPROVER_CONFIGURED: NO — next: apex-one auth add-approver \"<full name>\"   (spec: APPROVER_SETUP.md)",
       "REAL_OPPORTUNITY_VALIDATED: NO — next: apex-one evidence init <pack>   (spec: REAL_OPPORTUNITY_PILOT.md)"
     ]
-  }
+  },
+  "brand_intake_workspace": "docs/brand-intake/ (templates only; never importable)",
+  "report_regeneration_pending": "docs/evidence/REPORT_REGENERATION_PENDING.json (artifacts absent in this container; no report content affected)"
 }

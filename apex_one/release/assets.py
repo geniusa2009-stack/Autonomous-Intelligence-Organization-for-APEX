@@ -63,8 +63,12 @@ def validate_assets(palette: list[str] | None = None) -> dict[str, Any]:
         if spec["kind"] == "svg":
             probs = validate_svg(p, palette, ph)
         else:
-            m = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
-            probs = [f"brand.yaml missing key {k}" for k in spec.get("required_keys", []) if k not in m]
+            try:
+                m = load_manifest(p)
+            except yaml.YAMLError as e:
+                m, probs = {}, [f"brand.yaml is not valid YAML: {e}"]
+            else:
+                probs = [f"brand.yaml missing key {k}" for k in spec.get("required_keys", []) if k not in m]
             if not probs:
                 probs = manifest_problems(m, installed_paths(m, adir))
         report["assets"][name] = {"status": "VALID" if not probs else
@@ -141,6 +145,34 @@ INSTALLED = {"logo": "logo.svg", "logo_on_dark": "logo-on-dark.svg", "robot": "r
 MIN_USAGE_RULES_CHARS, MIN_LICENCE_EVIDENCE_BYTES = 80, 200
 
 
+SUPPORTED_MANIFEST_VERSIONS = (1,)
+UNFINISHED_MARKER = "REPLACE_WITH_VERIFIED_VALUE"      # used only by docs/brand-intake/*.example.* templates
+UNFINISHED_RULES_MARKERS = ("OWNER DECISION REQUIRED", "EXAMPLE ONLY")   # docs/brand-intake/usage_rules.example.md
+PACKAGE_EXTENSIONS = {".svg", ".woff2", ".woff", ".ttf", ".otf", ".txt", ".md", ".pdf", ".yaml", ".yml"}
+
+
+class _StrictLoader(yaml.SafeLoader):
+    """safe_load, but a duplicate key is an error instead of silently keeping the last value."""
+
+
+def _no_duplicates(loader: yaml.SafeLoader, node: yaml.MappingNode, deep: bool = False) -> dict:
+    seen = set()
+    for k, _ in node.value:
+        key = loader.construct_object(k, deep=deep)
+        if key in seen:
+            raise yaml.constructor.ConstructorError(None, None, f"duplicate key {key!r}", k.start_mark)
+        seen.add(key)
+    return yaml.SafeLoader.construct_mapping(loader, node, deep)
+
+
+_StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _no_duplicates)
+
+
+def load_manifest(path: Path) -> dict[str, Any]:
+    """Parse a brand manifest strictly (duplicate keys rejected); raises yaml.YAMLError."""
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=_StrictLoader) or {}   # a SafeLoader subclass
+
+
 def _svg_dims(path: Path) -> tuple[float, float] | None:
     root = etree.fromstring(path.read_bytes(), parser=etree.XMLParser(resolve_entities=False, no_network=True))
     vb = root.get("viewBox")
@@ -191,8 +223,22 @@ def installed_paths(manifest: dict[str, Any], adir: Path) -> dict[str, Path]:
 
 
 def manifest_problems(manifest: dict[str, Any], files: dict[str, Path]) -> list[str]:
-    """Fonts (files + licence + licence evidence), usage constraints, usage rules and checksums of the manifest."""
+    """Manifest version, unfinished template markers, fonts (files + licence + licence evidence), usage constraints,
+    usage rules and checksums of the manifest."""
     probs = []
+    if manifest.get("schema_version") not in SUPPORTED_MANIFEST_VERSIONS:
+        probs.append(f"schema_version must be one of {SUPPORTED_MANIFEST_VERSIONS} "
+                     f"(got {manifest.get('schema_version')!r})")
+    if UNFINISHED_MARKER in json.dumps(manifest, ensure_ascii=False, default=str):
+        probs.append(f"manifest still contains {UNFINISHED_MARKER}: replace every template value with the verified one")
+    if "brand" in manifest and manifest["brand"] != "APEX":      # optional metadata: guards against a wrong package
+        probs.append(f"brand must be 'APEX' when given (got {manifest['brand']!r})")
+    if "package_version" in manifest and not str(manifest["package_version"]).strip():
+        probs.append("package_version, when given, must be a non-empty label (e.g. 2026.11)")
+    palette_names = set(manifest.get("palette") or {})
+    unknown_bg = [b for b in (manifest.get("usage") or {}).get("allowed_backgrounds") or [] if b not in palette_names]
+    if unknown_bg:
+        probs.append(f"usage.allowed_backgrounds names colours not in palette: {unknown_bg}")
     fams = set((manifest.get("fonts") or {}).values())
     font_files = manifest.get("font_files") or {}
     lic = manifest.get("font_licences") or {}
@@ -223,8 +269,12 @@ def manifest_problems(manifest: dict[str, Any], files: dict[str, Path]) -> list[
     if not u.get("allowed_backgrounds"):
         probs.append("usage.allowed_backgrounds must list at least one background")
     ur = files.get("usage_rules")
-    if ur is None or not ur.is_file() or len(ur.read_text(encoding="utf-8", errors="replace").strip()) < MIN_USAGE_RULES_CHARS:
+    rules = ur.read_text(encoding="utf-8", errors="replace") if ur is not None and ur.is_file() else ""
+    if len(rules.strip()) < MIN_USAGE_RULES_CHARS:
         probs.append(f"usage_rules.md missing or shorter than {MIN_USAGE_RULES_CHARS} characters")
+    left = [m for m in UNFINISHED_RULES_MARKERS if m in rules]
+    if left:
+        probs.append(f"usage_rules.md is still the template: it contains {left} — answer or delete every such line")
     sums = manifest.get("checksums") or {}
     for role, path in files.items():
         if not path.exists():
@@ -290,9 +340,11 @@ def import_brand(src: Path, dry_run: bool = False) -> dict[str, Any]:
     if man_path is None:
         return {**report, "problems": ["manifest missing: put manifest.yaml at the top of the package"]}
     try:
-        manifest = yaml.safe_load(man_path.read_text(encoding="utf-8")) or {}
+        manifest = load_manifest(man_path)
     except yaml.YAMLError as e:
         return {**report, "problems": [f"manifest is not valid YAML: {e}"]}
+    if not isinstance(manifest, dict):
+        return {**report, "problems": ["manifest must be a YAML mapping (key: value lines)"]}
     for k in contract["required"]["brand_manifest"]["required_keys"]:
         if not manifest.get(k):
             problems.append(f"manifest: missing {k}")
@@ -329,14 +381,28 @@ def import_brand(src: Path, dry_run: bool = False) -> dict[str, Any]:
                                   "problems": probs}
         problems += [f"{role}: {x}" for x in probs]
     problems += manifest_problems(manifest, paths)
+    by_file: dict[Path, list[str]] = {}
+    for role, p in paths.items():
+        if p.exists():
+            by_file.setdefault(p.resolve(), []).append(role)
+    problems += [f"one file serves several roles {roles}: each role needs its own file"
+                 for roles in by_file.values() if len(roles) > 1]
+    unsupported = sorted(str(p.relative_to(src)) for p in src.rglob("*")
+                         if p.is_file() and not any(x.startswith(".") for x in p.relative_to(src).parts)
+                         and p.suffix.lower() not in PACKAGE_EXTENSIONS)
+    problems += [f"unsupported file type {u} (logos/mascot: .svg; fonts: .woff2/.woff/.ttf/.otf; evidence: "
+                 ".txt/.md/.pdf)" for u in unsupported]
     listed = {p.resolve() for p in paths.values()} | {man_path.resolve()}
     unlisted = sorted(str(p.relative_to(src)) for p in src.rglob("*")
                       if p.is_file() and not any(part.startswith(".") for part in p.relative_to(src).parts)
-                      and p.resolve() not in listed and p.name.lower() not in ("readme.md", "readme.txt"))
+                      and p.resolve() not in listed and p.name.lower() not in ("readme.md", "readme.txt")
+                      and str(p.relative_to(src)) not in unsupported)
     problems += [f"unlisted file {u}: every file must be named in the manifest (or removed)" for u in unlisted]
     genome = yaml.safe_load((s.config_dir / "apex_brand.yaml").read_text(encoding="utf-8"))["invariants"]
     fonts = manifest.get("fonts") or {}
     report["fonts"] = {"roles": fonts, "files": manifest.get("font_files") or {}}
+    report["package"] = {"brand": manifest.get("brand"), "package_version": manifest.get("package_version"),
+                         "approved_by": manifest.get("approved_by"), "approved_at": manifest.get("approved_at")}
     report["palette_vs_genome"] = {"only_in_package": sorted(set(map(str.upper, pal_values)) -
                                                              {v.upper() for v in genome["palette"].values()}),
                                    "fonts_differ": {k: v for k, v in fonts.items()
@@ -395,9 +461,36 @@ def fingerprint_problems(adir: Path) -> list[str]:
 def checksums_block(src: Path) -> str:
     """The `checksums:` block for a package's manifest, computed from the files the manifest names (paste it in)."""
     man_path = next((src / n for n in MANIFEST_NAMES if (src / n).is_file()), None)
-    manifest = yaml.safe_load(man_path.read_text(encoding="utf-8")) or {} if man_path else {}
+    manifest = load_manifest(man_path) if man_path else {}
     lines = ["checksums:"]
     for role, p in package_paths(manifest, src).items():
         if p.is_file() and not _safe(src, p):
             lines.append(f"  {role!r}: {_sha(p)}" if ":" in role else f"  {role}: {_sha(p)}")
     return "\n".join(lines) + "\n"
+
+
+DOCTOR_GROUPS = (   # (heading, substrings that place a problem under it) — first match wins
+    ("manifest", ("manifest", "schema_version", "palette values", UNFINISHED_MARKER, "allowed_backgrounds", "usage.",
+                  "usage values")),
+    ("missing files", ("missing (required)", "file missing", "usage_rules.md")),
+    ("unsafe paths", ("outside the package", "symbolic link")),
+    ("unsupported or unlisted files", ("unsupported file type", "unlisted file")),
+    ("duplicate roles", ("several roles",)),
+    ("fonts and licences", ("font ", "unlicensed")),
+    ("checksums", ("checksum",)),
+    ("SVG logos and mascot", ("svg", "viewBox", "raster", "script", "palette", "PLACEHOLDER", "XML", "<svg>")),
+)
+
+
+def doctor(src: Path) -> dict[str, Any]:
+    """Non-mutating preflight: exactly the importer's checks (a dry run, nothing installed), grouped and worded for a
+    person preparing the package. READY_FOR_IMPORT only when the importer itself would accept the package."""
+    if not src.is_dir():
+        return {"status": "NOT_READY_FOR_IMPORT", "groups": {"package": [f"{src} is not a folder"]}}
+    rep = import_brand(src, dry_run=True)
+    groups: dict[str, list[str]] = {}
+    for prob in rep.get("problems") or []:
+        head = next((h for h, keys in DOCTOR_GROUPS if any(k.lower() in prob.lower() for k in keys)), "other")
+        groups.setdefault(head, []).append(prob)
+    return {"status": "NOT_READY_FOR_IMPORT" if rep.get("problems") else "READY_FOR_IMPORT", "groups": groups,
+            "checked": sorted(rep.get("checks") or {}), "installed": False}
