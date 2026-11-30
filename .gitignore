@@ -16,3 +16,5 @@ build/
 dist/
 .DS_Store
 outputs/
+# machine-local Claude Code settings (never committed)
+.claude/settings.local.json

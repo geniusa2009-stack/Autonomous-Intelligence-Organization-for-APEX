@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "description": "Registry of approved Claude Design references for the APEX Editorial Design System. One entry per supplied reference. Files under references/ are immutable once registered: never edit, re-export or overwrite them.",
+  "fields": {
+    "id": "short lowercase-hyphen id, unique (e.g. directory)",
+    "name": "human name of the design",
+    "folder": "references/NN-<id>/",
+    "project_archive": "path to the unchanged Claude Design project export (.zip)",
+    "project_archive_sha256": "sha256 of that file, recorded when registered",
+    "pdf": "path to the approved reference PDF",
+    "pdf_sha256": "sha256 of the PDF, recorded when registered",
+    "status": "approved | pending_approval | superseded",
+    "brand": "APEX (master brand only; APEX MUN references do not belong here)",
+    "notes": "free text: page families, known quirks"
+  },
+  "references": [],
+  "_example_DO_NOT_USE": {
+    "id": "directory",
+    "name": "Global Scholarships & Schools Directory",
+    "folder": "references/01-directory/",
+    "project_archive": "references/01-directory/project.zip",
+    "project_archive_sha256": "",
+    "pdf": "references/01-directory/reference.pdf",
+    "pdf_sha256": "",
+    "status": "approved",
+    "brand": "APEX",
+    "notes": "EXAMPLE ONLY — not a supplied reference. Copy this shape into `references` when the real files are present."
+  }
+}
