@@ -20,6 +20,7 @@ from apex_one.document.editorial.modes import ProductionBrandUnavailable, Render
 from apex_one.document.editorial.tokens import load_tokens
 
 GEOMETRY_JS = (Path(__file__).parent / "geometry.js").read_text(encoding="utf-8")
+STYLE_AUDIT_JS = (Path(__file__).parent / "style_audit.js").read_text(encoding="utf-8")
 DIRECTORY_FONT_KEYS = ("latin-400", "latin-700")    # the Directory is English only: no Arabic face is loaded
 
 
@@ -37,6 +38,9 @@ class EditorialRender:
     geometry: dict[str, Any] = field(default_factory=dict)
     fonts_loaded: list[str] = field(default_factory=list)
     blocked_requests: list[str] = field(default_factory=list)
+    # every font that actually rendered glyphs, from Chromium itself: {family: {"custom": bool, "glyphs": int}}
+    rendered_fonts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    style_audit: list[dict[str, Any]] = field(default_factory=list)   # computed styles per page (editorial QA draft)
 
 
 def reference_font_faces(dir_name: str = "fonts") -> str:
@@ -120,12 +124,35 @@ def render_html_to_pdf(html_path: Path, pdf_path: Path, profile: PageProfile, *,
                 raise FontLoadError(f"images failed to load: {faces['badImages']}")
             res.fonts_loaded = [f"{f['family']}:{f['weight']}" for f in faces["faces"]]
             res.geometry = page.evaluate(GEOMETRY_JS)
+            res.rendered_fonts = _rendered_fonts(page)
+            res.style_audit = page.evaluate(STYLE_AUDIT_JS)
             page.pdf(path=str(pdf_path), format=profile.playwright_format, print_background=True,
-                     prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
+                     prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
+                     tagged=True)   # the approved reference PDFs are tagged (StructTreeRoot): same structure
         finally:
             browser.close()
     stamp_pdf(pdf_path, mode)
     return res
+
+
+def _rendered_fonts(page) -> dict[str, dict[str, Any]]:
+    """Ask Chromium which platform fonts drew the glyphs of every element on the pages (CSS.getPlatformFontsForNode).
+    A system fallback face would appear here even when the declared faces all loaded."""
+    cdp = page.context.new_cdp_session(page)
+    try:
+        cdp.send("DOM.enable")
+        cdp.send("CSS.enable")
+        root = cdp.send("DOM.getDocument", {"depth": -1})["root"]["nodeId"]
+        ids = cdp.send("DOM.querySelectorAll", {"nodeId": root, "selector": ".page, .page *"})["nodeIds"]
+        out: dict[str, dict[str, Any]] = {}
+        for nid in ids:
+            for f in cdp.send("CSS.getPlatformFontsForNode", {"nodeId": nid}).get("fonts", []):
+                rec = out.setdefault(f["familyName"], {"custom": f.get("isCustomFont", False), "glyphs": 0})
+                rec["glyphs"] += f.get("glyphCount", 0)
+                rec["custom"] = rec["custom"] and f.get("isCustomFont", False)
+        return out
+    finally:
+        cdp.detach()
 
 
 def render_reference_directory(out_dir: Path, *, profile_id: str = "A4", method: str = "zoom") -> EditorialRender:
@@ -135,5 +162,35 @@ def render_reference_directory(out_dir: Path, *, profile_id: str = "A4", method:
     res = render_html_to_pdf(html, out_dir / "directory.pdf", profile, method=method, mode=RenderMode.REFERENCE)
     (out_dir / "render_mode.json").write_text(json.dumps({"mode": res.mode.value, "profile": profile.id,
                                                           "method": method}), encoding="utf-8")
+    (out_dir / "geometry.json").write_text(json.dumps(res.geometry, indent=1), encoding="utf-8")
+    return res
+
+
+GUIDE_FONT_KEYS = ("latin-400", "latin-700", "arabic")   # template-engine guides: DejaVu Sans + Noto Naskh Arabic
+
+
+def build_guide_html(name: str, out_dir: Path, *, profile: PageProfile, mode: RenderMode,
+                     doc: dict[str, Any] | None = None) -> Path:
+    from apex_one.document.editorial.guide_document import compose_guide, load_guide
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if mode != RenderMode.REFERENCE:
+        _production_assets()                     # raises: no production brand assets / typography yet
+    (out_dir / "assets").mkdir(parents=True, exist_ok=True)
+    (out_dir / "assets" / "reference-logo.png").write_bytes(ra.logo_png())
+    ra.install_fonts(out_dir / "fonts", GUIDE_FONT_KEYS)
+    html = compose_guide(doc or load_guide(name), load_tokens(), profile, mode=mode, logo_src="assets/reference-logo.png")
+    path = out_dir / f"{name}.html"
+    path.write_text(html, encoding="utf-8")
+    return path
+
+
+def render_reference_guide(name: str, out_dir: Path, *, profile_id: str = "LETTER") -> EditorialRender:
+    """Reproduce an approved template-engine guide (REFERENCE mode: never releasable)."""
+    profile = get_profile(profile_id)
+    html = build_guide_html(name, out_dir, profile=profile, mode=RenderMode.REFERENCE)
+    res = render_html_to_pdf(html, out_dir / f"{name}.pdf", profile, method="zoom", mode=RenderMode.REFERENCE)
+    (out_dir / "render_mode.json").write_text(json.dumps({"mode": res.mode.value, "profile": profile.id,
+                                                          "method": "zoom", "document": name}), encoding="utf-8")
     (out_dir / "geometry.json").write_text(json.dumps(res.geometry, indent=1), encoding="utf-8")
     return res

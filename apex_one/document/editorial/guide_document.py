@@ -1,0 +1,93 @@
+"""Template-engine guides (Skills Guide F2 now; Opportunity Spotlight F1 next): structured pages → one HTML document.
+
+Pipeline (all at compile time, deterministic): blocks → page bodies → engine chrome (watermark, cover logo / running
+header, page number, footer + robot) → RTL bidi isolation → stylesheet for the requested page profile.
+Pages are fixed: one `section.page` per printed sheet, never re-flowed by the browser."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from html import escape
+from pathlib import Path
+from typing import Any
+
+import yaml
+from bs4 import BeautifulSoup
+
+from apex_one.document.editorial import reference_assets as ra
+from apex_one.document.editorial.bidi import isolate_rtl_bodies
+from apex_one.document.editorial.engine_chrome import EngineChromeConfig, apply_engine_chrome
+from apex_one.document.editorial.guide_blocks import render_block
+from apex_one.document.editorial.modes import RenderMode, html_marker
+from apex_one.document.editorial.tokens import EditorialTokens
+from apex_one.document.page_profiles import PageProfile
+
+PKG = Path(__file__).parent
+CONTENT_DIR = PKG / "content"
+STYLES_DIR = PKG / "styles"
+PAGE_VARIANTS = ("cover-page", "content-page", "full-visual-page")
+# Reference typography for template-engine guides: the engine's own family names, loaded from the pinned files.
+GUIDE_FONT_FACES = (("DejaVu Sans", "400", "latin-400"), ("DejaVu Sans", "700", "latin-700"),
+                    ("Noto Naskh Arabic", "400 700", "arabic"))
+
+
+@lru_cache(maxsize=4)
+def load_guide(name: str) -> dict[str, Any]:
+    doc = yaml.safe_load((CONTENT_DIR / f"{name}.yaml").read_text(encoding="utf-8"))
+    validate_guide(doc)
+    return doc
+
+
+def validate_guide(doc: dict[str, Any]) -> None:
+    if doc.get("schema_version") != 1 or not doc.get("pages"):
+        raise ValueError("guide content: schema_version 1 and at least one page required")
+    for i, p in enumerate(doc["pages"], 1):
+        if p.get("variant") not in PAGE_VARIANTS:
+            raise ValueError(f"page {i}: unknown variant {p.get('variant')!r}")
+        if not p.get("blocks"):
+            raise ValueError(f"page {i}: no blocks")
+
+
+def guide_font_faces(font_dir: str = "fonts") -> str:
+    return "\n".join(
+        f"@font-face{{font-family:\"{fam}\";src:url(\"{font_dir}/{ra.REFERENCE_FONTS[key].filename}\") "
+        f"format(\"truetype\");font-weight:{w};font-style:normal;font-display:block}}"
+        for fam, w, key in GUIDE_FONT_FACES)
+
+
+def profile_css(profile: PageProfile) -> str:
+    """The engine is designed on the 816 x 1056 Letter canvas. Other profiles change the canvas height and print it
+    at the profile scale (CSS zoom, chosen by the page-profile spike); Letter needs no override."""
+    if profile.id == "LETTER":
+        return ""
+    w, h = profile.design_canvas_px
+    return (f"\n/* page profile {profile.id}: {w}x{h} design canvas printed at {profile.render_scale:g} */\n"
+            f":root{{--page-w:{w}px;--page-h:{h}px}}\n.page{{zoom:{profile.render_scale:g}}}\n"
+            f"@page{{size:{profile.css_page_size};margin:0}}\n@media print{{@page{{size:{profile.css_page_size};margin:0}}}}\n")
+
+
+def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PageProfile, *, mode: RenderMode,
+                  logo_src: str, family_css: str = "skills_guide.css") -> str:
+    meta = doc["document"]
+    sections = []
+    for p in doc["pages"]:
+        body = "".join(render_block(b) for b in p["blocks"])
+        dir_attr = f' dir="{escape(p["dir"])}"' if p.get("dir") else ""
+        sections.append(f'<section class="page {p["variant"]}" data-label="{escape(p["label"])}"{dir_attr}>'
+                        f'<div class="page-body" data-ed-body>{body}</div></section>')
+    css = (guide_font_faces() + "\n" + (STYLES_DIR / "engine.css").read_text(encoding="utf-8") + "\n" +
+           (STYLES_DIR / family_css).read_text(encoding="utf-8") + profile_css(profile))
+    html = (f'<!DOCTYPE html><html lang="{escape(meta.get("lang", "ar"))}"><head><meta charset="utf-8">'
+            f'{html_marker(mode)}<meta name="apex-page-profile" content="{profile.id}">'
+            f'<meta name="apex-scaling" content="zoom"><title>{escape(meta["title"])}</title>'
+            f'<style>{css}</style></head><body><main class="apex-doc">{"".join(sections)}</main></body></html>')
+    soup = BeautifulSoup(html, "html.parser")
+    cfg = EngineChromeConfig(program_name=meta["program_name"], running_header=meta.get("running_header", ""),
+                             logo_src=logo_src, default_dir=meta.get("dir", "rtl"))
+    apply_engine_chrome(soup, cfg, tokens, ra.robot_svg if mode == RenderMode.REFERENCE else _no_robot)
+    html, _ = isolate_rtl_bodies(str(soup))
+    return html
+
+
+def _no_robot(uid: str) -> str:
+    raise RuntimeError("production robot asset unavailable")

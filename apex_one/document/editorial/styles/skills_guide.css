@@ -1,0 +1,65 @@
+/* Skills Guide (F2) component styles: verbatim from the approved STAR Method Guide
+   (documents/star-method/STAR Method Guide.html, sha256 4cad45923be413d9327d68c1d465770dcd697568f8a842d3e5793f57068f68f0). */
+/* STAR-guide editorial pieces — APEX tokens only */
+.b-num{font-family:var(--font-latin);font-weight:700;line-height:.95;direction:ltr;unicode-bidi:isolate;letter-spacing:-.02em;background-image:var(--grad-silver-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-num--navy{background:none;color:var(--text-title)}
+.b-num--light{background-image:var(--grad-silver-text)}
+.b-statement{font-size:30px;line-height:1.6;font-weight:700;color:var(--text-title);text-wrap:balance}
+.b-lead{font-size:18px;line-height:1.85;font-weight:700;color:var(--text-title)}
+.b-rows{border-top:1px solid var(--border-color)}
+.b-row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid var(--border-color)}
+.b-row__n{font-family:var(--font-latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--apex-silver);direction:ltr;text-align:right}
+.b-row__t{font-size:17px;font-weight:700;color:var(--text-title);line-height:1.6}
+.b-struck{color:var(--text-secondary);text-decoration:line-through;text-decoration-color:var(--apex-silver-mid);text-decoration-thickness:1.5px}
+.b-panel{position:relative;overflow:hidden;border-radius:var(--card-radius);background:var(--grad-navy-deep);color:var(--text-on-navy)}
+.b-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid-on-navy) 1px,transparent 1px),linear-gradient(90deg,var(--grid-on-navy) 1px,transparent 1px);background-size:16px 16px}
+.b-panel>*{position:relative}
+.b-panel .kicker,.b-panel .micro{color:var(--apex-silver)}
+.b-vrule{width:1px;background:var(--grad-silver-rule)}
+.b-split{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:26px}
+.b-hair{height:1px;background:var(--grad-silver-rule)}
+.b-en-quote{font-family:var(--font-latin);direction:ltr;text-align:left;font-size:17px;line-height:1.6;color:var(--text-title);font-weight:700}
+.b-cell{padding:16px 18px;background:var(--apex-white)}
+.b-rail{position:relative;display:flex;flex-direction:column}
+.b-rail::before{content:"";position:absolute;top:22px;bottom:22px;inset-inline-start:21px;width:2px;background:var(--grad-silver-rule)}
+.b-rail__dot{flex:none;width:44px;height:44px;border-radius:50%;background:var(--apex-navy);color:var(--text-on-navy);display:flex;align-items:center;justify-content:center;font-family:var(--font-latin);font-size:12px;font-weight:700;letter-spacing:.06em;position:relative}
+.page[dir="rtl"] .micro.ar{font-family:var(--font-arabic);letter-spacing:0;font-size:13px;direction:rtl}
+.chip{font-family:var(--font-latin)}
+.chip.ar{font-family:var(--font-arabic)}
+.checklist__text{flex:1}
+.nw{white-space:nowrap}
+/* STAR letter system */
+.s-key{display:flex;align-items:center;gap:14px}
+.s-tile{flex:none;width:52px;height:52px;border-radius:var(--card-radius);background:var(--grad-navy-deep);display:flex;align-items:center;justify-content:center;font-family:var(--font-latin);font-size:26px;font-weight:700;direction:ltr}
+.s-tile>span{background-image:var(--grad-silver-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-tile--r{background:none;background-image:var(--grad-silver-fill);border:1px solid var(--apex-silver);box-sizing:border-box}
+.s-tile--r>span{background:none;color:var(--text-title)}
+.s-tile--sm{width:36px;height:36px;font-size:17px}
+.s-tile--lg{width:72px;height:72px;font-size:38px}
+.s-word{font-family:var(--font-latin);font-size:22px;font-weight:700;color:var(--text-title);direction:ltr;unicode-bidi:isolate}
+.s-q{font-size:15px;color:var(--text-secondary)}
+/* examples */
+.s-ex{padding:18px 22px;border-radius:var(--card-radius);break-inside:avoid}
+.s-ex--weak{border:1px dashed var(--border-dashed)}
+.s-ex--strong{border:1px solid var(--border-color);border-top:2px solid var(--apex-navy);background:var(--apex-white)}
+.s-ex--muted{background:var(--apex-light-gray);border:1px solid var(--border-color)}
+.s-ex__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.s-ex__tag{font-family:var(--font-latin);font-size:var(--fs-micro);font-weight:700;letter-spacing:var(--track-micro);color:var(--text-secondary);direction:ltr}
+.s-ex--strong .s-ex__tag{color:var(--text-title)}
+.s-ex__gloss{font-size:12.5px;color:var(--text-secondary)}
+.s-say{margin:0;font-size:16px;line-height:1.95;color:var(--text-primary);text-wrap:pretty}
+.s-ex--weak .s-say{color:var(--text-secondary)}
+.s-ex--strong .s-say{color:var(--text-title)}
+.s-why{margin-top:12px;padding-top:10px;border-top:1px solid var(--border-color);font-size:14.5px;line-height:1.85;color:var(--text-primary)}
+.s-why b{color:var(--text-title)}
+/* worksheet */
+.s-lines{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--border-color) 31px 32px)}
+.s-wq{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;break-inside:avoid}
+.s-wq__n{font-family:var(--font-latin);font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--apex-silver);direction:ltr;text-align:right;padding-top:5px}
+.s-wq__t{font-size:16px;font-weight:700;color:var(--text-title);line-height:1.6}
+.s-cell-label{font-family:var(--font-latin);font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--text-secondary)}
+/* interview timing */
+.s-bar{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:16px}
+.s-bar__track{height:34px;border-radius:2px;background:var(--apex-light-gray);position:relative;overflow:hidden}
+.s-bar__fill{position:absolute;top:0;bottom:0;inset-inline-start:0;background:var(--grad-navy-bar);display:flex;align-items:center;padding-inline-start:12px;color:var(--text-on-navy);font-size:13.5px;font-weight:700;white-space:nowrap}
+.s-bar__fill--silver{background:none;background-image:var(--grad-silver-fill);color:var(--text-title)}

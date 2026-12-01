@@ -271,6 +271,45 @@ sections at scale 1).
 - The legacy regression was verified before and after.
 **Current status:** adopted; implemented for the Directory spike.
 
+**Decision:** ADOPTED. Template-engine guides (STAR, then the Opportunity Spotlights) are compiled ahead of time.
+- The engine's runtime JavaScript (page chrome, numbering, bidi isolation) is ported to Python
+  (`engine_chrome.py`, `bidi.py`).
+- The approved engine stylesheet is used verbatim, minus its `@font-face` rules.
+- Content lives in structured YAML blocks, with layout overrides kept in a separate `layout` field.
+**Evidence:**
+- STAR Letter is reproduced with 0 differing pixels at 150 and 300 dpi.
+- At 72 dpi one page differs: 105 pixels on page 38, a Skia m152 vs m159 rasterisation difference.
+- Compiled bidi equals the engine's own JS on all 38 pages.
+**Why:**
+- The output is deterministic and inspectable HTML, and no reference JS runs at render time.
+- The same engine serves the remaining template-engine references.
+**Alternatives considered:** running the reference `apex-document.js` at render time.
+**Why rejected:** it would execute reference implementation code in production rendering, and the DOM would no longer
+be final before QA.
+**Current status:** adopted for STAR (Letter + A4).
+
+**Decision:** ADOPTED. Components are extracted only where a pattern repeats.
+- Typed blocks must render DOM-equivalent markup (enforced by the migration and by
+  `test_star_content_reproduces_every_approved_page_body_exactly`).
+- One-off compositions stay verbatim `markup` leaves: 53 of 572 STAR blocks.
+- They are converted when a second template (Opportunity Spotlight) proves reuse.
+**Current status:** adopted.
+
+**Decision:** ADOPTED. Editorial PDFs are printed tagged (`page.pdf(tagged=True)`).
+**Evidence:** both approved reference PDFs are tagged (StructTreeRoot and marked content). The Directory and STAR stay
+pixel-identical with tagging.
+**Why:** it matches the approved PDF structure and improves accessibility.
+**Current status:** adopted for editorial renders. Legacy rendering is unchanged.
+
+**Decision:** PROPOSED (draft, inactive). Editorial QA profile (`config/editorial_qa_profile.yaml`,
+`docs/design-system/EDITORIAL_QA_PROFILE.md`).
+- Gradients are allowed with editorial-family stops.
+- Up to 16 cards per page.
+- Corner radius at most 4 px, no shadows, body text at least 14 px.
+- Page integrity and font audit.
+- The legacy brand QA is unchanged.
+**Current status:** awaiting owner review; not wired into the pipeline.
+
 ---
 
 ## Owner proposals: status after the local session

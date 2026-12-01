@@ -146,6 +146,20 @@ blockers. The tests cover the shared guard (`render_mode_problems`), FINAL (`app
 `export_final`, but no full job is driven to approval with a reference artifact.
 **Status:** open (low). Add an end-to-end test when editorial output enters the job pipeline.
 
+## 22. STAR page 38 differs at 72 dpi only (rendering engine)
+**Evidence:** 105 pixels (0.0217 %; max 96/255) on the gradient-masked closing headline. Text, glyph procedures,
+images and vector paths are identical, and the difference persists with tagged output. 150 and 300 dpi show 0.
+**Classification:** rendering-engine difference: Skia m152 (reference) vs m159.
+**Status:** recorded; within the fixed regression tolerance (0.05 % at 100 dpi).
+
+## 23. STAR A4 has no approved reference
+**Current behavior:** the A4 PDF passes geometry, overflow and draft-profile QA, but is not pixel-matched.
+**Status:** open: human visual review of `artifacts/lab/editorial-star/a4/star_method_guide.pdf`.
+
+## 24. 53 STAR blocks remain verbatim markup leaves
+**Evidence:** `coverage()` reports 519 of 572 typed (90.7 %).
+**Status:** by design until Opportunity Spotlight proves reuse.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

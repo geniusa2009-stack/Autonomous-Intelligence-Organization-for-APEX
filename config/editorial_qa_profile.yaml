@@ -1,0 +1,40 @@
+# Editorial QA profile: DRAFT for owner review (2026-12-01). NOT ACTIVE.
+# Evidence: the approved Directory and STAR references (docs/design-system/STAR_REPRODUCTION.md). The legacy brand QA
+# (config/apex_brand.yaml `forbidden`, apex_one/qa/brand) rejects every approved editorial reference: it treats any
+# gradient as critical and allows at most 2 card-like boxes per page. This profile replaces those two rules for
+# editorial templates only; the legacy rules stay in force for legacy output and are not modified.
+schema_version: 1
+status: draft
+active: false                       # activation is a deliberate owner decision; nothing in the pipeline reads this yet
+applies_to: [directory, skills-guide, opportunity-spotlight]
+
+rules:
+  colors:
+    severity: critical
+    rule: "every text, fill and border colour is in the navy / blue-grey / silver / white families"
+    forbidden: ["#C8A75A", "#B2452F"]       # legacy gold signal and red warning
+  gradients:
+    severity: critical
+    rule: "gradients are allowed (approved references use them on bars, panels, chips, numerals, rules);
+           every stop must be an editorial-family colour (no warm or saturated hues)"
+  corner_radius:
+    severity: major
+    max_px: 4
+    circles_allowed: true            # numbered dots and the dome: radius >= half the box
+  box_shadow:
+    severity: major
+    max_per_page: 0
+  body_text:
+    severity: critical
+    min_px: 14                       # engine rule: body text never below 14 px; add a page instead
+  card_density:
+    severity: minor
+    max_cards_per_page: 16           # measured max on approved STAR pages is 10 (checklists, mistakes, examples)
+    note: "dense structured pages (checklists, worksheets, comparison blocks, tables) are legitimate"
+  page_integrity:
+    severity: critical
+    rule: "one footer and one robot per page, inside the page; no overflow beyond the page body except into
+           overflow-clipping containers; declared reference/brand faces only (Chromium rendered-font audit)"
+  raster:
+    severity: critical
+    rule: "no full-page raster images; the page stays vector"

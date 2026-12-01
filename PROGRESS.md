@@ -150,3 +150,16 @@ Test status: `.venv/bin/python -m pytest` → 267 passed, 3 failed, 1 skipped of
 | Reference vs production separation | DONE | reference output stamped; refused at RC / approve / FINAL / export; production refuses without a VALID brand |
 
 Test status: `.venv/bin/python -m pytest` → 290 passed, 3 failed, 1 skipped of 294 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 8c: STAR Method Guide, Letter reproduction and A4 reflow (2026-12-01)
+
+| Item | Status | Evidence |
+|---|---|---|
+| STAR Letter reproduction (38 pages) | VERIFIED | 0 differing pixels at 150/300 dpi; page 38 at 72 dpi 0.0217 % (rendering engine); text, glyphs, images, paths identical |
+| Compile-time engine chrome + bidi | DONE | equals the engine JS on all 38 pages |
+| Components (repeat-driven) | DONE | 519/572 blocks typed (90.7 %) |
+| Fonts / Type3 | VERIFIED | reference faces only (Chromium audit); Type3 glyphs identical; Arabic extraction identical |
+| STAR A4 reflow | DONE (human review pending) | 38 pages, no overflow, 38 footers/robots/page numbers |
+| Editorial QA profile | DRAFT (inactive) | config/editorial_qa_profile.yaml; 0 issues on Directory and STAR |
+
+Test status: `.venv/bin/python -m pytest` → 312 passed, 4 failed, 1 skipped of 317 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).

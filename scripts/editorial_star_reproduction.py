@@ -1,0 +1,59 @@
+"""STAR Method Guide: Letter reproduction (compared with the approved PDF at 72/150/300 dpi) and the A4 reflow
+(no approved A4 PDF exists: geometry/overflow QA only, for human review). Writes PDFs, per-page rasters, diff images
+and metrics JSON. Never writes a baseline.
+
+usage: .venv/bin/python scripts/editorial_star_reproduction.py [out_dir]   (default artifacts/lab/editorial-star)"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from apex_one.document.editorial.render import render_reference_guide
+from apex_one.document.editorial.visual_diff import compare_pdfs
+from apex_one.qa.editorial import evaluate
+from apex_one.settings import REPO_ROOT
+
+REFERENCE = REPO_ROOT / "references" / "02-star-guide" / "reference.pdf"
+FONTS = {"DejaVu Sans", "Noto Naskh Arabic"}
+
+
+def main(out: Path) -> dict:
+    summary: dict = {}
+    letter = render_reference_guide("star_method_guide", out / "letter", profile_id="LETTER")
+    diff = {}
+    for dpi in (72, 150, 300):
+        rep = compare_pdfs(REFERENCE, letter.pdf_path, dpi=dpi, diff_dir=out / "letter" / f"diff-{dpi}dpi")
+        (out / "letter" / f"comparison-{dpi}dpi.json").write_text(rep.to_json(), encoding="utf-8")
+        diff[dpi] = {"pages": [(p.page, p.changed_pct_any, p.changed_pct_t8, p.changed_pct_t32, p.mean_abs, p.max_abs)
+                               for p in rep.pages],
+                     "text_equal_pages": sum(t.text_equal for t in rep.text),
+                     "line_breaks_equal_pages": sum(t.line_breaks_equal for t in rep.text),
+                     "max_word_shift_px": max(t.max_shift_px for t in rep.text),
+                     "fonts_equal": rep.fonts_ref == rep.fonts_cand, "images_equal": rep.images_ref == rep.images_cand,
+                     "vector_paths_equal": rep.vector_paths_ref == rep.vector_paths_cand}
+    summary["letter"] = {"pdf": str(letter.pdf_path), "pages": len(letter.geometry["sheets"]), "diff": diff,
+                         "rendered_fonts": letter.rendered_fonts,
+                         "qa_profile_issues": [i.model_dump() for i in evaluate(letter.style_audit, letter.geometry,
+                                                                                letter.rendered_fonts, FONTS)]}
+    a4 = render_reference_guide("star_method_guide", out / "a4", profile_id="A4")
+    g = a4.geometry
+    summary["a4"] = {"pdf": str(a4.pdf_path), "pages": len(g["sheets"]), "footers": g["allFooters"],
+                     "robots": g["allRobots"], "overflow_pages": [s["index"] for s in g["sheets"] if s["overflowing"]],
+                     "page_numbers": [s["pageNumbers"][0]["text"] for s in g["sheets"]],
+                     "rendered_fonts": a4.rendered_fonts,
+                     "qa_profile_issues": [i.model_dump() for i in evaluate(a4.style_audit, g, a4.rendered_fonts, FONTS)]}
+    (out / "star-summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+if __name__ == "__main__":
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO_ROOT / "artifacts" / "lab" / "editorial-star"
+    s = main(target)
+    for dpi, d in s["letter"]["diff"].items():
+        nz = [(p[0], p[1], p[3]) for p in d["pages"] if p[1] > 0]
+        print(f"letter {dpi}dpi: nonzero pages {nz} text_equal {d['text_equal_pages']}/38 "
+              f"breaks_equal {d['line_breaks_equal_pages']}/38 max_shift {d['max_word_shift_px']}")
+    print("a4:", {k: v for k, v in s["a4"].items() if k not in ("page_numbers", "rendered_fonts")})
+    print("written:", target)

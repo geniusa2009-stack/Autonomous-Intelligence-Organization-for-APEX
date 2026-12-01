@@ -45,7 +45,7 @@ include = ["apex_one*"]
 
 [tool.setuptools.package-data]
 apex_one = ["assets/**/*", "document/compiler/templates/**/*", "apps/studio/static/**/*", "document/editorial/content/*.yaml",
-            "document/editorial/*.js"]
+            "document/editorial/*.js", "document/editorial/styles/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
