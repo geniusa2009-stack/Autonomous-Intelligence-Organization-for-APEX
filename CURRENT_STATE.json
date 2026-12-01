@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "267 passed, 3 failed, 1 skipped of 271 collected (local macOS session 2026-12-01, inside the Claude Code sandbox). Failures: 2 server-reliability tests blocked by the sandbox (os.killpg PermissionError, KNOWN_ISSUES #12) and the test-count consistency check (this record is not 271 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
+  "last_test_result": "290 passed, 3 failed, 1 skipped of 294 collected (local macOS session 2026-12-01, after the page-profile spike, inside the Claude Code sandbox). Failures: 2 server-reliability tests blocked by the sandbox (os.killpg PermissionError, KNOWN_ISSUES #12) and the test-count consistency check (this record is not 294 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,

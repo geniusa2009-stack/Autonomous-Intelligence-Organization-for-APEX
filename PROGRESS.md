@@ -137,3 +137,16 @@ Test status: `.venv/bin/python -m pytest` → 264 passed, 0 failed (code identic
 | Server-reliability tests in the agent sandbox | ENVIRONMENT | os.killpg PermissionError (KNOWN_ISSUES #12) |
 
 Test status: `.venv/bin/python -m pytest` → 267 passed, 3 failed, 1 skipped of 271 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 8b: page-profile spike, Directory reproduction (2026-12-01)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Validated page profiles (A4 default, LETTER) | DONE | config/page_profiles.yaml, apex_one/document/page_profiles.py |
+| Legacy A4 output unchanged | VERIFIED | 13-page golden fixture: identical normalised HTML and DOM geometry, 0 differing pixels |
+| Editorial token layer (reference palette, no gold) | DONE | config/editorial_tokens.yaml |
+| Directory reproduced from structured data | VERIFIED | 0 differing pixels vs references/01-directory at 72/150/300 dpi (zoom) |
+| Zoom vs transform | MEASURED, zoom chosen | docs/design-system/PAGE_PROFILE_SPIKE.md |
+| Reference vs production separation | DONE | reference output stamped; refused at RC / approve / FINAL / export; production refuses without a VALID brand |
+
+Test status: `.venv/bin/python -m pytest` → 290 passed, 3 failed, 1 skipped of 294 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).

@@ -7,6 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from apex_one.core.schemas.design import DesignGenome, Genes
+from apex_one.document.page_profiles import get_profile
 
 FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"
 FONT_FACES = [("IBM Plex Sans Arabic", w, f"IBMPlexSansArabic-{w}.ttf") for w in (300, 400, 600, 700)] + \
@@ -30,16 +31,17 @@ def font_css(mode: str = "relative") -> str:
 def base_css(genome: DesignGenome) -> str:
     p = genome.invariants["palette"]
     f = genome.invariants["fonts"]
+    pp = get_profile("A4")   # legacy output is A4 only; the values come from the validated profile
     return f"""
 :root{{--navy-900:{p['navy_900']};--navy-700:{p['navy_700']};--navy-500:{p['navy_500']};--silver-400:{p['silver_400']};
 --silver-200:{p['silver_200']};--silver-100:{p['silver_100']};--white:{p['white']};--ink:{p['ink']};--signal:{p['signal']};
 --warning:{p['warning']};--f-text:'{f['arabic_text']}','DejaVu Sans',sans-serif;--f-display:'{f['display']}','{f['arabic_text']}',sans-serif;
 --f-fig:'{f['figures']}','{f['arabic_text']}',monospace;}}
-@page{{size:A4;margin:0}}
+@page{{size:{pp.css_page_size};margin:0}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html{{background:var(--silver-200)}}
 body{{font-family:var(--f-text);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.page{{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;margin:0 auto 8mm}}
+.page{{position:relative;width:{pp.width_mm_css};height:{pp.height_mm_css};overflow:hidden;page-break-after:always;break-after:page;margin:0 auto 8mm}}
 @media print{{html{{background:none}}.page{{margin:0}}}}
 .page.tone-light{{background:var(--white);color:var(--ink);--accent:var(--navy-700);--rule:var(--silver-400);--muted:var(--navy-500);--fig:var(--navy-900)}}
 .page.tone-dark{{background:var(--navy-900);color:var(--white);--accent:var(--silver-200);--rule:var(--navy-500);--muted:var(--silver-200);--fig:var(--white)}}

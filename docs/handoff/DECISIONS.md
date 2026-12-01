@@ -253,6 +253,24 @@ Berea Brief has no PDF (`approved_no_pdf`). ALA is supplemental. ApexDocument is
 `tests/test_hardware_portability.py` (7 tests), `docs/evidence/REPORT_REGENERATION_PENDING.json`.
 **Current status:** done; tests pass.
 
+**Decision:** ADOPTED. Editorial pages reach the paper through CSS `zoom: <render_scale>` on the design canvas, not
+`transform: scale()`.
+**Evidence (measured; PAGE_PROFILE_SPIKE.md):**
+- Zoom reproduces the approved A4 Directory with 0 differing pixels at 72, 150 and 300 dpi, identical text
+  positions (0.000 px), line breaks, fonts, images and vector paths.
+- Transform gives about 0.6–1.0 % of pixels above 32/255, word shifts up to 1.15 px, and 16 extra soft-mask images.
+- The reference itself used `zoom: 0.97267`, height 1154.
+**Why:** exact reproduction with the least machinery; DOM geometry is directly physical.
+**Alternatives considered:** transform inside a clipping sheet.
+**Why rejected:** measurable drift and extra raster masks.
+**Impact:** `apex_one/document/editorial/components.py` (`editorial_css`). Legacy output is untouched (still `210mm × 297mm`
+sections at scale 1).
+**Testing impact:**
+- `tests/test_editorial_directory.py`: visual regression (tolerance 0.05 % of pixels above 32/255, fixed, never
+  auto-updated), a negative control, footer/robot geometry, 47-entry integrity, and a font-load gate.
+- The legacy regression was verified before and after.
+**Current status:** adopted; implemented for the Directory spike.
+
 ---
 
 ## Owner proposals: status after the local session

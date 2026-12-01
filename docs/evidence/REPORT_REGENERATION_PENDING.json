@@ -1,13 +1,32 @@
 {
   "reports_generated_at": "17c6ca3",
   "files": [
+    "apex_one/compute/hardware.py",
+    "apex_one/core/governor/runner.py",
+    "apex_one/document/compiler/styles.py",
+    "apex_one/document/editorial/__init__.py",
+    "apex_one/document/editorial/components.py",
+    "apex_one/document/editorial/content/global_scholarships_directory.yaml",
+    "apex_one/document/editorial/directory.py",
+    "apex_one/document/editorial/geometry.js",
+    "apex_one/document/editorial/modes.py",
+    "apex_one/document/editorial/reference_assets.py",
+    "apex_one/document/editorial/render.py",
+    "apex_one/document/editorial/tokens.py",
+    "apex_one/document/editorial/visual_diff.py",
+    "apex_one/document/page_profiles.py",
     "apex_one/lab/blockers.py",
     "apex_one/lab/reports.py",
+    "apex_one/qa/print/__init__.py",
+    "apex_one/release/__init__.py",
     "apex_one/release/assets.py",
     "apex_one/research/evidence_pack.py",
-    "apex_one/compute/hardware.py"
+    "apex_one/vision/render/renderer.py",
+    "config/editorial_tokens.yaml",
+    "config/page_profiles.yaml",
+    "scripts/editorial_directory_spike.py"
   ],
   "why": "This container was rebuilt and the gitignored measured artifacts (artifacts/bench/: raw council runs, calibration, queue state, load-test report; var/: model weights) are gone. Running `apex-one reports` here would rebuild every report from missing inputs: NOT_MEASURED everywhere and a changed routing policy. So the reports were deliberately NOT regenerated.",
-  "content_effect": "No committed report changes content. blockers.py: the load-test and queue-state probes prefer the live artifact and fall back to the committed docs/evidence copy only when it is absent, so with artifacts present the results are identical. reports.py: also copies the load-test report into docs/evidence and deletes this file. assets.py: stricter brand intake (manifest version, duplicate keys, template markers, duplicate roles, unsupported files, background names, unfinished usage rules, optional brand/package_version) plus `brand doctor`; no brand package is installed, so brand_status stays INCOMPLETE. evidence_pack.py: the run summary's release_candidate flag reads the job status (bug fix); no report reads it. hardware.py (2026-12-01, local session): find_chromium also searches the per-user Playwright cache (~/Library/Caches/ms-playwright on macOS, ~/.cache/ms-playwright on Linux) and picks the newest revision numerically; APEX_CHROMIUM_PATH and PLAYWRIGHT_BROWSERS_PATH still win and /opt/pw-browsers is still searched first, so on the container that generated the reports the resolved browser is unchanged and no report content changes.",
+  "content_effect": "No committed report changes content. blockers.py: the load-test and queue-state probes prefer the live artifact and fall back to the committed docs/evidence copy only when it is absent, so with artifacts present the results are identical. reports.py: also copies the load-test report into docs/evidence and deletes this file. assets.py: stricter brand intake (manifest version, duplicate keys, template markers, duplicate roles, unsupported files, background names, unfinished usage rules, optional brand/package_version) plus `brand doctor`; no brand package is installed, so brand_status stays INCOMPLETE. evidence_pack.py: the run summary's release_candidate flag reads the job status (bug fix); no report reads it. hardware.py (2026-12-01, local session): find_chromium also searches the per-user Playwright cache (~/Library/Caches/ms-playwright on macOS, ~/.cache/ms-playwright on Linux) and picks the newest revision numerically; APEX_CHROMIUM_PATH and PLAYWRIGHT_BROWSERS_PATH still win and /opt/pw-browsers is still searched first, so on the container that generated the reports the resolved browser is unchanged and no report content changes. Page-profile spike (2026-12-01): styles.py/renderer.py/qa/print read the validated A4 profile with identical values (legacy HTML, geometry and PDF verified unchanged); release/__init__.py and runner.py add a refusal of reference-mode (approved-reference asset) artifacts, which no reported job produces; apex_one/document/editorial/*, the two new config files and the spike script are a new, separate editorial layer that no generated report reads.",
   "clear_by": "run `apex-one reports` in a container that has the measured artifacts; it regenerates every report and deletes this file"
 }

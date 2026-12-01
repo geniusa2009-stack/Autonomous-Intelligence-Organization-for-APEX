@@ -1,0 +1,42 @@
+# APEX page profiles: the validated paper sizes the renderer may produce.
+# Loaded and checked by apex_one/document/page_profiles.py. Every derived value (CSS px at 96 dpi, PDF points,
+# render scale, aspect) is recomputed from paper_mm by the loader and must agree with what is written here.
+#
+# - A4 is the production default (owner decision 2026-12-01).
+# - LETTER exists to reproduce the approved Claude Design references at their original size.
+# - Editorial templates are designed on an 816-px-wide canvas (the Letter width). A profile prints that canvas at
+#   render_scale; A4 uses an A4-proportioned canvas (816 x 1154) so content reflows into the extra height instead of
+#   being stretched. This is how the approved A4 Directory reference was produced (zoom 0.97267, height 1154).
+schema_version: 1
+default_profile: A4
+approved_production_profiles: [A4]     # LETTER for production needs an explicit, approved request
+
+profiles:
+  A4:
+    paper_mm: [210.0, 297.0]
+    css_px: [793.7008, 1122.5197]        # paper at 96 dpi
+    viewport_px: [794, 1123]             # integer browser viewport (rounded css_px; legacy renderer value)
+    pdf_size_pt: [595.2756, 841.8898]
+    playwright_format: A4
+    css_page_size: A4                    # the @page size keyword
+    design_canvas_px: [816, 1154]        # editorial design coordinates
+    render_scale: 0.97267                # css_px width / design canvas width
+    safe_geometry:
+      side_margin_px: 72                 # canvas px
+      content_top_px: {cover: 192, content: 96}
+      content_bottom_px: 88
+      footer_height_px: 66
+  LETTER:
+    paper_mm: [215.9, 279.4]
+    css_px: [816.0, 1056.0]
+    viewport_px: [816, 1056]
+    pdf_size_pt: [612.0, 792.0]
+    playwright_format: Letter
+    css_page_size: letter
+    design_canvas_px: [816, 1056]
+    render_scale: 1.0
+    safe_geometry:
+      side_margin_px: 72
+      content_top_px: {cover: 192, content: 96}
+      content_bottom_px: 88
+      footer_height_px: 66

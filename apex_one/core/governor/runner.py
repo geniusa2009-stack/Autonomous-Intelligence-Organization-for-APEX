@@ -1001,6 +1001,9 @@ class JobRunner:
         secrets = secret_scan(self.ws.root)
         if secrets:
             report.release_blockers.append(f"possible secrets in {secrets}")
+        from apex_one.document.editorial.modes import render_mode_problems
+
+        report.release_blockers += render_mode_problems(self.ws.root)   # reference-mode output is never releasable
         if self.synthetic:
             report.warnings.append("SYNTHETIC benchmark: fictional institution/data — never publish as a real guide")
         report.release_candidate = not report.release_blockers
@@ -1087,6 +1090,11 @@ class JobRunner:
         if self.sm.state != S.HUMAN_APPROVAL or self.job.status not in (JobStatus.RELEASE_CANDIDATE,
                                                                          JobStatus.AWAITING_HUMAN):
             raise RuntimeError(f"job is in {self.sm.state.value}/{self.job.status.value}; nothing to approve")
+        from apex_one.document.editorial.modes import render_mode_problems
+
+        ref_mode = render_mode_problems(self.ws.root)
+        if ref_mode:
+            raise RuntimeError("approval refused: " + "; ".join(ref_mode))
         pdf_sha = file_sha256(self.ws.root / "final.pdf")
         if artifact_sha256 is not None and artifact_sha256.strip().lower() != pdf_sha:
             raise RuntimeError(f"artifact mismatch: approver reviewed {artifact_sha256[:12]}, final.pdf is "

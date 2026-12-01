@@ -133,6 +133,19 @@ weakened.
 **Expected behavior:** the engine values and the measured per-component values win. The DS token file is historical.
 **Status:** recorded for implementation.
 
+## 20. Editorial fidelity depends on the pinned Chromium build
+**Evidence:** the Directory reproduction is pixel-exact with Playwright Chromium 1255 (Skia m159) against PDFs made
+by Skia m152. CSS `zoom` and text rasterisation can change between engine versions.
+**Current behavior:** `tests/test_editorial_directory.py` fails on drift (fixed tolerance, never re-baselined
+automatically).
+**Status:** recorded; re-measure on every Playwright upgrade.
+
+## 21. `approve()` render-mode refusal is guarded but not exercised end-to-end
+**Evidence:** `GovernorRunner.approve` refuses reference-mode artifacts, and the release-candidate stage adds them as
+blockers. The tests cover the shared guard (`render_mode_problems`), FINAL (`approval_binding_problems`) and
+`export_final`, but no full job is driven to approval with a reference artifact.
+**Status:** open (low). Add an end-to-end test when editorial output enters the job pipeline.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

@@ -1,6 +1,7 @@
 # Page profiles: architecture proposal
 
-Status: **proposal for owner review** (not implemented), 2026-12-01. Owner decision: A4 is the production default;
+Status: **implemented for A4 / LETTER; zoom chosen by the spike** (`PAGE_PROFILE_SPIKE.md`), 2026-12-01. The original
+proposal follows. Owner decision: A4 is the production default;
 LETTER must exist so that the references can be reproduced and compared at their original size; Letter pages must
 never simply be stretched to A4.
 

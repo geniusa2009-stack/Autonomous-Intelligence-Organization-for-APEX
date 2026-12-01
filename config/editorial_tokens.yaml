@@ -1,0 +1,85 @@
+# APEX editorial token layer: derived from the approved Claude Design references (docs/design-system/APEX_VISUAL_DNA.md).
+# Kept SEPARATE from the legacy design genome (config/apex_brand.yaml), which is not modified or read here.
+# Navy, silver, neutral greys and white only: no gold or yellow (owner decision 2026-12-01). The loader
+# (apex_one/document/editorial/tokens.py) rejects any colour outside these families.
+schema_version: 1
+source: "references/ (approved 2026-12-01): templates/apex-document/apex-document.css, DS DocPage/DocHeading/PeakFooter"
+
+colors:
+  navy: "#12264D"            # titles, bars, footer band, directory rules
+  navy_2: "#1C3766"          # navy-bar gradient end
+  navy_mid: "#142A5C"        # deep-panel gradient start
+  navy_deep: "#0B1838"
+  navy_ink: "#070F26"
+  silver: "#A7ADB6"          # small footer peaks, numerals
+  silver_light: "#C4C6CA"
+  silver_mid: "#8B929D"
+  silver_dark: "#7B7E84"
+  text_primary: "#3A3F47"    # body copy (DocPage default colour)
+  text_secondary: "#7D8593"  # kickers, labels, directory numbers
+  text_tertiary: "#4A505A"   # directory expansion line
+  text_faint: "#B4B9C1"      # directory range total
+  border: "#E4E6EA"
+  surface_muted: "#F3F5F8"
+  white: "#FFFFFF"
+
+# Every gradient in the references, as exact stops. Only these may appear in editorial output.
+gradients:
+  navy_bar: "linear-gradient(90deg,#12264d 0%,#1c3766 100%)"
+  deep_panel: "linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"
+  silver_text: "linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%)"
+  silver_ink: "linear-gradient(100deg,#5f646c 0%,#a7adb6 45%,#6f747c 100%)"
+  silver_fill: "linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%)"
+  silver_rule: "linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"
+  silver_edge: "linear-gradient(180deg,#e9ecf1 0%,#8b929d 42%,#f2f3f5 58%,#7b7e84 100%)"
+  chrome_strip: "linear-gradient(90deg,#12264d 0%,#b9bfc9 18%,#f2f4f6 32%,#9aa1ac 46%,#dfe2e6 58%,#8b929d 72%,#eef0f2 86%,#12264d 100%)"
+
+# Page chrome geometry on the 816-px design canvas (DocPage / PeakFooter, exact values).
+chrome:
+  watermark: {left: 139.2, top: 293.38, width: 537.6, height: 469.23, opacity: 0.04}
+  cover_logo: {left: 62.4, top: 52.8, width: 129.6, height: 113.12}
+  running_header:
+    top: 38
+    height: 26
+    gap: 24
+    program: {size: 13, weight: 700, tracking: ".01em"}
+    brand: {text: "APEX", size: 9.5, weight: 700, tracking: ".34em", padding_bottom: 2}
+    rule_offset: 10
+  footer:
+    height: 66
+    strip_y: 49.2
+    strip_h: 3.36
+    band_y: 52.56
+    band_h: 13.44
+    peaks:                     # x, width, height, colour token, opacity, is_centre
+      - [62.4, 17.28, 12.48, silver, 0.85, false]
+      - [224.16, 30.72, 21.12, navy, 0.9, false]
+      - [399.36, 17.28, 12.48, silver, 0.85, true]
+      - [561.12, 30.72, 21.12, navy, 0.9, false]
+      - [736.32, 17.28, 12.48, silver, 0.85, false]
+    dome: {cx: 408, cy: 63, r: 44, rim_w: 3.36, stops: ["#2B4F9A", "#142A5C", "#12264D"],
+           rim_stops: ["#9AA1AC", "#F2F4F6", "#DFE2E6", "#8B929D", "#9AA1AC"], glow: "#CFE0FF"}
+    robot: {size: 64, left: 376, top: 0.5}
+  page_number: {right: 72, bottom: 1, height: 13.44, size: 8, tracking: ".2em", color: "rgba(255,255,255,.75)"}
+
+# Directory family (F3), from the approved Directory print source.
+directory:
+  heading: {margin_bottom: 28,
+            kicker: {size: 12, weight: 700, tracking: ".2em", margin_bottom: 12},
+            title: {size: 28, line_height: 1.35, weight: 700},
+            subtitle: {size: 18, weight: 700, margin_top: 14}}
+  range_bar: {size: 11, weight: 700, tracking: ".18em", padding_bottom: 12, margin_bottom: 30}
+  grid: {columns: 2, column_gap: 48, row_gap: 54}
+  entry:
+    number_column: 48
+    column_gap: 8
+    marker: {width: 18, height: 2, gap: 9, padding_top: 4}
+    number: {size: 13, line_height: 16, weight: 700, tracking: ".12em"}
+    name_acronym: {size: 26, line_height: 32, weight: 700, tracking: ".04em"}
+    name_full: {size: 20, line_height: 28, weight: 700, tracking: "-.005em"}
+    expansion: {size: 14, line_height: 21, margin_top: 6}
+  pagination: {first_page_entries: 10, continuation_page_entries: 14}
+
+forbidden_colors:            # legacy accents that must never appear in editorial output
+  - "#C8A75A"                # legacy genome `signal` (gold)
+  - "#B2452F"                # legacy genome `warning` (red), absent from the references

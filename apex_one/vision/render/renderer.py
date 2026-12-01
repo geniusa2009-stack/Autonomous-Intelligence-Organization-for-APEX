@@ -10,9 +10,9 @@ from typing import Any
 
 from apex_one.compute.hardware import find_chromium
 from apex_one.document.compiler.styles import FONT_DIR
+from apex_one.document.page_profiles import PageProfile, get_profile
 
 JS = (Path(__file__).parent / "dom_metrics.js").read_text(encoding="utf-8")
-A4 = {"width": 794, "height": 1123}
 
 
 def ensure_fonts(target_dir: Path) -> None:
@@ -71,8 +71,9 @@ class Renderer:
         return self._browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=scale)
 
     def measure(self, html_path: Path, min_margin_mm: float = 12.0, screenshot_dir: Path | None = None,
-                screenshot_prefix: str = "page") -> RenderResult:
-        page = self._page(A4["width"] + 40, A4["height"], self.device_scale)
+                screenshot_prefix: str = "page", profile: PageProfile | None = None) -> RenderResult:
+        pp = profile or get_profile("A4")
+        page = self._page(pp.viewport_px[0] + 40, pp.viewport_px[1], self.device_scale)
         try:
             page.goto(html_path.resolve().as_uri(), wait_until="load")
             page.evaluate("document.fonts.ready.then(() => true)")
@@ -90,15 +91,16 @@ class Renderer:
             page.close()
 
     def render_full(self, html_path: Path, out_dir: Path, *, min_margin_mm: float = 12.0,
-                    pdf_path: Path | None = None) -> RenderResult:
-        res = self.measure(html_path, min_margin_mm, screenshot_dir=out_dir / "screenshots")
+                    pdf_path: Path | None = None, profile: PageProfile | None = None) -> RenderResult:
+        pp = profile or get_profile("A4")
+        res = self.measure(html_path, min_margin_mm, screenshot_dir=out_dir / "screenshots", profile=pp)
         if pdf_path is not None:
-            page = self._page(A4["width"], A4["height"], 1.0)
+            page = self._page(pp.viewport_px[0], pp.viewport_px[1], 1.0)
             try:
                 page.goto(html_path.resolve().as_uri(), wait_until="load")
                 page.evaluate("document.fonts.ready.then(() => true)")
                 page.emulate_media(media="print")
-                page.pdf(path=str(pdf_path), format="A4", print_background=True, prefer_css_page_size=True,
+                page.pdf(path=str(pdf_path), format=pp.playwright_format, print_background=True, prefer_css_page_size=True,
                          margin={"top": "0", "bottom": "0", "left": "0", "right": "0"})
                 res.engine = "chromium"
             except Exception:
