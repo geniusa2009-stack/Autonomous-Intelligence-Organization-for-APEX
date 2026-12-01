@@ -37,3 +37,15 @@ def chromium_available() -> bool:
 
 
 requires_browser = pytest.mark.skipif(not chromium_available(), reason="Chromium not available")
+
+
+def weasyprint_unavailable_reason() -> str | None:
+    """None when the optional WeasyPrint fallback can run. WeasyPrint raises OSError (not ImportError) at import when
+    its native Pango/GObject libraries are missing, which pytest.importorskip does not catch."""
+    try:
+        import weasyprint  # noqa: F401
+    except ImportError:
+        return "WeasyPrint not installed (optional extra `pdf-fallback`)"
+    except OSError as e:
+        return f"WeasyPrint native libraries unavailable (Pango/GObject): {str(e).split(':')[0]}"
+    return None

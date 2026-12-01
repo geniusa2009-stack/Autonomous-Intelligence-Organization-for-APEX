@@ -75,18 +75,49 @@ def _gpus() -> list[str]:
     return []
 
 
+# Playwright browser layouts, newest naming first within each platform. A pattern is tried in every base directory.
+_CHROMIUM_PATTERNS = (
+    "chromium-*/chrome-linux/chrome",
+    "chromium-*/chrome-linux64/chrome",
+    "chromium_headless_shell-*/chrome-*/chrome-headless-shell",
+    "chromium-*/chrome-mac*/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+    "chromium-*/chrome-mac*/Chromium.app/Contents/MacOS/Chromium",
+)
+
+
+_CONTAINER_BROWSERS = Path("/opt/pw-browsers")   # the cloud container's preinstalled browsers
+
+
+def _playwright_browser_dirs() -> list[Path]:
+    """Where Playwright installs browsers: an explicit PLAYWRIGHT_BROWSERS_PATH wins; otherwise the cloud container
+    path, then the per-user cache Playwright uses by default on macOS and Linux."""
+    explicit = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+    if explicit and explicit != "0":
+        return [Path(explicit)]
+    home = Path.home()
+    return [_CONTAINER_BROWSERS, home / "Library" / "Caches" / "ms-playwright", home / ".cache" / "ms-playwright"]
+
+
 def find_chromium() -> str | None:
     env = os.environ.get("APEX_CHROMIUM_PATH")
     if env and Path(env).exists():
         return env
-    base = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers"))
-    for pattern in ("chromium-*/chrome-linux/chrome", "chromium-*/chrome-linux64/chrome",
-                    "chromium_headless_shell-*/chrome-*/chrome-headless-shell",
-                    "chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium"):
-        hits = sorted(base.glob(pattern), reverse=True) if base.exists() else []
-        if hits:
-            return str(hits[0])
+    for base in _playwright_browser_dirs():
+        if not base.is_dir():
+            continue
+        for pattern in _CHROMIUM_PATTERNS:
+            # newest revision first; version-aware so chromium-1255 sorts above chromium-999
+            hits = sorted(base.glob(pattern), key=lambda p: _revision(p, base), reverse=True)
+            hits = [h for h in hits if os.access(h, os.X_OK)]
+            if hits:
+                return str(hits[0])
     return None
+
+
+def _revision(path: Path, base: Path) -> tuple[int, str]:
+    top = path.relative_to(base).parts[0]
+    digits = top.rsplit("-", 1)[-1]
+    return (int(digits) if digits.isdigit() else -1, str(path))
 
 
 def detect_hardware(home: Path | None = None) -> HardwareProfile:

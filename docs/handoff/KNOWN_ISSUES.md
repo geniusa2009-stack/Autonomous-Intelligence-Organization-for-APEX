@@ -1,6 +1,6 @@
 # Known issues and discoveries
 
-The first 11 entries were observed or verified in this repository. The last section covers categories the owner
+Entries 1–11 were observed in the cloud session; entries 12–19 in the local session (2026-12-01). The last section covers categories the owner
 asked about that were **not** investigated, because the references were not supplied.
 
 ## 1. Measured artifacts are gitignored and are lost when the environment is rebuilt
@@ -81,6 +81,57 @@ finalist judge at 640 px.
 **Current behavior:** the release candidate states visual quality NOT_MEASURED, and the human approver reviews the
 PDF.
 **Status:** open (not a release dependency).
+
+## 12. Server-reliability tests cannot run inside the local agent sandbox
+**Evidence:** in the Claude Code sandbox on macOS, `apex_one/lab/fake_model_server.py:157` `os.killpg(...)` raises
+`PermissionError: [Errno 1] Operation not permitted`. It is intermittent: 3 tests failed in one run and 2 in the next
+(`test_fault_injection_drill_classifies_every_fault_without_false_zeros`,
+`test_measured_memory_lifecycle_of_own_fake_server`, `test_memory_that_does_not_come_back_is_flagged`).
+**Current behavior:** environment-only. The tests and code were deliberately not changed.
+**Workaround:** run `.venv/bin/python -m pytest -q tests/test_server_reliability.py` in a normal terminal.
+**Status:** open (environment).
+
+## 13. Recorded test count is stale until an unsandboxed full run
+**Evidence:** `tests/test_report_consistency.py::test_test_counts_are_one_number_and_current` compares
+`CURRENT_STATE.json` (264 passed) with the collected count (271, after 7 portability tests were added).
+**Expected behavior:** after a full run with 271 passed, update `CURRENT_STATE.json` `last_test_result` and add a
+`PROGRESS.md` line. Do not record a pass count that was not observed.
+**Status:** open (needs the run from #12).
+
+## 14. Claude Design `.dc.html` references cannot be rendered offline
+**Evidence:** `support.js` loads React 18.3.1, ReactDOM and Babel from `unpkg.com` (Directory, TGS, FLEX).
+**Current behavior:** these three are compared only against their PDFs; HTML ↔ PDF drift was not verified.
+**Status:** by design (stack decision).
+
+## 15. Arabic is embedded as Type3 in the reference PDFs
+**Evidence:** Skia emits the variable Noto Naskh Arabic as Type3 glyphs (text remains extractable).
+**Expected behavior:** print QA for editorial output must accept this explicitly, or a static instance must be proven
+metric-identical first.
+**Status:** open (implementation-time decision).
+
+## 16. Gradient text shows a viewer-dependent hairline box in the PDFs
+**Evidence:** `background-clip:text` is exported as a soft mask over a full-width rectangle. MuPDF draws faint edges;
+the screen render has none.
+**Current behavior:** present in the approved PDFs. Coded output with the same CSS reproduces the same structure.
+**Status:** recorded; not a design element.
+
+## 17. Berea 2027 Brief has no approved PDF
+**Status:** open (owner input). It is a structural reference only until `references/04-berea-brief/reference.pdf`
+exists.
+
+## 18. Legacy brand QA rejects every approved reference
+**Evidence:** `config/apex_brand.yaml` forbids gradients (critical) and more than 2 card-like boxes per page. The
+references use 8 gradient tokens and up to 9+ tiles per page.
+**Expected behavior:** the editorial templates get a reference-derived brand-QA profile. The legacy rules are not
+weakened.
+**Status:** open (owner decision).
+
+## 19. Design-system tokens and engine tokens disagree; documents override inline
+**Evidence:**
+- `_ds/…/tokens/typography.css` sets body 13 px / title 28 px; `apex-document.css` sets body 15 px / title 26 px.
+- The reference documents carry 650–900 inline `style=` attributes with one-off sizes.
+**Expected behavior:** the engine values and the measured per-component values win. The DS token file is historical.
+**Status:** recorded for implementation.
 
 ## Owner-listed categories — what is known
 

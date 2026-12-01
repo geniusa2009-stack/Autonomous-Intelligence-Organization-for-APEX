@@ -1,6 +1,6 @@
 {
   "branch": "claude/charming-archimedes-2guzc9",
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "maturity": {
     "BRAND_ASSETS_VALIDATED": "NO",
     "AUTHORIZED_APPROVER_CONFIGURED": "NO",
@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "264 passed, 0 failed (full suite at the final commit of 2026-11-29)",
+  "last_test_result": "267 passed, 3 failed, 1 skipped of 271 collected (local macOS session 2026-12-01, inside the Claude Code sandbox). Failures: 2 server-reliability tests blocked by the sandbox (os.killpg PermissionError, KNOWN_ISSUES #12) and the test-count consistency check (this record is not 271 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,

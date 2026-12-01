@@ -11,7 +11,7 @@ from apex_one.qa.deterministic import document_qa
 from apex_one.vision.contact_sheet import contact_sheet, rhythm_analysis
 from apex_one.vision.page import derive_images
 from apex_one.vision.render import Renderer, ensure_fonts
-from tests.conftest import requires_browser
+from tests.conftest import requires_browser, weasyprint_unavailable_reason
 from tests.helpers import editorial
 
 pytestmark = [requires_browser, pytest.mark.browser]
@@ -109,7 +109,9 @@ def test_design_bench_all_measured_cases_pass(tmp_path):
 
 
 def test_weasyprint_fallback_renders_pdf(rendered, tmp_path):
-    pytest.importorskip("weasyprint")
+    reason = weasyprint_unavailable_reason()
+    if reason:
+        pytest.skip(reason)
     from apex_one.qa.print import check_pdf
     from apex_one.vision.render.renderer import pdf_with_weasyprint
 

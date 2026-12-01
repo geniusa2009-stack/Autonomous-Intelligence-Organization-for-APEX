@@ -114,7 +114,156 @@ explains why, and it is cleared only by a real regeneration.
 
 ---
 
-## Proposed by the owner, NOT yet adopted in this repository
+## Design-system decisions adopted in the local session (2026-12-01)
+
+The owner decided these after the reference audit (`docs/design-system/REFERENCE_AUDIT.md`).
+
+**Decision:** ADOPTED. Extend the existing Python 3.13 + HTML/CSS + Playwright/Chromium renderer for the APEX Editorial
+Design System. No React/TypeScript layer is added unless a later reference proves a concrete capability gap.
+**Evidence:**
+- The strongest references (STAR, Berea Guide, Berea Brief, the template engine) are plain HTML/CSS plus about 9 KB of
+  vanilla JS.
+- Rendered offline in Chromium, they reproduce their approved PDFs pixel-for-pixel (0 changed pixels at 150 dpi;
+  REFERENCE_AUDIT.md §1).
+- They use one fixed `section.page` per sheet, the model APEX ONE already uses.
+- The React (`.dc.html`) references need Claude Design's runtime, which loads React/ReactDOM/Babel from unpkg.com at
+  run time.
+- The React flowing layout (ApexDocument) is the one export with the footer/robot spill.
+**Why:**
+- deterministic offline output;
+- the fixed page containers already prevent the spill;
+- the approval, QA, fact-lock and release systems stay integrated.
+**Alternatives considered:** a React + TypeScript renderer called from Python; vendoring the Claude Design runtime.
+**Why rejected:**
+- no capability gap was found; every component is static HTML/CSS;
+- the runtime is CDN-dependent and non-deterministic;
+- a second stack would duplicate the A4 model, PDF path and QA.
+**Impact:**
+- The editorial templates are built in `apex_one/document/` as an editorial layer beside the legacy genome.
+- The engine's JS duties (page chrome, numbering, bidi isolation, overflow guard) move into the Python compiler.
+**Migration cost:** low. The CSS is ported; no new toolchain.
+**Testing impact:** adds reference visual-regression tests; the existing suite is unchanged.
+**Current status:** adopted; implementation not started (awaiting owner review of the audit).
+
+**Decision:** ADOPTED. Page profiles. A4 is the production default; LETTER is supported for reference reproduction and
+for explicit, approved requests. Letter pages are never stretched to A4. The A4 hard-coding becomes a validated
+page-size setting, not a removal.
+**Evidence:**
+- 6 of the 7 approved PDFs are Letter.
+- The approved A4 Directory is the 816-px design canvas made A4-proportioned (816 × 1154) and scaled 0.9727: margin
+  72 → 70 px, 26 → 25.28 px type, 13.44 → 13.07 px footer band (PAGE_PROFILES.md §1).
+**Why:**
+- A4 is the APEX production paper.
+- Regression must compare at the reference's own size.
+- Uniform scaling of a taller canvas preserves hierarchy, proportions, whitespace character, typographic
+  relationships and chrome, while the extra height allows intentional reflow.
+**Alternatives considered:** Letter everywhere; A4 by stretching Letter; a separate hand-made A4 design per template.
+**Why rejected:**
+- Letter contradicts the production decision.
+- Stretching distorts proportions.
+- Hand-made A4 variants double the design surface with no approved precedent.
+**Impact:**
+- `config/page_profiles.yaml` plus a validated loader.
+- `styles.py`, `renderer.py`, `qa/print` and geometry QA read the job's profile.
+- A `page_profile` field on the document.
+**Migration cost:** small. Three hard-coded sites become lookups; legacy A4 output must stay byte-identical.
+**Testing impact:**
+- profile validation tests;
+- per-profile print QA;
+- a legacy byte-identity test;
+- Letter reference regressions and an A4 Directory regression.
+**Current status:** adopted; design in `docs/design-system/PAGE_PROFILES.md`. The scaling mechanism needs a spike
+(acceptance: reproduce the A4 Directory).
+
+**Decision:** ADOPTED. Reference fidelity and production brand validation are separate concerns.
+- The reference PNG logo (`assets/apex-logo.png` in the archive) is a **visual reference only**, used unchanged and
+  only in `reference` render mode for regression. It is not traced, not wrapped in SVG, and not replaced by an
+  invented vector.
+- The production brand contract is unchanged (SVG only). `BRAND_ASSETS_VALIDATED` stays NO until the official vector
+  logo is imported.
+- Reference-mode artifacts are stamped and refused by the release gate.
+**Evidence:** the logo exists only as a 216 KB PNG; the brand contract requires SVG.
+**Why:** match the approved designs exactly without letting a reference asset into a FINAL artifact.
+**Alternatives considered:** accept the PNG as the brand logo; auto-trace it to SVG.
+**Why rejected:** the owner did not confirm it as the master asset; tracing invents geometry.
+**Impact:** a `render_mode` (`reference` | `production`) on renders; release refuses `reference`.
+**Migration cost:** small.
+**Testing impact:** a test that the release gate refuses reference-mode output.
+**Current status:** adopted; not implemented.
+
+**Decision:** ADOPTED. Two typography concepts.
+- **Reference typography:** the fonts required to reproduce a specific approved design. Today this is DejaVu Sans
+  400/700 + Noto Naskh Arabic variable 400–700, the exact files from the archive. Metrics are preserved and IBM Plex
+  or Readex are never silently substituted.
+- **Brand typography:** the fonts formally approved for general APEX production. This is **undecided**; the legacy
+  candidates (IBM Plex Sans Arabic / Readex Pro / IBM Plex Mono) are not promoted, and DejaVu/Noto are not promoted.
+**Evidence:** every approved PDF embeds DejaVu Sans (Type0) and Noto Naskh Arabic (Type3, because the font is variable).
+**Why:** substitution changes line breaks and pagination; promotion needs an explicit brand decision.
+**Impact:**
+- Each editorial template declares its reference typography.
+- Production records which typography it used.
+- A future brand font becomes a new typography profile with its own baselines.
+**Migration cost:** none now.
+**Testing impact:** the regression harness asserts the embedded font families per reference.
+**Current status:** adopted.
+
+**Decision:** ADOPTED. A new editorial token layer is derived from the approved references:
+- navy `#12264D` and the deep-navy gradient family;
+- silver and neutral greys;
+- white;
+- no gold or yellow.
+
+The legacy genome (`config/apex_brand.yaml`, including `signal #C8A75A`) is **not** deleted or mutated. It stays
+isolated to legacy output until migration is complete. The gold signal is never used in reference-derived templates.
+**Evidence:** a full colour inventory of the 7 sources (APEX_VISUAL_DNA.md §1) finds only navy, blue-grey, silver and
+white; the engine README forbids gold.
+**Why:** the references are the approved visual source; mutating the genome would change validated legacy output and
+the baseline.
+**Impact:**
+- An editorial token file (for example `config/editorial_tokens.yaml` or CSS).
+- The editorial layer needs its own reference-derived brand QA profile, because the legacy rules (no gradients, at most
+  2 cards per page) reject every approved reference. **That QA profile is an open owner decision**; the legacy rules
+  are not weakened.
+**Migration cost:** none for legacy.
+**Testing impact:** a token test that the editorial layer contains no gold or yellow.
+**Current status:** adopted; tokens not yet implemented.
+
+**Decision:** ADOPTED. References are registered under `references/` (manifest schema 2):
+- **one** shared, unchanged project archive in `references/00-claude-design-project/project.zip`;
+- one folder per approved design, `01-…` to `07-…`, each with its unchanged `reference.pdf`.
+
+Berea Brief has no PDF (`approved_no_pdf`). ALA is supplemental. ApexDocument is negative evidence. UWC is excluded.
+**Evidence:**
+- All 8 project zips on the owner's machine have identical contents.
+- Every design is a file inside the one archive.
+**Why:** storing the 7 MB archive once avoids seven identical copies.
+**Alternatives considered:** a copy of `project.zip` per folder (the earlier README layout).
+**Why rejected:** 49 MB of duplicates with no information gain.
+**Impact:** `references/README.md` describes the layout. All files are read-only locally.
+**Current status:** done.
+
+**Decision:** ADOPTED. Local-environment portability fixes (narrow, not design changes).
+- `find_chromium()` also searches the per-user Playwright cache (macOS `~/Library/Caches/ms-playwright`, Linux
+  `~/.cache/ms-playwright`). `APEX_CHROMIUM_PATH` and `PLAYWRIGHT_BROWSERS_PATH` keep priority, `/opt/pw-browsers` is
+  still searched first, and the newest revision is chosen numerically.
+- The optional WeasyPrint fallback test skips with a clear reason when Pango/GObject are absent; WeasyPrint raises
+  OSError, not ImportError.
+- The primary Chromium path is unchanged.
+**Files affected:** `apex_one/compute/hardware.py`, `tests/conftest.py`, `tests/test_render_qa.py`,
+`tests/test_hardware_portability.py` (7 tests), `docs/evidence/REPORT_REGENERATION_PENDING.json`.
+**Current status:** done; tests pass.
+
+---
+
+## Owner proposals: status after the local session
+
+- **React + TypeScript:** rejected for now (see the stack decision above).
+- **Approved Claude Design exports as the visual source of truth:** adopted. The PDF is the visual truth; the Project HTML is the implementation reference.
+- **Design references remain immutable:** adopted, through `references/` and the manifest.
+- **Visual regression tests against the reference PDFs:** adopted. The tooling is proven (the audit diff harness); the committed tests come with implementation.
+- **Visual fidelity takes priority over speed:** adopted.
+
+## Earlier owner proposals (cloud session record)
 
 These come from the owner's handoff brief. No reference was supplied, so none of them could be implemented or
 decided here. Decide them in the local session (NEXT_STEPS.md, Phase 0):

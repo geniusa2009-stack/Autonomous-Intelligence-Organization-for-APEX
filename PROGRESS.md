@@ -123,3 +123,17 @@ Test status: `.venv/bin/python -m pytest` → 248 passed, 0 failed (code identic
 | Reports | NOT regenerated (deliberate) | docs/evidence/REPORT_REGENERATION_PENDING.json |
 
 Test status: `.venv/bin/python -m pytest` → 264 passed, 0 failed (code identical to the final commit of 2026-11-29).
+
+## Session 8: local session, reference registration and visual audit (2026-12-01)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Approved references 1–7 registered (immutable, read-only) | DONE | references/reference-manifest.json (schema 2): 1 shared project archive + 6 PDFs; Berea Brief has no PDF |
+| Reference audit, visual DNA, template families, page-profile proposal | DONE | docs/design-system/ |
+| Plain-HTML references reproduce their approved PDFs | VERIFIED | STAR, Berea Guide and demo: 0 changed pixels at 150 dpi, offline Chromium |
+| Stack, page-profile, typography, token, logo and registry decisions | ADOPTED | docs/handoff/DECISIONS.md |
+| macOS Chromium discovery | FIXED | apex_one/compute/hardware.py; tests/test_hardware_portability.py (7 tests) |
+| WeasyPrint fallback without Pango/GObject | FIXED (clean skip) | tests/conftest.py, tests/test_render_qa.py |
+| Server-reliability tests in the agent sandbox | ENVIRONMENT | os.killpg PermissionError (KNOWN_ISSUES #12) |
+
+Test status: `.venv/bin/python -m pytest` → 267 passed, 3 failed, 1 skipped of 271 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
