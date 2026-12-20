@@ -1,6 +1,6 @@
 """Template-engine guides (Skills Guide F2 now; Opportunity Spotlight F1 next): structured pages → one HTML document.
 
-Pipeline (all at compile time, deterministic): blocks → page bodies → engine chrome (watermark, cover logo / running
+Pipeline (all at compile time, deterministic): blocks → page bodies → data-field binding → engine chrome (watermark, cover logo / running
 header, page number, footer + robot) → RTL bidi isolation → stylesheet for the requested page profile.
 Pages are fixed: one `section.page` per printed sheet, never re-flowed by the browser."""
 
@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from apex_one.document.editorial import reference_assets as ra
 from apex_one.document.editorial.bidi import isolate_rtl_bodies
 from apex_one.document.editorial.engine_chrome import EngineChromeConfig, apply_engine_chrome
+from apex_one.document.editorial.fields import bind_fields
 from apex_one.document.editorial.guide_blocks import render_block
 from apex_one.document.editorial.modes import RenderMode, html_marker
 from apex_one.document.editorial.tokens import EditorialTokens
@@ -67,21 +68,23 @@ def profile_css(profile: PageProfile) -> str:
 
 
 def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PageProfile, *, mode: RenderMode,
-                  logo_src: str, family_css: str = "skills_guide.css") -> str:
+                  logo_src: str) -> str:
     meta = doc["document"]
     sections = []
     for p in doc["pages"]:
         body = "".join(render_block(b) for b in p["blocks"])
-        dir_attr = f' dir="{escape(p["dir"])}"' if p.get("dir") else ""
-        sections.append(f'<section class="page {p["variant"]}" data-label="{escape(p["label"])}"{dir_attr}>'
+        extra = "".join(f' {attr}="{escape(p[key])}"' for key, attr in (("dir", "dir"), ("signature", "data-signature"),
+                                                                       ("watermark", "data-watermark")) if p.get(key))
+        sections.append(f'<section class="page {p["variant"]}" data-label="{escape(p["label"])}"{extra}>'
                         f'<div class="page-body" data-ed-body>{body}</div></section>')
     css = (guide_font_faces() + "\n" + (STYLES_DIR / "engine.css").read_text(encoding="utf-8") + "\n" +
-           (STYLES_DIR / family_css).read_text(encoding="utf-8") + profile_css(profile))
+           (STYLES_DIR / meta["stylesheet"]).read_text(encoding="utf-8") + profile_css(profile))
     html = (f'<!DOCTYPE html><html lang="{escape(meta.get("lang", "ar"))}"><head><meta charset="utf-8">'
             f'{html_marker(mode)}<meta name="apex-page-profile" content="{profile.id}">'
             f'<meta name="apex-scaling" content="zoom"><title>{escape(meta["title"])}</title>'
             f'<style>{css}</style></head><body><main class="apex-doc">{"".join(sections)}</main></body></html>')
     soup = BeautifulSoup(html, "html.parser")
+    bind_fields(soup, meta.get("fields") or {})          # engine order: bindFields, then chrome, then autoIsolate
     cfg = EngineChromeConfig(program_name=meta["program_name"], running_header=meta.get("running_header", ""),
                              logo_src=logo_src, default_dir=meta.get("dir", "rtl"))
     apply_engine_chrome(soup, cfg, tokens, ra.robot_svg if mode == RenderMode.REFERENCE else _no_robot)

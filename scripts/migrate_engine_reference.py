@@ -1,15 +1,16 @@
-"""One-time migration of the approved STAR Method Guide into APEX ONE structured content + stylesheets.
+"""Migration of approved template-engine references (apex-document) into APEX ONE structured content + stylesheets.
 
-Reads only hash-pinned files from references/00-claude-design-project/project.zip and writes:
-  apex_one/document/editorial/styles/engine.css        the approved engine stylesheet (font-face rules removed;
-                                                        reference fonts are declared by the renderer)
-  apex_one/document/editorial/styles/skills_guide.css  the STAR guide's own component styles
-  apex_one/document/editorial/content/star_method_guide.yaml  38 pages of blocks
+For each registered document it reads only hash-pinned files from references/00-claude-design-project/project.zip:
+  1. the engine stylesheet  -> apex_one/document/editorial/styles/engine.css (font-face rules removed; the renderer
+     declares the reference fonts)
+  2. the document's own <style> block, verbatim -> styles/<name>.css
+  3. the engine config (window.APEX_CONFIG) as structured `document.fields`; `data-field` elements stay empty in
+     the markup and are bound at compile time (apex_one.document.editorial.fields), as the engine binds at load
+  4. every page body -> content/<name>.yaml as typed blocks; a typed block is accepted only when its rendering is
+     DOM-equivalent to the approved element, otherwise the element is kept verbatim as a `markup` block.
+Words are never edited. Page count, order and variants are preserved. Re-running reproduces the same files.
 
-Every typed block is accepted only if its rendered markup is DOM-equivalent to the approved element; otherwise the
-element is kept verbatim as a `markup` block. Words are never edited. Re-running reproduces the same files.
-
-usage: .venv/bin/python scripts/migrate_star_reference.py"""
+usage: .venv/bin/python scripts/migrate_engine_reference.py [name ...]   (default: every registered document)"""
 
 from __future__ import annotations
 
@@ -22,11 +23,20 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 from apex_one.document.editorial import reference_assets as ra
 from apex_one.document.editorial.dom import equivalent
+from apex_one.document.editorial.fields import ENGINE_FIELDS, referenced_fields, resolve, validate_fields
 from apex_one.document.editorial.guide_blocks import LAYOUT_CLASSES, TEXT_CLASSES, coverage, render_block
 
 PKG = Path(ra.__file__).parent
-SOURCE = "documents/star-method/STAR Method Guide.html"
 ENGINE_CSS = "templates/apex-document/apex-document.css"
+ARCHIVE = "references/00-claude-design-project/project.zip"
+
+# Registered template-engine documents: name -> archive member, ids, family.
+DOCUMENTS = {
+    "star_method_guide": {"member": "documents/star-method/STAR Method Guide.html", "id": "star-method-guide",
+                          "family": "skills-guide", "reference": "references/02-star-guide/"},
+    "berea_guide": {"member": "documents/berea-2027/Berea College Fall 2027 Guide.html", "id": "berea-fall-2027-guide",
+                    "family": "opportunity-spotlight", "reference": "references/03-berea-guide/"},
+}
 
 
 def inner(el: Tag) -> str:
@@ -72,7 +82,8 @@ def rec_text(el):
     c = cls(el)
     if el.name in ("p", "div") and set(c) <= TEXT_CLASSES and all(k.name in INLINE for k in kids(el)) \
             and el.get_text().strip():
-        b = {"type": "text", "tag": el.name, "classes": c or None, "html": inner(el), "layout": lay(root=el.get("style"))}
+        b = {"type": "text", "tag": el.name, "classes": c or None, "html": inner(el), "layout": lay(root=el.get("style")),
+             "field": el.get("data-field")}
         if el.name == "p":
             b.pop("tag")
         return b
@@ -294,7 +305,89 @@ def rec_sequence(el):
         return {"type": "sequence", "blocks": [to_block(k) for k in kids(el)], "layout": lay(root=el.get("style"))}
 
 
-RECOGNIZERS = [rec_star_tile, rec_rule, rec_question_row, rec_sequence, rec_chapter_kicker, rec_kicker, rec_title, rec_section_bar, rec_chips, rec_question_rows, rec_checklist,
+def _st(el, key):
+    return {key: el["style"]} if el.get("style") else {}
+
+
+def rec_comparison(el):
+    c = cls(el)
+    if not (c and c[0] == "compare") or not kids(el):
+        return None
+    sides = []
+    for sd in kids(el):
+        sc = cls(sd)
+        if not sc or sc[0] != "compare__side":
+            return None
+        k = kids(sd)
+        if not k or cls(k[0]) != ["compare__label"]:
+            return None
+        side = {"label": inner(k[0]), **_st(sd, "style"), **_st(k[0], "label_style")}
+        if len(sc) > 1:
+            side["kind"] = sc[1][len("compare__side--"):]
+        rest = k[1:]
+        if rest and cls(rest[0]) == ["compare__value"]:
+            side["value"] = inner(rest[0])
+            side.update(_st(rest[0], "value_style"))
+            rest = rest[1:]
+        if rest:
+            side["blocks"] = [to_block(x) for x in rest]
+        sides.append(side)
+    return {"type": "comparison", "classes": c[1:] or None, "sides": sides, "layout": lay(root=el.get("style"))}
+
+
+def rec_facts(el):
+    c = cls(el)
+    if not (c and c[0] == "facts") or not kids(el):
+        return None
+    items = []
+    for f in kids(el):
+        lab, val = kids(f)
+        fc = cls(f)
+        if not fc or fc[0] != "fact" or cls(lab) != ["fact__label"] or cls(val)[0] != "fact__value":
+            return None
+        items.append({"label": inner(lab), "value": inner(val), **({"classes": fc[1:]} if fc[1:] else {}),
+                      **_st(f, "style"), **_st(lab, "label_style"),
+                      **_st(val, "value_style"), **({"value_classes": cls(val)[1:]} if cls(val)[1:] else {})})
+    return {"type": "facts", "classes": c[1:] or None, "items": items, "layout": lay(root=el.get("style"))}
+
+
+def rec_mistakes(el):
+    c = cls(el)
+    if not (c and c[0] == "mistakes") or not kids(el):
+        return None
+    items = []
+    for m in kids(el):
+        n, body = kids(m)
+        bk = kids(body)
+        item = {"n": n.get_text(), "title": inner(bk[0]), **_st(body, "body_style"), **_st(bk[0], "title_style")}
+        if len(bk) == 2:
+            item["text"] = inner(bk[1])
+            item.update(_st(bk[1], "text_style"))
+        items.append(item)
+    return {"type": "mistakes", "classes": c[1:] or None, "items": items, "layout": lay(root=el.get("style"))}
+
+
+def rec_route(el):
+    if cls(el) != ["route"]:
+        return None
+    k = kids(el)
+    stops = [x for i, x in enumerate(k) if i % 2 == 0]
+    arrows = [x for i, x in enumerate(k) if i % 2 == 1]
+    if not stops or not all(cls(a) == ["route__arrow"] for a in arrows) or len({a.get_text() for a in arrows}) > 1 \
+            or len({a.get("style") for a in arrows}) > 1:
+        return None
+    return {"type": "route", "arrow": arrows[0].get_text() if arrows else "→",
+            "arrow_style": arrows[0].get("style") if arrows else None,
+            "stops": [{"blocks": [to_block(x) for x in kids(st)], **_st(st, "style")} for st in stops],
+            "layout": lay(root=el.get("style"))}
+
+
+def rec_closing_panel(el):
+    if cls(el) == ["closing-panel"] and kids(el) and _no_loose_text(el):
+        return {"type": "closing_panel", "blocks": [to_block(k) for k in kids(el)], "layout": lay(root=el.get("style"))}
+
+
+RECOGNIZERS = [rec_comparison, rec_facts, rec_mistakes, rec_route, rec_closing_panel, rec_star_tile, rec_rule, rec_question_row, rec_sequence, rec_chapter_kicker, rec_kicker, rec_title, rec_section_bar, rec_chips, rec_question_rows, rec_checklist,
                rec_example, rec_keep_in_mind, rec_apex_take, rec_comparison_strip, rec_worksheet, rec_story_bank,
                rec_important, rec_panel, rec_text, rec_container]
 
@@ -313,9 +406,15 @@ def to_block(el: Tag) -> dict:
     return {"type": "markup", "html": str(el)}
 
 
-def migrate() -> dict:
-    src = ra.read_member(SOURCE).decode("utf-8")
-    soup = BeautifulSoup(src, "html.parser")
+def engine_config(script: str) -> dict:
+    """window.APEX_CONFIG as the engine reads it: string fields and the closingStatement array."""
+    cfg = {k: v for k, v in re.findall(r'(\w+):\s*"((?:[^"\\]|\\.)*)"', script)}
+    m = re.search(r"closingStatement:\s*\[(.*?)\]", script, re.S)
+    cfg["closingStatement"] = re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)) if m else []
+    return cfg
+
+
+def write_engine_css() -> None:
     styles = PKG / "styles"
     styles.mkdir(exist_ok=True)
     engine = ra.read_member(ENGINE_CSS).decode("utf-8")
@@ -325,14 +424,25 @@ def migrate() -> dict:
         f"   ({ENGINE_CSS}, sha256 {ra.PINNED[ENGINE_CSS]}), with its three @font-face rules removed:\n"
         "   reference fonts are declared by apex_one.document.editorial (hash-pinned files, same family names). */\n"
         + engine_no_faces, encoding="utf-8")
-    local = soup.find("style").string
-    (styles / "skills_guide.css").write_text(
-        "/* Skills Guide (F2) component styles: verbatim from the approved STAR Method Guide\n"
-        f"   ({SOURCE}, sha256 {ra.PINNED[SOURCE]}). */" + local, encoding="utf-8")
 
-    cfg_script = soup.find("script", src=False).string
-    def cfgval(key):
-        return re.search(rf'{key}:\s*"([^"]*)"', cfg_script).group(1)
+
+def migrate(name: str) -> dict:
+    spec = DOCUMENTS[name]
+    member = spec["member"]
+    src = ra.read_member(member).decode("utf-8")
+    soup = BeautifulSoup(src, "html.parser")
+    write_engine_css()
+    stylesheet = f"{name}.css"
+    (PKG / "styles" / stylesheet).write_text(
+        f"/* {spec['family']} document styles: verbatim from the approved reference\n"
+        f"   ({member}, sha256 {ra.PINNED[member]}). */" + soup.find("style").string, encoding="utf-8")
+
+    cfg = engine_config(soup.find("script", src=False).string)
+    # structured binding data for data-field elements; the markup keeps its empty bound elements (bound at compile)
+    fields = {k: cfg[k] for k in sorted(ENGINE_FIELDS) if k in cfg}
+    validate_fields(fields)
+    for ref in referenced_fields(soup):
+        resolve(fields, ref)                 # every binding must resolve now, not at render time
 
     pages = []
     for sec in soup.select("section.page"):
@@ -346,21 +456,25 @@ def migrate() -> dict:
                 continue
             if isinstance(el, Tag):
                 blocks.append(to_block(el))
-        pages.append({"label": sec.get("data-label"), "variant": variant, "blocks": blocks})
-    doc = {"schema_version": 1, "id": "star-method-guide", "family": "skills-guide",
-           "source": {"archive": "references/00-claude-design-project/project.zip", "member": SOURCE,
-                      "sha256": ra.PINNED[SOURCE]},
-           "document": {"title": soup.title.get_text(), "lang": "ar", "dir": "rtl",
-                        "program_name": cfgval("programName"), "running_header": cfgval("runningHeader")},
-           "pages": pages}
-    out = PKG / "content" / "star_method_guide.yaml"
-    out.write_text("# STAR Method Guide: structured content migrated verbatim from the approved reference.\n"
-                   "# Generated by scripts/migrate_star_reference.py; words are never edited.\n"
+        page = {"label": sec.get("data-label"), "variant": variant, "blocks": blocks}
+        for attr in ("dir", "data-signature", "data-watermark"):
+            if sec.get(attr):
+                page[attr.replace("data-", "")] = sec[attr]
+        pages.append(page)
+    meta = {"title": soup.title.get_text(), "lang": soup.html.get("lang", "ar"), "dir": cfg.get("dir", "rtl"),
+            "program_name": cfg["programName"], "running_header": cfg.get("runningHeader", ""),
+            "stylesheet": stylesheet, "fields": fields}
+    doc = {"schema_version": 1, "id": spec["id"], "family": spec["family"],
+           "source": {"archive": ARCHIVE, "member": member, "sha256": ra.PINNED[member],
+                      "reference": spec["reference"], "data_fields": referenced_fields(soup)},
+           "document": meta, "pages": pages}
+    out = PKG / "content" / f"{name}.yaml"
+    out.write_text(f"# {meta['title']}: structured content migrated verbatim from the approved reference.\n"
+                   "# Generated by scripts/migrate_engine_reference.py; words are never edited.\n"
                    + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=100000), encoding="utf-8")
     return coverage(pages)
 
 
 if __name__ == "__main__":
-    cov = migrate()
-    print(cov)
-    sys.exit(0)
+    for doc_name in sys.argv[1:] or list(DOCUMENTS):
+        print(doc_name, migrate(doc_name))

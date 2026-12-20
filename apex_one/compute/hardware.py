@@ -98,10 +98,29 @@ def _playwright_browser_dirs() -> list[Path]:
     return [_CONTAINER_BROWSERS, home / "Library" / "Caches" / "ms-playwright", home / ".cache" / "ms-playwright"]
 
 
+def expected_chromium_revisions() -> set[int]:
+    """Chromium revisions the installed Playwright was built for (its driver's browsers.json). Empty if unknown."""
+    try:
+        import json
+
+        import playwright
+
+        data = json.loads((Path(playwright.__file__).parent / "driver" / "package" / "browsers.json")
+                          .read_text(encoding="utf-8"))
+        return {int(b["revision"]) for b in data.get("browsers", [])
+                if str(b.get("name", "")).startswith("chromium") and str(b.get("revision", "")).isdigit()}
+    except Exception:
+        return set()
+
+
 def find_chromium() -> str | None:
+    """APEX_CHROMIUM_PATH wins. Otherwise prefer the revision the installed Playwright declares (another Playwright
+    install may have left a newer, mismatched build in the shared cache); fall back to the newest revision found."""
     env = os.environ.get("APEX_CHROMIUM_PATH")
     if env and Path(env).exists():
         return env
+    expected = expected_chromium_revisions()
+    fallback: str | None = None
     for base in _playwright_browser_dirs():
         if not base.is_dir():
             continue
@@ -109,9 +128,12 @@ def find_chromium() -> str | None:
             # newest revision first; version-aware so chromium-1255 sorts above chromium-999
             hits = sorted(base.glob(pattern), key=lambda p: _revision(p, base), reverse=True)
             hits = [h for h in hits if os.access(h, os.X_OK)]
-            if hits:
-                return str(hits[0])
-    return None
+            for h in hits:
+                if _revision(h, base)[0] in expected:
+                    return str(h)
+            if hits and fallback is None:
+                fallback = str(hits[0])
+    return fallback
 
 
 def _revision(path: Path, base: Path) -> tuple[int, str]:

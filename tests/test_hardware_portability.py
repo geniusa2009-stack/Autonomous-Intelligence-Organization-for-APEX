@@ -23,6 +23,7 @@ def clean_env(monkeypatch, tmp_path):
     monkeypatch.delenv("APEX_CHROMIUM_PATH", raising=False)
     monkeypatch.delenv("PLAYWRIGHT_BROWSERS_PATH", raising=False)
     monkeypatch.setattr(hardware, "_CONTAINER_BROWSERS", tmp_path / "no-container")
+    monkeypatch.setattr(hardware, "expected_chromium_revisions", lambda: set())
     return home
 
 
@@ -74,3 +75,17 @@ def test_non_executable_and_missing_return_none(clean_env):
     stub.write_text("")
     stub.chmod(0o644)
     assert find_chromium() is None
+
+
+def test_the_revision_playwright_expects_wins_over_a_newer_one(clean_env, monkeypatch):
+    base = clean_env / "Library/Caches/ms-playwright"
+    pinned = _exe(base / "chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell")
+    _exe(base / "chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell")
+    monkeypatch.setattr(hardware, "expected_chromium_revisions", lambda: {1255})
+    assert find_chromium() == str(pinned)
+    monkeypatch.setattr(hardware, "expected_chromium_revisions", lambda: {1300})   # expected build not installed
+    assert find_chromium().endswith("chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell")
+
+
+def test_installed_playwright_declares_its_chromium_revision():
+    assert hardware.expected_chromium_revisions()            # read from the real driver package

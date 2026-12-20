@@ -22,9 +22,10 @@ from tests.conftest import requires_browser
 REF = REPO_ROOT / "references"
 DIRECTORY_PDF = REF / "01-directory" / "reference.pdf"
 SOURCE = "Global Scholarships - Schools Directory-print.dc.html"
-# visual-regression tolerance: share of pixels (per page, 100 dpi) differing by more than 32/255. Fixed here, never
-# updated automatically; the measured value at the spike was 0.0 (docs/design-system/PAGE_PROFILE_SPIKE.md).
-MAX_CHANGED_PCT = 0.05
+# visual-regression tolerance: share of pixels (per page, 100 dpi) differing by more than 32/255. Never updated
+# automatically; measured 0.0 (docs/design-system/PAGE_PROFILE_SPIKE.md). Tightened 2026-12-20 from 0.05: a one-line
+# date change measures only 0.038 % (Berea negative control).
+MAX_CHANGED_PCT = 0.005
 
 
 def _reference_entries() -> list[tuple[int, str, int, str | None]]:

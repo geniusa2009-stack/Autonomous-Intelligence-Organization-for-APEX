@@ -24,10 +24,12 @@ PINNED = {
         "e6476c1b80502924294eed40894c5b18e06c181444ca953e5334262df9c27724",
     "templates/apex-document/assets/fonts/NotoNaskhArabic-Variable.ttf":
         "67b5a525a661b607971fbd3f96a81b89d3a768e74534fca84f18ac97e6fab72f",
-    # implementation references (read by scripts/migrate_star_reference.py only, never at render time)
+    # implementation references (read by scripts/migrate_engine_reference.py only, never at render time)
     "templates/apex-document/apex-document.css": "e49077d25061b2039cec9dbf8e81d83cfe7bc9a243b685eff78ff96b9ad4df1e",
     "documents/star-method/STAR Method Guide.html":
         "4cad45923be413d9327d68c1d465770dcd697568f8a842d3e5793f57068f68f0",
+    "documents/berea-2027/Berea College Fall 2027 Guide.html":
+        "a04f5a2adbae92ec7ff31f2cbe1243a2b94116540887eec68139ea7568e76998",
 }
 LOGO = "assets/apex-logo.png"
 ROBOT_SOURCE = "templates/apex-document/apex-document.js"

@@ -1,4 +1,4 @@
-/* Skills Guide (F2) component styles: verbatim from the approved STAR Method Guide
+/* skills-guide document styles: verbatim from the approved reference
    (documents/star-method/STAR Method Guide.html, sha256 4cad45923be413d9327d68c1d465770dcd697568f8a842d3e5793f57068f68f0). */
 /* STAR-guide editorial pieces — APEX tokens only */
 .b-num{font-family:var(--font-latin);font-weight:700;line-height:.95;direction:ltr;unicode-bidi:isolate;letter-spacing:-.02em;background-image:var(--grad-silver-ink);-webkit-background-clip:text;background-clip:text;color:transparent}

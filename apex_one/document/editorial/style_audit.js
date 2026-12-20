@@ -20,8 +20,10 @@
       const rad = parseFloat(cs.borderTopLeftRadius) || 0;
       if (rad > 0) radii.push({cls: String(el.className).slice(0, 40), radius: cs.borderTopLeftRadius,
                                w: el.offsetWidth, h: el.offsetHeight});
-      if (el.matches('.body, .body-sm') && hasText && parseFloat(cs.fontSize) < 14)
-        smallBody.push({cls: String(el.className), size: cs.fontSize});
+      // running text: anything classed as body, or any element whose own text is longer than 70 characters
+      const ownText = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('').trim();
+      if (hasText && parseFloat(cs.fontSize) < 14 && (el.matches('.body, .body-sm') || ownText.length > 70))
+        smallBody.push({cls: String(el.className), size: cs.fontSize, chars: ownText.length});
       const boxed = (parseFloat(cs.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)/.test(cs.backgroundColor) ||
                      cs.backgroundImage.includes('gradient')) && r.width > 60 && r.height > 30 && !el.matches('.page');
       if (boxed && el.matches('.card, .s-ex, .keep-in-mind, .important, .apex-take, .fact, .b-panel, .quote-box, ' +

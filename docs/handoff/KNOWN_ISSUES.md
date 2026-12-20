@@ -154,11 +154,28 @@ images and vector paths are identical, and the difference persists with tagged o
 
 ## 23. STAR A4 has no approved reference
 **Current behavior:** the A4 PDF passes geometry, overflow and draft-profile QA, but is not pixel-matched.
-**Status:** open: human visual review of `artifacts/lab/editorial-star/a4/star_method_guide.pdf`.
+**Status:** open: human visual review of `artifacts/lab/editorial-star_method_guide/a4/star_method_guide.pdf`.
 
 ## 24. 53 STAR blocks remain verbatim markup leaves
 **Evidence:** `coverage()` reports 519 of 572 typed (90.7 %).
 **Status:** by design until Opportunity Spotlight proves reuse.
+
+## 25. The working copy must stay on an APFS/HFS+ disk, never a FAT32 or exFAT drive
+**Evidence (2026-12-20):**
+- FAT32 cannot store Unix permissions, so git showed 402 mode-only changes.
+- It cannot store the venv's symlinks, so `.venv/bin/python` was missing.
+**Current behavior:** the canonical working copy lives on the Mac's internal disk. External FAT32 drives hold only
+backups, references, exported PDFs and large artifacts, never `.venv` or the Playwright browser cache.
+**Status:** recorded (environment).
+
+## 26. Editorial fidelity pins Playwright 1.65.2 / Chromium 1255
+**Evidence:** `pyproject.toml` allows `playwright>=1.44`, and a fresh install pulled 1.66.1 (Chromium 1259).
+**Current behavior:** pinned manually in the venv; `find_chromium()` now selects the declared build.
+**Status:** open: decide whether to pin Playwright in `pyproject.toml`. Re-measure all parity on any upgrade.
+
+## 27. Berea 2027 Brief still has no approved PDF
+**Status:** open (owner input). Its HTML provides cross-family evidence for components (mistakes, route,
+comparison), but it cannot be pixel-tested.
 
 ## Owner-listed categories — what is known
 

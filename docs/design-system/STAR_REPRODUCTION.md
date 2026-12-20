@@ -1,7 +1,7 @@
 # STAR Method Guide: Letter reproduction and A4 reflow
 
-Date: 2026-12-01 (local session). Reproduce with `.venv/bin/python scripts/editorial_star_reproduction.py`. It writes
-the PDFs, per-page rasters, diff images and metrics to `artifacts/lab/editorial-star/` (gitignored).
+Date: 2026-12-01 (local session). Reproduce with `.venv/bin/python scripts/editorial_guide_reproduction.py star_method_guide`. It writes
+the PDFs, per-page rasters, diff images and metrics to `artifacts/lab/editorial-star_method_guide/` (gitignored).
 Reference: `references/02-star-guide/reference.pdf` (38 pages, US Letter; the visual source of truth).
 
 ## Architecture (template-engine family)
@@ -9,11 +9,11 @@ Reference: `references/02-star-guide/reference.pdf` (38 pages, US Letter; the vi
 | layer | module | what it does |
 |---|---|---|
 | content | `apex_one/document/editorial/content/star_method_guide.yaml` | 38 pages × blocks (572 blocks in a tree): the approved words verbatim plus per-instance layout overrides kept in a separate `layout` field |
-| migration | `scripts/migrate_star_reference.py` | one-time, deterministic: reads only hash-pinned archive files; a typed block is accepted only when its rendering is DOM-equivalent to the approved element, otherwise a verbatim `markup` leaf is kept |
+| migration | `scripts/migrate_engine_reference.py` | one-time, deterministic: reads only hash-pinned archive files; a typed block is accepted only when its rendering is DOM-equivalent to the approved element, otherwise a verbatim `markup` leaf is kept |
 | components | `apex_one/document/editorial/guide_blocks.py` | 23 block types (below), each emitting the engine's own markup |
 | page chrome | `apex_one/document/editorial/engine_chrome.py` | compile-time port of the engine's `build()`: watermark, cover logo / running header + silver hairline, page number `NN / NN`, footer peaks + chrome strip + navy band + robot dome; every piece inside its own page |
 | bidi | `apex_one/document/editorial/bidi.py` | compile-time port of the engine's `autoIsolate` (Latin runs inside Arabic wrapped in `<bdi>`, trailing `. , :` kept on the Arabic side), plus explicit helpers |
-| styles | `styles/engine.css` (the approved engine CSS, verbatim minus `@font-face`), `styles/skills_guide.css` (STAR's own styles, verbatim) | |
+| styles | `styles/engine.css` (the approved engine CSS, verbatim minus `@font-face`), `styles/star_method_guide.css` (STAR's own styles, verbatim) | |
 | composition | `apex_one/document/editorial/guide_document.py` | blocks → pages → chrome → bidi → stylesheet for the page profile |
 | render | `apex_one/document/editorial/render.py` | offline Chromium; font + image gate; rendered-font audit; geometry + computed-style audit; tagged PDF; render-mode stamp |
 
@@ -89,7 +89,7 @@ Every metric compares against the approved PDF, with both PDFs rasterised by the
   below 14 px.
 - **QA:** geometry and overflow QA show 0 problems, 38 / 38 / 38 footers, robots and page numbers, and reference
   fonts only.
-- **Needs human visual review:** the A4 PDF is `artifacts/lab/editorial-star/a4/star_method_guide.pdf`.
+- **Needs human visual review:** the A4 PDF is `artifacts/lab/editorial-star_method_guide/a4/star_method_guide.pdf`.
 
 ## Remaining visual differences
 - Letter: page 38 at 72 dpi only (rendering-engine difference, above); none at 150 or 300 dpi.

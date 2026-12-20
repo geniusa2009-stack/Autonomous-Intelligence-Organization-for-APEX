@@ -24,7 +24,8 @@ from tests.conftest import requires_browser
 
 STAR_PDF = REPO_ROOT / "references" / "02-star-guide" / "reference.pdf"
 SOURCE = "documents/star-method/STAR Method Guide.html"
-MAX_CHANGED_PCT = 0.05          # per page, 100 dpi, pixels differing by > 32/255. Fixed; never updated automatically.
+MAX_CHANGED_PCT = 0.005         # per page, 100 dpi, pixels differing by > 32/255. All approved references measure 0.0;
+# tightened 2026-12-20 from 0.05 after a one-line date change measured 0.038 % (Berea negative control). Never updated automatically.
 REF_FONTS = {"DejaVu Sans", "Noto Naskh Arabic"}
 
 
@@ -70,7 +71,7 @@ def test_engine_stylesheet_is_the_approved_one_without_font_faces():
                       .decode("utf-8"))
     assert body == approved
     star_local = BeautifulSoup(ra.read_member(SOURCE).decode("utf-8"), "html.parser").find("style").string
-    assert (STYLES_DIR / "skills_guide.css").read_text(encoding="utf-8").endswith(star_local)
+    assert (STYLES_DIR / "star_method_guide.css").read_text(encoding="utf-8").endswith(star_local)
 
 
 # ------------------------------------------------------------------ RTL / bidi engine
@@ -165,17 +166,18 @@ def a4(tmp_path_factory):
     return render_reference_guide("star_method_guide", tmp_path_factory.mktemp("star-a4"), profile_id="A4")
 
 
-def _chrome_checks(res, profile_id):
+def _chrome_checks(res, profile_id, n=38):
+    """Template-engine chrome on every page: numbering, one footer/robot/watermark, header, page isolation."""
     import pymupdf
 
     g = res.geometry
-    assert len(g["sheets"]) == 38 and g["allFooters"] == g["allRobots"] == 38
+    assert len(g["sheets"]) == n and g["allFooters"] == g["allRobots"] == n
     sheets = [s["sheet"] for s in g["sheets"]]
     for k, sh in enumerate(g["sheets"]):
         s = sh["sheet"]
-        assert [p["text"] for p in sh["pageNumbers"]] == [f"{k + 1:02d} / 38"]
+        assert [p["text"] for p in sh["pageNumbers"]] == [f"{k + 1:02d} / {n:02d}"]
         assert len(sh["footers"]) == len(sh["robots"]) == len(sh["watermarks"]) == 1
-        assert len(sh["headers"]) == (0 if k == 0 else 1)                       # running header on pages 2-38
+        assert len(sh["headers"]) == (0 if k == 0 else 1)                       # running header on pages 2..n
         for box in (sh["footers"][0], sh["robots"][0], sh["pageNumbers"][0]):
             assert s["x"] - 0.5 <= box["x"] and box["r"] <= s["r"] + 0.5 and s["y"] - 0.5 <= box["y"]
             assert box["b"] <= s["b"] + 0.5
@@ -184,7 +186,7 @@ def _chrome_checks(res, profile_id):
                     assert box["b"] <= other["y"] + 0.5 or box["y"] >= other["b"] - 0.5
         assert sh["overflowing"] == []
     doc = pymupdf.open(str(res.pdf_path))
-    assert doc.page_count == 38
+    assert doc.page_count == n
     pp = get_profile(profile_id)
     for p in doc:
         assert pp.matches_pdf_page(p.rect.width, p.rect.height)

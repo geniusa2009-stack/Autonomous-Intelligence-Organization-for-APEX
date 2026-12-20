@@ -163,3 +163,18 @@ Test status: `.venv/bin/python -m pytest` → 290 passed, 3 failed, 1 skipped of
 | Editorial QA profile | DRAFT (inactive) | config/editorial_qa_profile.yaml; 0 issues on Directory and STAR |
 
 Test status: `.venv/bin/python -m pytest` → 312 passed, 4 failed, 1 skipped of 317 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 9: Berea College Fall 2027 Guide and the generalized Spotlight pipeline (2026-12-20)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Environment pinned (Playwright 1.65.2, Chromium 1255) | DONE | find_chromium prefers the installed Playwright's declared build; Directory and STAR re-verified first |
+| Generalized template-engine migration + per-document stylesheets | DONE | scripts/migrate_engine_reference.py (STAR, Berea) |
+| `data-field` binding layer | DONE | apex_one/document/editorial/fields.py; 11 unit tests; 9 Berea bindings equal the engine's |
+| Berea Letter reproduction (33 pages) | VERIFIED | 0 differing pixels at 72/150/300 dpi; DOM equals the engine JS on all 33 pages |
+| Spotlight components | DONE | comparison, facts, mistakes, route, closing_panel; 524/587 Berea blocks typed |
+| Berea A4 reflow | DONE (human review pending) | 33 pages, no overflow, chrome intact |
+| Editorial QA profile (draft) | REFINED, still inactive | running-text rule extended; contrast recorded as a candidate |
+| Regression gate | TIGHTENED | 0.005 % per page (was 0.05 %) |
+
+Test status: `.venv/bin/python -m pytest` → 342 passed, 3 failed, 1 skipped of 346 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).

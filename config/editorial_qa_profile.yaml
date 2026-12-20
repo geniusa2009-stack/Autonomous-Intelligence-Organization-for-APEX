@@ -27,6 +27,8 @@ rules:
   body_text:
     severity: critical
     min_px: 14                       # engine rule: body text never below 14 px; add a page instead
+    applies_to: "elements classed .body / .body-sm, and any element whose own text exceeds 70 characters
+                 (Berea evidence 2026-12-20: no approved running text is below 14 px outside .body either)"
   card_density:
     severity: minor
     max_cards_per_page: 16           # measured max on approved STAR pages is 10 (checklists, mistakes, examples)
@@ -38,3 +40,11 @@ rules:
   raster:
     severity: critical
     rule: "no full-page raster images; the page stays vector"
+
+candidate_rules:                    # evidence gathered, NOT enforced by evaluate()
+  contrast:
+    proposed_severity: major
+    rule: "text over 20 characters reaches 3:1 against its composited background"
+    exemptions: "decorative ordinals, arrows and operators (silver numerals at about 2.3:1 are approved design)"
+    blocker: "needs alpha compositing of translucent overlays (the 5 % blueprint grid on navy panels) to avoid
+              false positives; measured approved violations after exemption: 0"

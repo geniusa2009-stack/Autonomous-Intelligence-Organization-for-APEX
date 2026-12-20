@@ -310,6 +310,28 @@ pixel-identical with tagging.
 - The legacy brand QA is unchanged.
 **Current status:** awaiting owner review; not wired into the pipeline.
 
+**Decision:** ADOPTED. Chromium selection prefers the build the installed Playwright declares: `APEX_CHROMIUM_PATH`,
+then the installed Playwright's own revision (its driver `browsers.json`) in the container and per-user caches, then
+the newest compatible build only when that revision is absent.
+**Evidence:** on 2026-12-20 another Playwright install left build 1259 in the shared cache, and the previous
+newest-first rule selected it under Playwright 1.65.2, which expects 1255.
+**Why:** driver and browser must match; parity is measured against a pinned engine.
+**Impact:** `apex_one/compute/hardware.py`; tests in `tests/test_hardware_portability.py`. No browser is deleted.
+**Current status:** adopted.
+
+**Decision:** ADOPTED. One migration and composition pipeline for every template-engine document.
+- A registry, per-document verbatim stylesheets, and structured `document.fields`.
+- `data-field` is bound strictly at compile time (`fields.py`): unknown, missing or empty values fail.
+- Spotlight components are added only where reuse is proven across the family.
+**Evidence:** Berea reproduces with 0 differing pixels at 72, 150 and 300 dpi on the first render; STAR is
+unchanged. **Current status:** adopted (STAR, Berea).
+
+**Decision:** ADOPTED. The editorial pixel-regression tolerance is tightened to 0.005 % per page (100 dpi, >32/255),
+from 0.05 %.
+**Evidence:** every approved reference measures 0.0 at 100 dpi; a one-line date change measured only 0.038 %.
+**Why:** a regression gate must catch a changed date. This is stricter, never looser, and is never updated
+automatically. **Current status:** adopted in the Directory, STAR and Berea tests.
+
 ---
 
 ## Owner proposals: status after the local session

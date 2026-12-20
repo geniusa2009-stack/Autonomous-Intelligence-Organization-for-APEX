@@ -1,0 +1,47 @@
+/* opportunity-spotlight document styles: verbatim from the approved reference
+   (documents/berea-2027/Berea College Fall 2027 Guide.html, sha256 a04f5a2adbae92ec7ff31f2cbe1243a2b94116540887eec68139ea7568e76998). */
+/* Berea-specific editorial pieces — APEX tokens only */
+.b-num{font-family:var(--font-latin);font-weight:700;line-height:.95;direction:ltr;unicode-bidi:isolate;letter-spacing:-.02em;background-image:var(--grad-silver-ink);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b-num--navy{background:none;color:var(--text-title)}
+.b-num--light{background-image:var(--grad-silver-text)}
+.b-statement{font-size:30px;line-height:1.6;font-weight:700;color:var(--text-title);text-wrap:balance}
+.b-statement--xl{font-size:40px;line-height:1.5}
+.b-lead{font-size:18px;line-height:1.85;font-weight:700;color:var(--text-title)}
+.b-rows{border-top:1px solid var(--border-color)}
+.b-row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;gap:8px;padding:13px 0;border-bottom:1px solid var(--border-color)}
+.b-row__n{font-family:var(--font-latin);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--apex-silver);direction:ltr;text-align:right}
+.b-row__t{font-size:17px;font-weight:700;color:var(--text-title);line-height:1.6}
+.b-row__en{font-family:var(--font-latin);font-size:19px;font-weight:700;color:var(--text-title);direction:ltr;text-align:right}
+.b-struck{color:var(--text-secondary);text-decoration:line-through;text-decoration-color:var(--apex-silver-mid);text-decoration-thickness:1.5px}
+.b-wrong{display:inline-flex;align-items:center;padding:3px 10px;border:1px solid var(--apex-navy);border-radius:var(--card-radius);font-size:12.5px;font-weight:700;color:var(--text-title)}
+.b-panel{position:relative;overflow:hidden;border-radius:var(--card-radius);background:var(--grad-navy-deep);color:var(--text-on-navy)}
+.b-panel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid-on-navy) 1px,transparent 1px),linear-gradient(90deg,var(--grid-on-navy) 1px,transparent 1px);background-size:16px 16px}
+.b-panel>*{position:relative}
+.b-panel .kicker{color:var(--apex-silver)}
+.b-panel p{color:var(--text-on-navy-soft)}
+.b-vrule{width:1px;background:var(--grad-silver-rule)}
+.b-split{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:26px}
+.b-q{font-size:16px;line-height:1.9;color:var(--text-primary);margin:0 0 8px}
+.b-en-quote{font-family:var(--font-latin);direction:ltr;text-align:left;font-size:17px;line-height:1.6;color:var(--text-title);font-weight:700}
+.b-eq{display:flex;align-items:center;justify-content:center;gap:12px;direction:ltr}
+.b-eq__op{font-family:var(--font-latin);font-size:26px;font-weight:700;color:var(--apex-silver)}
+.b-cell{padding:16px 18px;background:var(--apex-white)}
+.b-hair{height:1px;background:var(--grad-silver-rule)}
+.b-arrow{font-family:var(--font-latin);color:var(--apex-silver);font-size:15px;text-align:center;line-height:1}
+.b-ladder{display:flex;flex-direction:column;gap:4px}
+.b-ladder__step{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px;padding:10px 16px;border:1px solid var(--border-color);border-radius:var(--card-radius);font-size:17px;font-weight:700;color:var(--text-title)}
+.b-ladder__step span:first-child{font-family:var(--font-latin);font-size:12px;letter-spacing:.16em;color:var(--apex-silver);direction:ltr;text-align:right}
+.b-ladder__step--final{border-color:transparent;background:var(--grad-navy-bar);color:var(--text-on-navy)}
+.b-rail{position:relative;display:flex;flex-direction:column}
+.b-rail::before{content:"";position:absolute;top:18px;bottom:18px;inset-inline-start:17px;width:2px;background:var(--grad-silver-rule)}
+.b-rail__stop{position:relative;display:flex;align-items:center;gap:14px;height:44px}
+.b-rail__dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--apex-navy);color:var(--text-on-navy);display:flex;align-items:center;justify-content:center;font-family:var(--font-latin);font-size:11px;font-weight:700;letter-spacing:.08em}
+.b-rail__name{font-family:var(--font-latin);font-size:16px;font-weight:700;color:var(--text-title);unicode-bidi:isolate}
+.b-rail__stop--final .b-rail__dot{background-image:var(--grad-silver-fill);border:1px solid var(--apex-silver);color:var(--text-title)}
+.b-scale{position:relative;height:12px;border-radius:2px;background:var(--apex-light-gray);direction:ltr}
+.page[dir="rtl"] .micro.ar{font-family:var(--font-arabic);letter-spacing:0;font-size:13px;direction:rtl}
+.chip{font-family:var(--font-latin)}
+.chip.ar{font-family:var(--font-arabic)}
+.checklist__text{flex:1}
+.nw{white-space:nowrap}
+.b-scale__fill{position:absolute;top:0;bottom:0;background:var(--grad-navy-bar);border-radius:2px}

@@ -52,13 +52,16 @@ def r_title(b: Block) -> str:
 TEXT_CLASSES = {"body", "body-sm", "b-lead", "b-statement", "b-struck", "micro", "muted", "center", "ltr", "latin",
                 "ar", "align-start", "quote-box", "mt-s", "mt-m", "mt-l", "b-en-quote", "strong", "label", "h3",
                 "b-cell", "span-all", "silver-text", "silver-ink", "b-num", "b-num--navy", "b-num--light", "s-key",
-                "cover-eyebrow", "cover-program", "cover-year", "b-rail__dot", "num"}
+                "cover-eyebrow", "cover-program", "cover-year", "b-rail__dot", "num", "cover-subtitle",
+                "closing-panel__eyebrow", "closing-panel__line1", "closing-panel__line2", "closing-panel__foot",
+                "b-statement--xl", "body-sm", "b-row__en"}
 
 
 def r_text(b: Block) -> str:
-    """Paragraph-like text with engine classes (body, lead, statement, quote, micro...)."""
+    """Paragraph-like text with engine classes (body, lead, statement, quote, micro...). `field` names the engine
+    config key the text came from (`data-field`), kept so the page stays bindable."""
     tag = b.get("tag", "p")
-    return f"<{tag}{_attrs(b.get('classes'), _L(b))}>{b['html']}</{tag}>"
+    return f"<{tag}{_attrs(b.get('classes'), _L(b), data_field=b.get('field'))}>{b['html']}</{tag}>"
 
 
 def r_section_bar(b: Block) -> str:
@@ -200,6 +203,55 @@ def r_sequence(b: Block) -> str:
     return f'<div{_attrs("b-rail", _L(b))}>{inner}</div>'
 
 
+# ------------------------------------------------------------------ Opportunity Spotlight (F1) components
+
+def r_comparison(b: Block) -> str:
+    """Not-this / this comparison (`compare`): sides with a label and a value; `--no` / `--yes` mark the sides."""
+    sides = "".join(
+        f'<div{_attrs(["compare__side", f"compare__side--{s_["kind"]}"] if s_.get("kind") else "compare__side", s_.get("style"))}>'
+        f'<div{_attrs("compare__label", s_.get("label_style"))}>{s_["label"]}</div>'
+        + (f'<div{_attrs("compare__value", s_.get("value_style"))}>{s_["value"]}</div>' if "value" in s_ else "")
+        + "".join(render_block(c) for c in s_.get("blocks", [])) + "</div>"
+        for s_ in b["sides"])
+    return f'<div{_attrs(["compare", *b.get("classes", [])], _L(b))}>{sides}</div>'
+
+
+def r_facts(b: Block) -> str:
+    """Quick-facts grid: label / value tiles (`facts` / `fact`)."""
+    items = "".join(
+        f'<div{_attrs(["fact", *f.get("classes", [])], f.get("style"))}><div{_attrs("fact__label", f.get("label_style"))}>{f["label"]}</div>'
+        f'<div{_attrs(["fact__value", *f.get("value_classes", [])], f.get("value_style"))}>{f["value"]}</div></div>'
+        for f in b["items"])
+    return f'<div{_attrs(["facts", *b.get("classes", [])], _L(b))}>{items}</div>'
+
+
+def r_mistakes(b: Block) -> str:
+    """Numbered mistake cards: navy numeral tab + title (+ optional text)."""
+    items = "".join(
+        f'<div class="mistake"><div class="mistake__n"><span>{escape(m["n"])}</span></div>'
+        f'<div{_attrs("mistake__body", m.get("body_style"))}>'
+        f'<div{_attrs("mistake__title", m.get("title_style"))}>{m["title"]}</div>'
+        + (f'<div{_attrs("mistake__text", m.get("text_style"))}>{m["text"]}</div>' if m.get("text") else "")
+        + "</div></div>" for m in b["items"])
+    return f'<div{_attrs(["mistakes", *b.get("classes", [])], _L(b))}>{items}</div>'
+
+
+def r_route(b: Block) -> str:
+    """Route / sequence of stops separated by arrows (or another separator glyph)."""
+    parts = []
+    for i, st in enumerate(b["stops"]):
+        if i:
+            parts.append(f'<div{_attrs("route__arrow", b.get("arrow_style"))}>{escape(b["arrow"])}</div>')
+        parts.append(f'<div{_attrs("route__stop", st.get("style"))}>' +
+                     "".join(render_block(c) for c in st["blocks"]) + "</div>")
+    return f'<div{_attrs("route", _L(b))}>{"".join(parts)}</div>'
+
+
+def r_closing_panel(b: Block) -> str:
+    """Full-navy closing panel (the last page): eyebrow, statements, dash, foot, as child blocks."""
+    return f'<div{_attrs("closing-panel", _L(b))}>{"".join(render_block(c) for c in b["blocks"])}</div>'
+
+
 def r_markup(b: Block) -> str:
     """Verbatim fragment of an approved page (a one-off composition)."""
     return b["html"]
@@ -212,6 +264,8 @@ RENDERERS: dict[str, Callable[[Block], str]] = {
     "comparison_strip": r_comparison_strip, "worksheet": r_worksheet, "story_bank": r_story_bank, "markup": r_markup,
     "container": r_container, "panel": r_panel, "important": r_important, "star_tile": r_star_tile, "rule": r_rule,
     "question_row": r_question_row, "sequence": r_sequence,
+    "comparison": r_comparison, "facts": r_facts, "mistakes": r_mistakes, "route": r_route,
+    "closing_panel": r_closing_panel,
 }
 
 
