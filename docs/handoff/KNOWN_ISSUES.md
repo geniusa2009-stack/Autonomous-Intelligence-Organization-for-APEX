@@ -87,6 +87,9 @@ PDF.
 `PermissionError: [Errno 1] Operation not permitted`. It is intermittent: 3 tests failed in one run and 2 in the next
 (`test_fault_injection_drill_classifies_every_fault_without_false_zeros`,
 `test_measured_memory_lifecycle_of_own_fake_server`, `test_memory_that_does_not_come_back_is_flagged`).
+2026-12-21 (TGS phase): in the full run, the two memory tests failed earlier, with `RESOURCE_BLOCKED ... of the
+machine's 0.0 GB`. `resources.meminfo()` reads Linux `/proc/meminfo`, which macOS does not have. Run alone, the
+same file failed 3 tests with the `os.killpg` PermissionError. `apex_one/compute` is unchanged since `cbc7c61`.
 **Current behavior:** environment-only. The tests and code were deliberately not changed.
 **Workaround:** run `.venv/bin/python -m pytest -q tests/test_server_reliability.py` in a normal terminal.
 **Status:** open (environment).
@@ -176,6 +179,19 @@ backups, references, exported PDFs and large artifacts, never `.venv` or the Pla
 ## 27. Berea 2027 Brief still has no approved PDF
 **Status:** open (owner input). Its HTML provides cross-family evidence for components (mistakes, route,
 comparison), but it cannot be pixel-tested.
+
+## 28. TGS A4 has no approved reference
+**Status:** open (human review). The A4 output (23 pages, no overflow, chrome intact, no body text below 14 px) is
+for review only: no parity is claimed.
+
+## 29. 61 TGS blocks remain verbatim markup
+**Status:** by design. They are one-off compositions (cover hero, money hero, pattern flow, funding bars, stage rail,
+alumni profile, plan timeline, grids). They are typed only once FLEX or a later document proves reuse.
+
+## 30. The TGS source runtime cannot be executed offline
+**Evidence:** `support.js` loads React 18.3.1, ReactDOM and Babel from unpkg.com.
+**Status:** accepted. Validation compares the static structure, text, inline styles and logic values with the
+source, and the pixels with the approved PDF. No runtime-equivalence claim is made.
 
 ## Owner-listed categories — what is known
 

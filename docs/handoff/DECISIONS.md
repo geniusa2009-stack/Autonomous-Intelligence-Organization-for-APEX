@@ -332,6 +332,32 @@ from 0.05 %.
 **Why:** a regression gate must catch a changed date. This is stricter, never looser, and is never updated
 automatically. **Current status:** adopted in the Directory, STAR and Berea tests.
 
+**Decision:** ADOPTED. React / dc-runtime Claude Design sources are migrated by a static reader, never run.
+- `apex_one/document/editorial/dc_source.py` parses the template the way the runtime does: Chromium's
+  `template.innerHTML`, in a blank page with every request aborted. It reproduces the runtime's text rule, `sc-for`
+  and `{{ }}` holes.
+- Logic arrays are read as JSON literals; the logic class is never executed by the migration. A test runs it once,
+  offline with a stub base class, to prove the Python port returns the same values.
+- Unsupported constructs (tables, `sc-if`, `dc-import`, holes in attributes) fail explicitly.
+- Output is plain HTML/CSS: no React, Babel, CDN or script. The page frame is the shared DocPage chrome
+  (`components.editorial_page`), the same one Directory uses.
+- A block is typed only if its renderer reproduces the source fragment byte for byte; anything else stays verbatim.
+**Why:** the runtime loads React and Babel from unpkg, so it cannot render offline and its runtime equivalence cannot
+be measured. The approved PDF is the authority.
+**Evidence:** TGS reproduces with 0 differing pixels at 72, 150 and 300 dpi.
+**Current status:** adopted (TGS). Candidate for FLEX after review.
+
+**Decision:** ADOPTED. The DocPage frame reproduces the runtime's `html,body{height:100%}` with the print rule
+`body{background:#fff}`, in `docpage_css` only.
+**Evidence:** without it, page 1 has 17 vector paths against the reference's 18; the extra path is an invisible
+full-page white fill. With it, the paths are equal on all 23 pages. Directory, STAR and Berea CSS are unchanged.
+**Current status:** adopted (TGS).
+
+**Decision:** RECORDED. The pixel gate alone does not catch every one-glyph change. One digit of the TGS closing
+deadline (12.5 px text on navy) differs on 0.003 % of pixels, under the 0.005 % gate. The text comparison catches it,
+and both checks run in every parity test. Both negative controls are tests (`tests/test_editorial_tgs.py`).
+**Current status:** gate unchanged. The text check is mandatory alongside it, never optional.
+
 ---
 
 ## Owner proposals: status after the local session

@@ -61,6 +61,41 @@ The legacy rules reject every approved editorial reference:
   - up to 7 card-like boxes per page.
   All are within the draft rules.
 
+## TGS round (2026-12-21): seven outputs
+
+Measured on the rendered outputs (Chromium computed styles). "Boxes" counts every element with a border, an opaque
+background or a gradient fill, at least 60 × 30 px, with text inside; it does not use class names, because TGS has
+no classes. "Low contrast" counts text below 3:1.
+
+| output | pages | issues | classed cards / boxes (max per page) | gradients | radii | shadows | low contrast |
+|---|---|---|---|---|---|---|---|
+| Directory A4 | 4 | 0 | 0 / 0 | 2 | none | 0 | 4 |
+| STAR Letter | 38 | 0 | 10 / 20 | 8 | 2 px, 4 px, 50 % | 0 | 85 |
+| STAR A4 | 38 | 0 | 10 / 20 | 8 | 2 px, 4 px, 50 % | 0 | 85 |
+| Berea Letter | 33 | 0 | 7 / 14 | 7 | 2 px, 4 px, 50 % | 0 | 57 |
+| Berea A4 | 33 | 0 | 7 / 14 | 7 | 2 px, 4 px, 50 % | 0 | 57 |
+| TGS Letter | 23 | 0 | 0 / 15 | 10 | 4 px, 50 %, 999 px | 0 | 39 |
+| TGS A4 | 23 | 0 | 0 / 15 | 10 | 4 px, 50 %, 999 px | 0 | 39 |
+
+- **Violations:** none. **False positives:** none. No low-contrast text element is longer than 20 characters on any
+  output.
+- **What TGS adds:**
+  - **Gradients:** 10 distinct. New: the short silver rule `linear-gradient(90deg,#7b7e84,#f2f3f5)` and the
+    blueprint grid on the closing panel.
+  - **Colours:** on-dark blue-greys `#eef3ff`, `#cfd6e4`, `#9aa8c4` and `rgba(207,224,255,.28/.18)`. All cool; the
+    no-warm-colour rule holds.
+  - **Radius:** `999px` pill chips (pages 7, 14, 15, 17, 18). This is a new value; the radius rule still passes,
+    because it limits large radii on cards, not on chips.
+  - **Font size:** 11.5 px (pages 11, 13, 18) is new. The smallest size is still 10 px, for labels and kickers. The
+    longest run below 14 px has 56 characters (a struck search query on page 15), under the 70-character rule.
+  - **Chrome:** the DocPage page label ("NN / 23"), the first new chrome element since Directory. Footer, robot and
+    watermark counts are 1 per page.
+  - **Card density:** up to 15 boxes per page (page 10), between Berea (14) and STAR (20).
+  - **Component classes:** none. Every TGS style is inline, so the class-based card rule counts 0. **This is a gap
+    in the draft profile:** class-based card rules do not see class-less sources. Candidate fix (not enforced): count
+    by geometry, as the "boxes" column does.
+- **Profile:** unchanged and still inactive.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.

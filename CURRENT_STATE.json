@@ -1,6 +1,6 @@
 {
   "branch": "claude/charming-archimedes-2guzc9",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "maturity": {
     "BRAND_ASSETS_VALIDATED": "NO",
     "AUTHORIZED_APPROVER_CONFIGURED": "NO",
@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "342 passed, 3 failed, 1 skipped of 346 collected (local macOS session 2026-12-20, Berea phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox). Failures: 2 server-reliability tests blocked by the sandbox (os.killpg PermissionError, KNOWN_ISSUES #12) and the test-count consistency check (this record is not 346 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
+  "last_test_result": "370 passed, 3 failed, 1 skipped of 374 collected (local macOS session 2026-12-21, TGS phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox). Failures: 2 server-reliability tests blocked by the sandbox environment (KNOWN_ISSUES #12) and the test-count consistency check (this record is not 374 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,

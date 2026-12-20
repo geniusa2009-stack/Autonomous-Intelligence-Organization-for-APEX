@@ -30,6 +30,13 @@ PINNED = {
         "4cad45923be413d9327d68c1d465770dcd697568f8a842d3e5793f57068f68f0",
     "documents/berea-2027/Berea College Fall 2027 Guide.html":
         "a04f5a2adbae92ec7ff31f2cbe1243a2b94116540887eec68139ea7568e76998",
+    # dc-runtime (React DocPage) sources: read statically by scripts/migrate_react_reference.py, never executed
+    "TGS 2027-28 Spotlight.dc.html": "31e1a0ed4a3f4cef4dcad757b647f160915db7f3358e33e6aff4f53322219ef8",
+    # the dc-runtime and design-system bundle: read only to validate that the static reader and the chrome port
+    # follow the approved runtime's rules (tests), never loaded into a render
+    "support.js": "8fe7df74405f3c55f49b7249c74ea1397e65d07dea2b1bd3b4a489bec2e28cbe",
+    "_ds/apex-design-system-81f55ba4-1964-4be5-bb72-4c288369ec80/_ds_bundle.js":
+        "04e6b3091e34bb0362ce00bcc9647dc9acbb4226a9faa7c5970aae34e5314e2e",
 }
 LOGO = "assets/apex-logo.png"
 ROBOT_SOURCE = "templates/apex-document/apex-document.js"

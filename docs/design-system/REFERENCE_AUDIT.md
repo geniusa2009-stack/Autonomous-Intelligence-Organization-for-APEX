@@ -43,7 +43,7 @@ therefore reproduce **exactly, offline, across Chromium versions**. In every pla
 (DejaVu Sans 400/700 and Noto Naskh Arabic 400–700), no page triggered the engine's overflow guard, and no network
 request was attempted.
 
-**dc-runtime references (Directory, TGS, FLEX) were not re-rendered.** `support.js` loads React 18.3.1, ReactDOM and
+**dc-runtime references (Directory, TGS, FLEX) were not re-rendered.** (TGS is now reproduced pixel-exactly from a static reading of its source: §3.5.) `support.js` loads React 18.3.1, ReactDOM and
 Babel from `unpkg.com` at run time, so these sources cannot render offline or deterministically. Their page counts
 match the PDFs (4 / 23 / 28 `DocPage` instances). For these three, the PDF alone is the pixel truth. Their PDFs date
 from 2026-10-06 (TGS), 2026-10-09 (FLEX) and 2026-11-22 (Directory), while the archive was exported on 2026-12-01, so
@@ -154,14 +154,76 @@ header, footer peaks with the robot dome, and page number. Only differences from
 
 ### 3.5 TGS 2027-28 Spotlight (`05-tgs-spotlight`)
 
-- **Pages:** 23.
-- **Page families:** spotlight-cover (with a 4-country tile row and route), not-a-trip, quick-facts (3×3 fact grid), what-they-look-for (numbered traits 01–04 with section bars), the-pattern (8-node flow), how-learning-works, eligibility, English, application stages (4 numbered stage blocks), APEX TAKE, the money ($94,050 hero), most-important-point, financial documents, essays, why-TGS, an-Egyptian-at-TGS (profile), common mistakes (6 cards), APEX TAKE, your plan (vertical timeline), before-you-submit checklist, in the end, closing.
-- **Page size:** Letter.
-- **Typography:** the engine origin; body 14.5–15 px in the inline styles; display numbers (money hero "$94,050" at 92 px with "$188,100" at 24 px; deadline "1" and "15").
-- **Colours:** the widest inline use of the palette: `#12264d` ×293, `#e4e6ea` ×143, `#7d8593`, `#3a3f47`, `#a7adb6`, `#b9bfc9`, `#c4c6ca`, `#8b929d`, `#f3f5f8`, `#1c3766`, `#f4f6fa`, `#142a5c`, `#0b1838`.
-- **Unique components:** money hero (outlined gradient numeral on a deep-navy panel, with a sub-line and a secondary amount); 4-country tile strip; trait card with a numbered navy tag; aid-flow (3 boxes with arrows).
-- **Implementation:** React `DocPage` × 23 and `SectionBar` × 11. Everything else is inline-styled `div`s (885 `style=`).
-- **PDF vs HTML:** not re-rendered (dc-runtime); page count matches.
+Audited in full on 2026-12-21 before migration (the TGS phase). Counts come from the pinned source, parsed the way the
+dc-runtime parses it (`apex_one/document/editorial/dc_source.py`), and from the approved PDF.
+
+- **Pages:** 23 `DocPage` instances, one per PDF page. All `dir="rtl"`. Page 1 is `variant="first"` (cover logo, body
+  top 192); pages 2–23 are `continuation` with the running header "THINK Global School" (body top 96, bottom 88).
+  Every page carries its label literally (`page-label="NN / 23"`) and `signature="{{ signature }}"` (prop default
+  `dome`).
+- **Page structures and families** (top-level blocks per page in brackets):
+
+  | page | family | page | family |
+  |---|---|---|---|
+  | 1 | spotlight cover: kicker, name, silver-ink year, quote box, 4-country route, 3 facts (1) | 13 | most-important-point: Need-Aware hero, funding bars, APEX TAKE (7) |
+  | 2 | not-a-trip: struck misconception, 7 numbered steps, deadline + decision cards (10) | 14 | financial documents: doc tiles, chip callout, cost / not-cost lists (9) |
+  | 3 | quick facts: 3×3 fact grid, 3 stat tiles (6) | 15 | essays: 5 prompt tiles, worked example with steps and tags (6) |
+  | 4 | what TGS looks for: anti-list, trait cards 01–02 (7) | 16 | why TGS: worst / strongest answer, 6 interview questions (7) |
+  | 5 | trait cards 03–04 (2) | 17 | an Egyptian at TGS: alumni profile, 5-node pattern (8) |
+  | 6 | the pattern: 8-node two-row flow, founder comparison (9) | 18 | common mistakes: 6 numbered cards (3) |
+  | 7 | how learning works: struck chain, 3 pillars, term rhythm bar, callout (11) | 19 | APEX TAKE, project ideas by interest (5) |
+  | 8 | eligibility: 3 facts, grades, APEX TAKE (9) | 20 | your plan: vertical timeline (4) |
+  | 9 | English: skill tiles, 5-stage admissions timeline (9) | 21 | checklist: 11 items from the dc logic (`sc-for`) (4) |
+  | 10 | stage 01: application parts, PBL challenge steps (10) | 22 | in the end: countries, traits grid, callout (9) |
+  | 11 | stages 02–04 rail, APEX TAKE (2) | 23 | closing panel (full-height navy, blueprint grid) (1) |
+  | 12 | the money: $94,050 hero, aid flow (7) | | **146 top-level blocks** |
+
+- **Inline styles:** 885 `style=` attributes, 415 distinct strings, one CSS variable only (`var(--font-doc-latin)`,
+  195×). Most used properties: color 580, font-size 530, font-weight 340, border-radius 268, padding 259, font-family 195,
+  display 182. Layout is grid/flex inline (`grid-template-columns` 49×), never a class.
+- **Repeated patterns** (identical declarations, measured; also present in FLEX unless noted): kicker 17
+  (`11px / .32em / #7d8593`, LTR, right-aligned); page title 16 (24 / 26 / 28 px, line-height 1.5, navy); body
+  paragraph 26 (15 px / 1.9 or 14.5 px / 1.85, `#3a3f47`); `SectionBar` 11 (level 1 ×10, level 2 ×1 with a Latin
+  `accent`); APEX TAKE panel 4 (deep-navy gradient, silver label with a short rule); silver-rule callout 3
+  (`#f3f5f8`, 3 px silver edge on the inline-start side); numbered trait card 4 (navy bar, silver numeral, Latin
+  title, Arabic note); closing panel 1 (FLEX: grid texture ×3). TGS only: the checklist row (`28px 22px 1fr` grid,
+  checkbox square), generated by `sc-for` from the logic's `items` array.
+- **One-off compositions:** the cover hero; the $94,050 money hero (92 px silver numeral, $188,100 at 24 px); the
+  8-node pattern flow; the funding bars (page 13); the admissions stage rail (pages 9 and 11); the alumni profile
+  (page 17); the vertical plan timeline (page 20).
+- **Chrome variant:** the design system's React `DocPage` + `PeakFooter` + `ApexRobot` (glow), the same component the
+  approved Directory print uses, here at Letter with page labels and RTL pages. Geometry equals the template-engine
+  chrome used by STAR / Berea (same tokens: watermark 537.6 × 469.23 at 4 %, cover logo 129.6 × 113.12, header at 38,
+  footer 66, label 8 px .2em white 75 %); the DOM implementation differs, so it is reproduced as the DocPage variant
+  (`components.editorial_page`), not through the engine port.
+- **Fonts:** stacks `--font-doc` DejaVu Sans → Noto Naskh Arabic, `--font-doc-latin` DejaVu Sans → Sora, `--font-doc-arabic`
+  Noto Naskh Arabic → DejaVu Sans (RTL pages use the Arabic stack). PDF: DejaVuSans and DejaVuSans-Bold (Type0) and Noto
+  Naskh Arabic (variable, Type3). Sora is declared but never renders a glyph.
+- **Colours:** navy `#12264d` ×291, hairline `#e4e6ea` ×143, muted `#7d8593` ×102, body `#3a3f47` ×84, white ×80,
+  silvers (`#a7adb6`, `#b9bfc9`, `#c4c6ca`, `#8b929d`, `#dfe2e6`, `#f2f3f5`, `#7b7e84`), surfaces (`#f3f5f8`,
+  `#f4f6fa`), deep navies (`#1c3766`, `#142a5c`, `#0b1838`, `#070f26`), and on-dark blue-greys new to the editorial
+  outputs: `#eef3ff`, `#cfd6e4`, `#9aa8c4`, `rgba(207,224,255,.28 / .18)`. No warm colour.
+- **Gradients:** 10 distinct: navy bar ×22, silver text ×16, deep panel ×13, short silver rule
+  (`90deg,#7b7e84,#f2f3f5`) ×5, silver fill ×5, silver edge ×3, silver rule ×2, chrome strip as a 2 px rule ×2,
+  silver ink ×1, blueprint grid ×1.
+- **Assets:** no `<img>` in any page body. The only raster is the DocPage logo (`./assets/apex-logo.png` = the pinned
+  reference PNG) as cover logo and watermark; the robot comes from the PeakFooter. One inline SVG exists, in the
+  bundler thumbnail `<template>`, which is never printed.
+- **Bidi:** no runtime isolation (unlike the template engine's `autoIsolate`): 118 explicit `<bdi>`, 100 `dir="ltr"`
+  elements (all Latin kickers, numerals, English labels) and 13 element-level `dir="rtl"` inside LTR grids.
+- **Data-bearing text:** deadline "1 ديسمبر 2026" (pages 2, 9, 10, 20, 23), decision "15 مارس 2027", cost $94,050 /
+  $188,100, cohort 27, 21 countries, ~10 % acceptance, birth date after 1 June 2010, Grade 10 → 11, the 2027–28 route
+  Botswana → Mexico → India → Greece, fee ~$100, the 11 checklist items (logic array).
+- **Special typography:** silver-gradient text via `background-clip:text` 17×; display sizes 84 px (year) and 92 px
+  (cost); struck examples (`text-decoration: line-through` with a coloured decoration) 16×; pill chips (`999px`) in 5
+  places; `text-wrap: pretty` once.
+- **Page-specific exceptions:** the cover body is a full-height flex column; the closing panel is `flex:1` (fills the
+  page); pages 5 and 11 have no kicker or title; page 21's rows come from `sc-for`; page 1 carries one extra invisible
+  full-page white fill (the runtime's `html,body{height:100%}` with the print `body{background:#fff}`).
+- **Runtime:** `support.js` loads React 18.3.1, ReactDOM and Babel from `unpkg.com`; the source cannot run offline. Its
+  parsing rules are reproduced statically instead: newline-only text nodes are dropped, text containing a space is
+  kept, `x-import` children are wrapped in `display:contents`.
+- **PDF vs reproduction:** **pixel-identical** at 72, 150 and 300 dpi after migration (`TGS_REPRODUCTION.md`).
 - **Defects:** none visible in the PDF.
 
 ### 3.6 FLEX Global 2027-28 (`06-flex-global`)

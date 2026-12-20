@@ -178,3 +178,20 @@ Test status: `.venv/bin/python -m pytest` → 312 passed, 4 failed, 1 skipped of
 | Regression gate | TIGHTENED | 0.005 % per page (was 0.05 %) |
 
 Test status: `.venv/bin/python -m pytest` → 342 passed, 3 failed, 1 skipped of 346 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 10: TGS 2027-28 Spotlight and the React-source migration path (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| TGS source audit (React / dc-runtime) | DONE | REFERENCE_AUDIT.md §3.5: 23 DocPages, 885 inline styles, 146 blocks, runtime rules |
+| React-source migration path | DONE | dc_source.py static reader + scripts/migrate_react_reference.py; no React, Babel, CDN or script in the output |
+| TGS Letter reproduction (23 pages) | VERIFIED | 0 differing pixels at 72/150/300 dpi; text, fonts, images, paths identical |
+| Source validation | DONE | page bodies byte-equal to the expanded source; logic port equals the source logic |
+| DocPage components | DONE | 85/146 blocks typed (58.2 %); 8 shared Spotlight components |
+| TGS A4 variant | DONE (human review pending) | 23 pages, no overflow, chrome intact |
+| Negative controls | DONE | checklist swap: page 21 only; one deadline digit: 0.003 % (under the gate), caught by text |
+| Editorial QA profile (draft) | MEASURED on 7 outputs, still inactive | 0 issues; class-less sources noted as a gap |
+| Regressions | VERIFIED | Directory 0 px; STAR unchanged (known p38 72 dpi); Berea 0 px; legacy A4 identical |
+
+Test status: `.venv/bin/python -m pytest` → 370 passed, 3 failed, 1 skipped of 374 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+

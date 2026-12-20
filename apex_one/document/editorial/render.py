@@ -194,3 +194,33 @@ def render_reference_guide(name: str, out_dir: Path, *, profile_id: str = "LETTE
                                                           "method": "zoom", "document": name}), encoding="utf-8")
     (out_dir / "geometry.json").write_text(json.dumps(res.geometry, indent=1), encoding="utf-8")
     return res
+
+
+def build_docpage_html(name: str, out_dir: Path, *, profile: PageProfile, mode: RenderMode,
+                       doc: dict[str, Any] | None = None) -> Path:
+    """A `DocPage` (React-source) document as static offline HTML: no React, Babel, runtime script or network."""
+    from apex_one.document.editorial.docpage_document import DOCPAGE_FONT_KEYS, compose_docpage, load_docpage
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if mode != RenderMode.REFERENCE:
+        _production_assets()                     # raises: no production brand assets / typography yet
+    (out_dir / "assets").mkdir(parents=True, exist_ok=True)
+    (out_dir / "assets" / "reference-logo.png").write_bytes(ra.logo_png())
+    ra.install_fonts(out_dir / "fonts", DOCPAGE_FONT_KEYS)
+    assets = PageAssets(logo_src="assets/reference-logo.png", robot_svg_for=ra.robot_svg)
+    html = compose_docpage(doc or load_docpage(name), load_tokens(), profile, assets, mode=mode)
+    path = out_dir / f"{name}.html"
+    path.write_text(html, encoding="utf-8")
+    return path
+
+
+def render_reference_docpage(name: str, out_dir: Path, *, profile_id: str = "LETTER",
+                             doc: dict[str, Any] | None = None) -> EditorialRender:
+    """Reproduce an approved DocPage reference (REFERENCE mode: never releasable)."""
+    profile = get_profile(profile_id)
+    html = build_docpage_html(name, out_dir, profile=profile, mode=RenderMode.REFERENCE, doc=doc)
+    res = render_html_to_pdf(html, out_dir / f"{name}.pdf", profile, method="zoom", mode=RenderMode.REFERENCE)
+    (out_dir / "render_mode.json").write_text(json.dumps({"mode": res.mode.value, "profile": profile.id,
+                                                          "method": "zoom", "document": name}), encoding="utf-8")
+    (out_dir / "geometry.json").write_text(json.dumps(res.geometry, indent=1), encoding="utf-8")
+    return res
