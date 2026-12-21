@@ -38,11 +38,26 @@ def _tgs_values(props: dict[str, Any], arrays: dict[str, list[str]]) -> dict[str
             "checklist": [{"t": t, "n": f"{i + 1:02d}"} for i, t in enumerate(arrays["items"])]}
 
 
+def _flex_values(props: dict[str, Any], arrays: dict[str, list]) -> dict[str, Any]:
+    """Port of the FLEX logic `renderVals()`: stories / questions / checklist numbered with 2 digits, plan with plain
+    integers (`n: i + 1`, rendered by the template as "1" … "8")."""
+    def pad(i: int) -> str:
+        return f"{i + 1:02d}"
+    return {"signature": props.get("signature") or "dome",
+            "stories": [{"tag": tag, "t": t, "n": pad(i)} for i, (tag, t) in enumerate(arrays["stories"])],
+            "questions": [{"t": t, "n": pad(i)} for i, t in enumerate(arrays["questions"])],
+            "plan": [{"t": t, "d": d, "n": i + 1} for i, (t, d) in enumerate(arrays["plan"])],
+            "checklist": [{"t": t, "n": pad(i)} for i, t in enumerate(arrays["items"])]}
+
+
 # Registered DocPage documents: name -> archive member, ids, family, logic port.
 DOCUMENTS: dict[str, dict[str, Any]] = {
     "tgs_spotlight": {"member": "TGS 2027-28 Spotlight.dc.html", "id": "tgs-2027-28-spotlight",
                       "title": "TGS 2027-28 Spotlight", "family": "opportunity-spotlight",
                       "reference": "references/05-tgs-spotlight/", "values": _tgs_values},
+    "flex_global": {"member": "FLEX Global 2027-28.dc.html", "id": "flex-global-2027-28",
+                    "title": "FLEX Global 2027-28", "family": "opportunity-spotlight",
+                    "reference": "references/06-flex-global/", "values": _flex_values},
 }
 
 
@@ -55,23 +70,50 @@ def logic_values(name: str, src: str) -> dict[str, Any]:
     return port(dc.dc_props(src), dc.string_array_literals(dc.dc_logic(src)))
 
 
-def doc_pages(src: str, vals: dict[str, Any]) -> list[dc.XImport]:
+# FLEX wraps every DocPage in a page frame the size of the page itself (no background, border or padding), so the
+# frame adds nothing to the layout. It is accepted only in exactly this form; anything else between pages is refused.
+PAGE_FRAME_STYLE = "width:816px;height:1056px"
+
+
+def _kids(n: dc.Node) -> list[dc.Node]:
+    return [c for c in n["c"] if not ("x" in c and not dc.keep_text(c["x"]))]
+
+
+def page_frame(n: dc.Node, i: int) -> dc.Node:
+    """The DocPage inside a FLEX page frame `<div data-document-role="page" data-label="Page N" style=…>`."""
+    want = [["data-document-role", "page"], ["data-label", f"Page {i}"], ["style", PAGE_FRAME_STYLE]]
+    kids = _kids(n)
+    if n["a"] != want or len(kids) != 1 or kids[0].get("t") != "x-import":
+        raise dc.DcSourceError(f"page {i}: unsupported page frame {n['a']} with {len(kids)} children")
+    return kids[0]
+
+
+def doc_pages(src: str, vals: dict[str, Any], *, frames: list[bool] | None = None) -> list[dc.XImport]:
     tree = dc.parse_fragment(dc.dc_template(src))
     doc = dc.find(tree, lambda n: dc.attrs(n).get("id") == "doc")
     if doc is None:
         raise dc.DcSourceError("no #doc container")
     pages = []
+    seen: list[bool] = []
     for n in doc["c"]:
         if "x" in n:
             if dc.keep_text(n["x"]):
                 raise dc.DcSourceError(f"text between pages: {n['x'][:40]!r}")
             continue
+        framed = n["t"] == "div"
+        if framed:
+            n = page_frame(n, len(pages) + 1)
+        seen.append(framed)
         if n["t"] != "x-import":
             raise dc.DcSourceError(f"<{n['t']}> between pages")
         x = dc.ximport(n, vals)
         if x.component != "DocPage":
             raise dc.DcSourceError(f"{x.component} between pages")
         pages.append(x)
+    if len(set(seen)) > 1:
+        raise dc.DcSourceError("some pages are framed and some are not")
+    if frames is not None:
+        frames[:] = seen
     return pages
 
 
@@ -104,7 +146,8 @@ def migrate(name: str) -> dict[str, Any]:
     spec = DOCUMENTS[name]
     src = read_source(name)
     vals = logic_values(name, src)
-    pages = doc_pages(src, vals)
+    frames: list[bool] = []
+    pages = doc_pages(src, vals, frames=frames)
     total = len(pages)
     program = None
     out_pages = []
@@ -130,7 +173,8 @@ def migrate(name: str) -> dict[str, Any]:
         "document": {"id": spec["id"], "title": spec["title"], "family": spec["family"], "program_name": program,
                      "brand": "APEX", "signature": vals.get("signature", "dome"), "page_numbers": True},
         "source": {"archive": ARCHIVE, "member": spec["member"], "sha256": ra.PINNED[spec["member"]],
-                   "reference": spec["reference"], "engine": "dc-runtime (React DocPage), read statically"},
+                   "reference": spec["reference"], "engine": "dc-runtime (React DocPage), read statically",
+                   **({"page_frame": PAGE_FRAME_STYLE} if any(frames) else {})},
         "pages": out_pages,
     }
 

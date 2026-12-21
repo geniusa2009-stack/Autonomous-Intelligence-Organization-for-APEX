@@ -358,6 +358,34 @@ deadline (12.5 px text on navy) differs on 0.003 % of pixels, under the 0.005 % 
 and both checks run in every parity test. Both negative controls are tests (`tests/test_editorial_tgs.py`).
 **Current status:** gate unchanged. The text check is mandatory alongside it, never optional.
 
+**Decision:** ADOPTED. The React-source migration path is shared across DocPage documents. FLEX was reproduced with the
+TGS reader, migration, components, chrome and renderer; no second parser or stack was added.
+- Shared changes were limited to:
+  - reading arrays of string pairs;
+  - accepting FLEX's exact, layout-neutral page frame;
+  - two component fields (APEX TAKE label, closing-panel type scale) whose defaults are the TGS values.
+- FLEX-specific structures are separate, documented types: `story_bank`, `question_list`, `plan_steps`,
+  `checklist_rows`, and the `muted` paragraph variant. None is a hidden conditional.
+**Evidence:** after each shared change, TGS re-migrates to the identical committed YAML and stays pixel-exact at 72,
+150 and 300 dpi. The eight shared Spotlight components render byte-identically to their sources in both documents.
+**Current status:** adopted (TGS, FLEX).
+
+**Decision:** RECORDED. FLEX Letter has a residual 1–2 pages per dpi of glyph-level pixel differences (≤ 0.001 % of
+pixels > 32/255). They are classified as PDF float noise.
+**Evidence:**
+- The content streams have the same operators and glyphs as the reference.
+- Only the combining-mark offsets differ, by one float32 step (≤ 3.1 × 10⁻⁵ pt).
+- TGS has twice that drift and is pixel-exact.
+- A different page flips at each dpi, and the page frame does not change it.
+**Why acceptable:** it is under the unchanged 0.005 % gate with a 5× margin, while text, fonts, images and paths are
+identical. **Current status:** recorded. The gate is not loosened.
+
+**Decision:** PROPOSED (draft profile, inactive). Card density uses the larger of the class-based count and a
+class-independent geometry count.
+**Evidence:** TGS and FLEX have no classes (class count 0, geometry up to 15 and 16). No false positive on the nine
+approved outputs; the threshold of 16 is unchanged, and FLEX page 19 sits at it.
+**Current status:** in the draft profile; activation is still an owner decision.
+
 ---
 
 ## Owner proposals: status after the local session

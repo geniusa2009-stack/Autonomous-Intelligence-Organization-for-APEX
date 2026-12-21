@@ -228,12 +228,73 @@ dc-runtime parses it (`apex_one/document/editorial/dc_source.py`), and from the 
 
 ### 3.6 FLEX Global 2027-28 (`06-flex-global`)
 
-- **Pages:** 28.
-- **Page families:** spotlight-cover (with depart/return route), not-a-summer-camp, quick facts (5:00 PM deadline hero), age check (date-range bar), APEX TAKE, trait cards (Adaptability 01, Leadership 02, Independence 03, English 04), application format, send-it (email hero), inside-the-form (document checkboxes), application flow (6-node timeline), interviews, pre-departure, financial coverage ("Fully Funded" hero), personal extras, host family, essays, story bank, interview, Egyptian examples, be yourself, numbered key points, important, deadline, action plan (8 steps), final checklist, in the end, closing.
-- **Typography / colours:** as TGS; uses `#070f26` (deepest navy) 22 times.
-- **Unique components:** age-eligibility date bar; email hero; "Fully Funded" gradient headline; document checkbox list; 8-step action grid.
-- **Implementation:** React `DocPage` × 28 and `SectionBar` × 12, with 911 inline styles.
-- **PDF vs HTML:** not re-rendered; page count matches.
+Audited in full on 2026-12-21, before migration, with the same static reader as TGS (§3.5).
+
+- **Pages:** 28 `DocPage`s, one per PDF page, all `dir="rtl"`. Page 1 is `variant="first"`; pages 2–28 are
+  `continuation`, with the running header "FLEX Global". Labels are literal `NN / 28`, the logo is
+  `./assets/apex-logo.png` and the signature is `{{ signature }}` (default `dome`): the same props as TGS.
+- **Page frame (new):** every DocPage sits in
+  `<div data-document-role="page" data-label="Page N" style="width:816px;height:1056px">`. That is the page's own
+  size, with no fill, border or padding. Rendering with and without it gives identical output, so the migration
+  validates it exactly and unwraps it.
+- **Page families (top-level blocks):**
+  - p1 cover with the depart/return route (1)
+  - p2 not-a-summer-camp (9)
+  - p3 quick facts with the 5:00 PM deadline hero (7)
+  - p4 age check with the date-range bar (11)
+  - p5 eligibility and APEX TAKE (7)
+  - p6–8 trait cards 01–04 (Adaptability, Leadership, Independence, English) and APEX TAKE (4 / 2 / 2)
+  - p9 application format (8)
+  - p10 send-it, with the email hero (10)
+  - p11 inside-the-form, with document checkboxes (9)
+  - p12 application flow, a 6-node timeline (11)
+  - p13 interviews and the bar comparison (13)
+  - p14 "Fully Funded" (5)
+  - p15–17 personal extras, host family and essays (6 / 13 / 8)
+  - p18 story bank, `sc-for` stories (5)
+  - p19 interview: "Be normal." and `sc-for` questions (12)
+  - p20 Egyptian examples, two person cards (4)
+  - p21–22 be yourself and numbered key points (7 / 6)
+  - p23 important (7)
+  - p24 deadline (6)
+  - p25 action plan, `sc-for` plan (4)
+  - p26 checklist, `sc-for` checklist (4)
+  - p27 in the end (8)
+  - p28 closing panel (1)
+  - **190 top-level blocks** in total.
+- **Logic:** four arrays: `stories` (8 [tag, text] pairs), `questions` (8), `plan` (8 [title, detail] pairs, numbered
+  `i + 1`, not zero-padded) and `items` (16, the checklist). TGS has one string array. They are read as JSON literals
+  and never executed.
+- **Inline styles:** 911 `style=` attributes, 450 distinct, one CSS variable (`var(--font-doc-latin)` ×184). The most
+  used properties are color 583, font-size 546, font-weight 391, padding 259 and border-radius 256.
+- **Typography:** the same stacks and faces as TGS. 34 font sizes from 9.5 px to 96 px. New against TGS: 9.5, 13.5,
+  30, 36, 62, 76 and 96 px. 9.5 px is used only by the "STEP" label.
+- **Colours:** the TGS families, plus more alpha steps of `rgba(207,224,255,…)` (.16 / .2 / .24 / .3 / .32) and
+  `#4a5160`. All cool, none warm.
+- **Gradients:** 10, none new: every one already occurs in TGS.
+- **Radii:** 4 px (223), 50 % (32) and 2 px (1). No `999px` pill (TGS has 5).
+- **Images / SVG:** none in the page bodies; only the DocPage logo and watermark and the PeakFooter robot. The PDF
+  has 3–4 images per page, the same as TGS.
+- **Bidi:** 135 `<bdi>` (4 with their own `dir="ltr"` and style), 130 LTR elements (94 div, 36 span). There is no
+  element-level `dir="rtl"` inside a page (TGS has 13).
+- **Data-bearing text:**
+  - deadline 31 October 2026, 5:00 PM;
+  - birth dates between 15 August 2010 and 15 August 2012;
+  - Grade 9–11 in 2026/27;
+  - 80 %+ in 2024/25 and 2025/26;
+  - departure August 2027, return May / June 2028;
+  - email `flexglobal.egy@afs.org` (as text, not a link);
+  - the 16 checklist items.
+- **Special typography:**
+  - silver-gradient text via `background-clip:text` 46×;
+  - struck examples 11×;
+  - 15 absolutely positioned elements (TGS 5);
+  - `text-wrap: pretty` once.
+- **Runtime:** identical to TGS: the same `support.js`, DS bundle, helmet and print CSS, byte for byte.
+- **PDF:** 28 Letter pages, Skia/PDF m152, created 2026-10-09, with the same fonts as TGS. The metadata title is
+  "TGS 2027-28 Spotlight Document" (both PDFs were printed from the same project; recorded, not changed).
+- **PDF vs reproduction:** see `FLEX_REPRODUCTION.md`. Text, fonts, images and paths are identical, and 0 pages
+  differ at 100 dpi. 1–2 pages per dpi show glyph-level rasterizer noise (≤ 0.001 % > 32/255).
 
 ### 3.7 Template engine: component demo (`07-template-engine`)
 

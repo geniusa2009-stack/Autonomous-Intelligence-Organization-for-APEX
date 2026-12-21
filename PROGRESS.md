@@ -195,3 +195,19 @@ Test status: `.venv/bin/python -m pytest` → 342 passed, 3 failed, 1 skipped of
 
 Test status: `.venv/bin/python -m pytest` → 370 passed, 3 failed, 1 skipped of 374 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
 
+## Session 11: FLEX Global 2027-28 and the shared React-source migration (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| FLEX source audit + TGS comparison | DONE | REFERENCE_AUDIT.md §3.6; FLEX_REPRODUCTION.md architecture table |
+| Shared React-source path reused | VERIFIED | same reader, migration, components, chrome, renderer; TGS YAML re-migrates byte-identical |
+| FLEX Letter reproduction (28 pages) | VERIFIED | text, fonts, images, paths identical; 0 pages differ at 100 dpi; ≤ 2 pages per dpi of float noise (≤ 0.001 %) |
+| Shared Spotlight components | PROVEN on two documents | all 8 byte-exact in TGS and FLEX; FLEX 114/190 typed (60.0 %) |
+| FLEX-only variants | DONE | story_bank, question_list, plan_steps, checklist_rows, muted paragraph |
+| Negative controls | DONE | plan swap caught by pixels; one deadline digit (0.0047 %) caught by text only |
+| FLEX A4 variant | DONE (human review pending) | 28 pages, no overflow, chrome intact |
+| Editorial QA profile (draft) | REFINED, still inactive | geometry card count; 0 issues on 9 outputs; FLEX p19 at the limit |
+| Regressions | VERIFIED | Directory 0 px; STAR unchanged (known p38 72 dpi); Berea 0 px; TGS 0 px; legacy A4 identical |
+
+Test status: `.venv/bin/python -m pytest` → 395 passed, 4 failed, 1 skipped of 400 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+

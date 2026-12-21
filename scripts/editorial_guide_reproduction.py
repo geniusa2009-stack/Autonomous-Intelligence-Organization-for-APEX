@@ -3,7 +3,7 @@
 images of the most informative resolution (150 dpi); other resolutions are measured, not kept. Never writes a baseline.
 
 usage: .venv/bin/python scripts/editorial_guide_reproduction.py <name> [out_dir]
-       name: star_method_guide | berea_guide | tgs_spotlight   (default out_dir: artifacts/lab/editorial-<name>)"""
+       name: star_method_guide | berea_guide | tgs_spotlight | flex_global   (default out_dir: artifacts/lab/editorial-<name>)"""
 
 from __future__ import annotations
 
@@ -18,9 +18,10 @@ from apex_one.settings import REPO_ROOT
 
 REFERENCES = {"star_method_guide": REPO_ROOT / "references" / "02-star-guide" / "reference.pdf",
               "berea_guide": REPO_ROOT / "references" / "03-berea-guide" / "reference.pdf",
-              "tgs_spotlight": REPO_ROOT / "references" / "05-tgs-spotlight" / "reference.pdf"}
+              "tgs_spotlight": REPO_ROOT / "references" / "05-tgs-spotlight" / "reference.pdf",
+              "flex_global": REPO_ROOT / "references" / "06-flex-global" / "reference.pdf"}
 FONTS = {"DejaVu Sans", "Noto Naskh Arabic"}              # the faces Chromium reports drawing glyphs (any CSS alias)
-DOCPAGE = {"tgs_spotlight"}                                              # React-source documents (DocPage chrome)
+DOCPAGE = {"tgs_spotlight", "flex_global"}                                              # React-source documents (DocPage chrome)
 
 
 def _render(name: str, out: Path, profile_id: str):

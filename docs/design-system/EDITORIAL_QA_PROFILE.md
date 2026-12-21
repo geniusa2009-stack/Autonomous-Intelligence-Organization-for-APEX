@@ -96,6 +96,53 @@ no classes. "Low contrast" counts text below 3:1.
     by geometry, as the "boxes" column does.
 - **Profile:** unchanged and still inactive.
 
+## FLEX round (2026-12-21): nine outputs and the geometry card count
+
+| output | pages | issues | cards by class / by geometry (max per page) | gradients | radii | shadows | low contrast (> 20 chars) |
+|---|---|---|---|---|---|---|---|
+| Directory A4 | 4 | 0 | 0 / 0 | 2 | none | 0 | 4 (0) |
+| STAR Letter | 38 | 0 | 10 / 10 | 8 | 2 px, 4 px, 50 % | 0 | 85 (0) |
+| STAR A4 | 38 | 0 | 10 / 10 | 8 | 2 px, 4 px, 50 % | 0 | 85 (0) |
+| Berea Letter | 33 | 0 | 7 / 8 | 7 | 2 px, 4 px, 50 % | 0 | 57 (0) |
+| Berea A4 | 33 | 0 | 7 / 8 | 7 | 2 px, 4 px, 50 % | 0 | 57 (0) |
+| TGS Letter | 23 | 0 | 0 / 15 | 10 | 4 px, 50 %, 999 px | 0 | 39 (0) |
+| TGS A4 | 23 | 0 | 0 / 15 | 10 | 4 px, 50 %, 999 px | 0 | 39 (0) |
+| FLEX Letter | 28 | 0 | 0 / 16 | 9 | 2 px, 4 px, 50 % | 0 | 59 (0) |
+| FLEX A4 | 28 | 0 | 0 / 16 | 9 | 2 px, 4 px, 50 % | 0 | 59 (0) |
+
+**Geometry card count: adopted into the draft profile (still inactive).**
+- **Evidence:** TGS and FLEX both build every card from inline styles with no classes, so the class rule counted 0 on
+  51 pages that hold up to 16 cards.
+- **Definition (`style_audit.js` `boxes`):**
+  - a visible box: a border on all four sides, or an opaque or gradient fill that differs from its parent's;
+  - at least 60 × 30 px and holding text;
+  - outside the chrome; grid textures and gradient text do not count;
+  - counted only when no other such box contains it.
+- **Check:** `editorial.card_density` uses the larger of the class and geometry counts. It is never looser than before.
+- **False positives:** none on the nine approved outputs.
+  - On STAR the geometry maximum equals the class maximum (10). On Berea it is 8 against 7 by class.
+  - Per page the two counts differ: the class list is a hand-picked set, while geometry counts every boxed text
+    container. Only the maximum is compared against the limit.
+- **Threshold:** unchanged at 16.
+  - FLEX page 19 (the 8-question interview grid, plus its title and tips) measures exactly 16, so the approved design
+    sits at the limit with no headroom.
+  - TGS page 10 has 15.
+  - This is recorded, not adjusted.
+- **Tests:** a class-less synthetic page with 16 boxes passes and one with 17 is flagged
+  (`tests/test_editorial_flex.py`).
+
+**Re-evaluated with FLEX:**
+- **`999px` pills:** TGS only (5 places); FLEX has none. The radius rule exempts circles and pills by geometry, so
+  they stay allowed. One document is not enough to state a pill rule.
+- **11.5 px captions:** present in both TGS and FLEX. FLEX also adds 9.5 px (the "STEP" label: 4 characters, a
+  label, not running text). The body-text rule (running text ≥ 14 px) is unchanged and passes.
+- **Gradients:** FLEX renders 9 distinct gradients, all already in TGS; none are warm.
+- **Cool blue-greys:** FLEX adds `rgba(207,224,255,.16 / .2 / .3)` (translucent hairlines on navy). They are in the
+  editorial families, so no rule change is needed.
+- **Contrast:** 59 FLEX text elements are below 3:1, none longer than 20 characters (silver ordinals, step numbers,
+  arrows). It stays a candidate rule; the alpha-compositing blocker remains.
+- **Density:** see the geometry count above; the threshold stays at 16.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.

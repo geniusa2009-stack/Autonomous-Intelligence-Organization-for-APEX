@@ -1,0 +1,783 @@
+# FLEX Global 2027-28: approved content, migrated verbatim by scripts/migrate_react_reference.py
+# from FLEX Global 2027-28.dc.html (sha256 0a166b02ae1f…). Do not edit the words.
+schema_version: 1
+kind: docpage
+document:
+  id: flex-global-2027-28
+  title: FLEX Global 2027-28
+  family: opportunity-spotlight
+  program_name: FLEX Global
+  brand: APEX
+  signature: dome
+  page_numbers: true
+source:
+  archive: references/00-claude-design-project/project.zip
+  member: FLEX Global 2027-28.dc.html
+  sha256: 0a166b02ae1f2a25209c80215bfff7af89c32b4e2666cce1d47f2a11b91468b6
+  reference: references/06-flex-global/
+  engine: dc-runtime (React DocPage), read statically
+  page_frame: width:816px;height:1056px
+pages:
+- variant: first
+  dir: rtl
+  blocks:
+  - type: markup
+    html: '<div style="display:flex;flex-direction:column;height:100%"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:11px;font-weight:700;letter-spacing:.32em;color:#7d8593;text-align:right">OPPORTUNITY SPOTLIGHT · EXCHANGE YEAR</div><div dir="ltr" style="margin-top:10px;font-family:var(--font-doc-latin);font-size:46px;line-height:1.05;font-weight:700;color:#12264d;text-align:right;letter-spacing:-.01em">FLEX Global</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:84px;line-height:1;font-weight:700;text-align:right;letter-spacing:-.02em;background-image:linear-gradient(100deg,#5f646c 0%,#a7adb6 45%,#6f747c 100%);-webkit-background-clip:text;background-clip:text;color:transparent">2027–2028</div><div style="margin-top:14px;font-size:22px;line-height:1.6;font-weight:700;color:#12264d">يا جيك، سنة كاملة في أمريكا… ومش هتدفع تمنها</div><div style="margin:18px 0 18px;height:1px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></div><p style="margin:0 0 8px;font-size:15px;line-height:1.9;color:#3a3f47">بص يا جيك، لو إنت في إعدادي أو ثانوي وقلت لنفسك قبل كده:</p><div style="margin:0 0 12px;padding:12px 18px;border:1px solid #e4e6ea;border-radius:4px;background:#fff;font-size:15px;line-height:1.85;font-weight:600;color:#12264d">«نفسي أعيش سنة كاملة في أمريكا، أدخل <bdi>High School</bdi> هناك، أعيش مع <bdi>Host Family</bdi> وأجرب الحياة بجد… بس أكيد الموضوع محتاج فلوس كتير.»</div><p style="margin:0 0 6px;font-size:15px;line-height:1.9;color:#3a3f47">هنا <bdi>FLEX Global</bdi> داخلة تقولك:</p><div style="margin:0 0 22px;font-size:26px;line-height:1.5;font-weight:700;color:#12264d">مش بالضرورة.</div><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 10px;text-align:center"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:18px;font-weight:700;color:#12264d">USA</div><div style="margin-top:6px;font-size:12px;color:#7d8593">الولايات المتحدة</div></div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 10px;text-align:center"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:15px;line-height:1.4;font-weight:700;color:#12264d">1 Academic Year</div><div style="margin-top:6px;font-size:12px;color:#7d8593">سنة دراسية كاملة</div></div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 10px;text-align:center"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:15px;line-height:1.4;font-weight:700;color:#12264d">Host Family</div><div style="margin-top:6px;font-size:12px;color:#7d8593">أسرة أمريكية مستضيفة</div></div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 10px;text-align:center"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:15px;line-height:1.4;font-weight:700;color:#12264d">American High School</div><div style="margin-top:6px;font-size:12px;color:#7d8593">مدرسة ثانوية أمريكية</div></div></div><div dir="ltr" style="margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;gap:6px"><div style="background:linear-gradient(90deg,#12264d 0%,#1c3766 100%);border-radius:4px;padding:12px 16px;text-align:center"><div style="font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.24em;color:#a7adb6;font-weight:700">DEPART</div><div style="font-family:var(--font-doc-latin);font-size:17px;font-weight:700;color:#fff;margin-top:4px">August 2027</div></div><div style="display:flex;align-items:center;justify-content:center;color:#8b929d;font-size:18px">→</div><div style="background:linear-gradient(90deg,#12264d 0%,#1c3766 100%);border-radius:4px;padding:12px 16px;text-align:center"><div style="font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.24em;color:#a7adb6;font-weight:700">RETURN</div><div style="font-family:var(--font-doc-latin);font-size:17px;font-weight:700;color:#fff;margin-top:4px">May / June 2028</div></div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: NOT A SUMMER CAMP
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: برنامج تبادل ثانوي — سنة كاملة
+    layout:
+      before: margin:6px 0 10px
+  - type: markup
+    html: <p style="margin:0 0 10px;font-size:15px;line-height:1.9;color:#3a3f47;text-wrap:pretty"><bdi>FLEX Global 2027–2028</bdi> برنامج تبادل ثانوي، الطالب المصري المقبول بيسافر أمريكا ويقضي سنة دراسية كاملة هناك، يعيش مع أسرة أمريكية مستضيفة ويدرس في مدرسة ثانوية أمريكية.</p>
+  - type: paragraph
+    html: السفر بيكون تقريبًا في أغسطس 2027، والرجوع لمصر في مايو أو يونيو 2028 حسب نهاية برنامجك.
+    layout:
+      before: margin:0 0 14px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-bottom:12px"><div style="padding:14px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">يعني يا جيك، إحنا مش بنتكلم عن</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6"><bdi>Summer Camp</bdi> أسبوعين.</div></div><div style="padding:14px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">إنت حرفيًا هتصحى كل يوم لمدة</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#fff">حوالي 10 شهور وتعيش حياة طالب <bdi>High School</bdi> أمريكي.</div></div></div>'
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">01</div><bdi>Host Family</bdi>.</div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">02</div><bdi>School</bdi>.</div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">03</div><bdi>Friends</bdi>.</div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">04</div><bdi>Activities</bdi>.</div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">05</div><bdi>English</bdi> كل يوم.</div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#12264d;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6;font-weight:700">06</div>ثقافة مختلفة.</div><div style="grid-column:span 2;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.6;color:#fff;font-weight:700"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#c4c6ca;font-weight:700">07</div>ومسؤولية بعيد عن أهلك.</div></div>'
+  - type: markup
+    html: '<div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 18px;border:1px solid #e4e6ea;border-radius:4px;background:#f3f5f8"><span style="font-size:15px;font-weight:700;color:#12264d">يا جيك… دي فرصة ما تتعوض.</span><span style="font-size:14px;color:#7d8593">بس طبعًا مش أي حد يقدم وخلاص.</span></div>'
+  - type: section_bar
+    html: اديني الزتونة بسرعة
+  - type: markup
+    html: <div style="border-radius:4px;padding:24px 26px 22px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);color:#fff"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;font-weight:700;letter-spacing:.28em;color:#a7adb6">DEADLINE · APPLICATION</div><div style="margin-top:10px;display:flex;align-items:baseline;gap:14px"><span style="font-family:var(--font-doc-latin);font-size:76px;line-height:1;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">31</span><span style="font-size:28px;font-weight:700">أكتوبر 2026</span><span style="margin-inline-start:auto;padding:6px 14px;border:1px solid rgba(207,224,255,.28);border-radius:4px;font-size:15px;font-weight:700">الساعة 5 مساءً</span></div><div style="margin-top:12px;font-size:14px;line-height:1.7;color:#cfd6e4">آخر موعد للتقديم — والتفاصيل كلها في الصفحة الجاية.</div></div>
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: QUICK FACTS
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: الزتونة كلها في صفحة
+    layout:
+      before: margin:6px 0 14px
+  - type: markup
+    html: <div style="border-radius:4px;padding:20px 24px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);color:#fff;display:flex;align-items:center;gap:20px;margin-bottom:12px"><div style="flex:1"><div style="font-size:12.5px;color:#c4c6ca">آخر موعد للتقديم</div><div style="margin-top:4px;font-size:26px;font-weight:700">31 أكتوبر 2026</div></div><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:40px;line-height:1;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">5:00 PM</div></div>
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="padding:14px 16px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">الدولة</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">الولايات المتحدة</div></div><div style="padding:14px 16px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">مدة البرنامج</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">سنة دراسية كاملة</div></div><div style="padding:14px 16px;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">الجنسية</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">مصري / مصرية</div></div><div style="padding:14px 16px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">السفر</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">أغسطس 2027</div></div><div style="padding:14px 16px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">العودة</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">مايو / يونيو 2028</div></div><div style="padding:14px 16px;border-bottom:1px solid #e4e6ea"><div style="font-size:12px;color:#7d8593">الدرجات</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">80% أو أكثر</div></div><div style="grid-column:span 3;padding:14px 16px;border-bottom:1px solid #e4e6ea;display:flex;justify-content:space-between;align-items:center;gap:16px"><div><div style="font-size:12px;color:#7d8593">الصف في <bdi>2026/2027</bdi></div><div dir="ltr" style="text-align:right;margin-top:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#12264d">Grade 9 · 10 · 11</div></div><div style="font-size:13px;color:#7d8593;text-align:left">يعني تقريبًا: ثالثة إعدادي / أولى ثانوي / ثانية ثانوي</div></div><div style="grid-column:span 3;padding:14px 16px"><div style="font-size:12px;color:#7d8593">تاريخ الميلاد</div><div style="margin-top:4px;font-size:16px;font-weight:700;color:#12264d">من 15 أغسطس 2010 إلى 15 أغسطس 2012</div></div></div>'
+  - type: section_bar
+    html: الـ80% — في كل سنة لوحدها
+    level: 2
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="border-radius:4px;padding:20px 18px;text-align:center;border:1px solid #e4e6ea"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:14px;font-weight:700;letter-spacing:.12em;color:#7d8593">2024/2025</div><div dir="ltr" style="margin-top:6px;font-family:var(--font-doc-latin);font-size:44px;line-height:1;font-weight:700;color:#12264d">80%+</div></div><div style="border-radius:4px;padding:20px 18px;text-align:center;border:1px solid #e4e6ea"><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:14px;font-weight:700;letter-spacing:.12em;color:#7d8593">2025/2026</div><div dir="ltr" style="margin-top:6px;font-family:var(--font-doc-latin);font-size:44px;line-height:1;font-weight:700;color:#12264d">80%+</div></div></div>'
+  - type: callout
+    html: <div style="font-size:16px;font-weight:700;color:#12264d">مش متوسط السنتين مع بعض يا جيك.</div><div style="margin-top:2px;font-size:14.5px;color:#3a3f47">كل سنة لازم تحقق الشرط.</div>
+    layout:
+      before: margin-top:12px
+      padding: 14px 22px
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: AGE CHECK
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: استنى يا جيك… يعني لو أنا 16 سنة أقدم؟
+    layout:
+      before: margin:6px 0 10px
+  - type: paragraph
+    html: 'ما تعتمدش على إنك تقول:'
+    layout:
+      before: margin:0 0 8px
+  - type: markup
+    html: '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><span style="padding:10px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-size:16px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">أنا 16، يبقى تمام.</span><span style="font-size:22px;font-weight:700;color:#12264d">لأ.</span></div>'
+  - type: paragraph
+    html: 'بص على تاريخ الميلاد <strong style="color:#12264d">باليوم</strong>. لازم تقع جوه:'
+    layout:
+      before: margin:0 0 16px
+  - type: markup
+    html: '<div style="border:1px solid #e4e6ea;border-radius:4px;padding:22px 26px 18px;background:#fff"><div dir="ltr" style="position:relative;height:64px"><span style="position:absolute;left:0;right:0;top:30px;height:2px;background:#e4e6ea"></span><span style="position:absolute;left:14%;right:14%;top:26px;height:10px;border-radius:2px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"></span><span style="position:absolute;left:14%;top:0;transform:translateX(-50%);font-family:var(--font-doc-latin);font-size:18px;font-weight:700;color:#12264d">15/8/2010</span><span style="position:absolute;right:14%;top:0;transform:translateX(50%);font-family:var(--font-doc-latin);font-size:18px;font-weight:700;color:#12264d">15/8/2012</span><span style="position:absolute;left:50%;top:44px;transform:translateX(-50%);font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.28em;font-weight:700;color:#7d8593">ELIGIBLE RANGE</span></div></div>'
+  - type: paragraph
+    html: ودي <strong style="color:#12264d">أول حاجة تعملها</strong> قبل ما تتحمس وتبدأ تكتب.
+    layout:
+      before: margin:12px 0 0
+  - type: section_bar
+    html: طب لو جايب 80% بالظبط؟
+  - type: paragraph
+    html: 'آه، إنت مستوفي شرط الدرجات. بس خلي بالك من الفرق بين:'
+    layout:
+      before: margin:0 0 12px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div dir="ltr" style="padding:12px 18px;background:#f3f5f8;border-bottom:1px solid #e4e6ea;text-align:right;font-family:var(--font-doc-latin);font-size:20px;font-weight:700;color:#12264d">Eligible</div><div style="padding:14px 18px;font-size:14.5px;line-height:1.85;color:#3a3f47">إنك جبت 80% معناه إن <strong style="color:#12264d">باب التقديم مفتوح لك.</strong><div style="margin-top:8px;padding:8px 12px;border:1px dashed #b9bfc9;border-radius:4px;color:#7d8593">مش معناه: كده القبول مضمون.</div></div></div><div style="border-radius:4px;overflow:hidden;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"><div dir="ltr" style="padding:12px 18px;border-bottom:1px solid rgba(207,224,255,.16);text-align:right;font-family:var(--font-doc-latin);font-size:20px;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Competitive</div><div style="padding:14px 18px;font-size:14.5px;line-height:1.85;color:#dfe2e6">بعد استيفاء شرط الـ80%، حاجات تانية تبدأ تفرق جدًا:
+
+      <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700;color:#fff"><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px">شخصيتك</span><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px"><bdi>Leadership</bdi></span><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px"><bdi>Adaptability</bdi></span><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px">طريقة كلامك</span><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px">الـ<bdi>Essays</bdi></span><span style="padding:4px 10px;border:1px solid rgba(207,224,255,.28);border-radius:4px">المقابلة</span></div></div></div></div>'
+  - type: paragraph
+    html: 'وفي نفس الوقت لو إنت جايب 95 بدل 90، ما تقعدش يا جيك تتعامل مع الخمس درجات دول كأنهم هيقرروا حياتك. وكمان: إنت أصلًا مناسب لسنة كاملة بعيد عن أهلك ولا لأ؟'
+    variant: compact
+    layout:
+      before: margin:12px 0 0
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: apex_take
+    html: '<div style="font-size:24px;line-height:1.5;font-weight:700;color:#fff">يا جيك، <bdi>FLEX</bdi> مش تنسيق.</div><p style="margin:6px 0 14px;font-size:15px;line-height:1.85;color:#dfe2e6">مش: «الأعلى مجموع يدخل.» لو قدام اللجنة:</p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:14px 16px;border:1px solid rgba(207,224,255,.2);border-radius:4px"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#a7adb6">STUDENT A</div><div style="margin-top:6px;font-size:14.5px;line-height:1.8;color:#dfe2e6">طالب 97% مش بيعرف يتصرف من غير أهله، وكل إجاباته محفوظة…</div></div><div style="padding:14px 16px;border-radius:4px;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%)"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#4a5160">STUDENT B</div><div style="margin-top:6px;font-size:14.5px;line-height:1.8;color:#12264d;font-weight:600">وطالب درجاته كويسة، مسؤول، بيعرف يتعامل مع الناس، بيتأقلم، وعنده <bdi>Stories</bdi> حقيقية…</div></div></div><div style="margin-top:14px;font-size:17px;font-weight:700;color:#fff">الموضوع أكبر بكتير من رقم الشهادة.</div>'
+    layout:
+      before: margin-top:18px
+      padding: 22px 24px
+      label_gap: 10
+  - type: kicker
+    text: WHO FLEX LOOKS FOR
+    layout:
+      before: margin-top:30px
+  - type: page_title
+    html: طب <bdi>FLEX</bdi> بتدور على مين؟
+    layout:
+      before: margin:6px 0 10px
+  - type: paragraph
+    html: 'فكر في الطالب اللي لو حطيته فجأة وسط:'
+    layout:
+      before: margin:0 0 12px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><div style="padding:16px 8px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">أسرة جديدة</div><div style="padding:16px 8px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">مدرسة جديدة</div><div style="padding:16px 8px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">لغة مختلفة</div><div style="padding:16px 8px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">عادات مختلفة</div><div style="padding:16px 8px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">أصحاب من خلفيات مختلفة</div></div>'
+  - type: markup
+    html: '<div style="margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:16px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">ما يقفلش على نفسه ويقول</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#7d8593">«أنا عايز أرجع مصر.»</div></div><div style="padding:16px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">هم محتاجين</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#fff">حد يقدر يعيش التجربة فعلًا.</div></div></div>'
+  - type: paragraph
+    html: 'وده بيتفسر في أربع كلمات هتلاقيهم في الصفحات الجاية: <bdi>Adaptability</bdi>، <bdi>Leadership</bdi>، <bdi>Independence</bdi>، والإنجليزي.'
+    layout:
+      before: margin:18px 0 0
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: trait_card
+    number: '01'
+    title: Adaptability
+    note: من أهم الكلمات في <bdi>FLEX</bdi>
+    html: '<div style="padding:16px 18px"><p style="margin:0 0 12px;font-size:15px;line-height:1.85;color:#3a3f47">تخيل يا جيك:</p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="padding:10px 16px;background:#f3f5f8;border-bottom:1px solid #e4e6ea;border-left:1px solid #e4e6ea;font-size:12.5px;font-weight:700;color:#7d8593">إنت متعود</div><div style="padding:10px 16px;background:#f3f5f8;border-bottom:1px solid #e4e6ea;font-size:12.5px;font-weight:700;color:#7d8593">الـ<bdi>Host Family</bdi></div><div style="padding:12px 16px;border-bottom:1px solid #e4e6ea;border-left:1px solid #e4e6ea;font-size:15px;font-weight:700;color:#12264d">تتغدى الساعة 4</div><div style="padding:12px 16px;border-bottom:1px solid #e4e6ea;font-size:15px;font-weight:700;color:#12264d">بتتعشى 6</div><div style="padding:12px 16px;border-left:1px solid #e4e6ea;font-size:15px;font-weight:700;color:#12264d">البيت كله صاحي للساعة 1</div><div style="padding:12px 16px;font-size:15px;font-weight:700;color:#12264d">بيناموا 10</div></div><div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.75;color:#3a3f47"><div style="display:flex;gap:8px"><span style="flex:none;margin-top:11px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>الأكل مختلف.</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:11px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>المدرسة مختلفة.</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:11px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>طريقة الناس في الكلام مختلفة.</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:11px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>حتى هزارك ممكن محدش يفهمه أول أسبوع.</div></div></div>'
+    layout:
+      before: margin-top:18px
+  - type: statement
+    html: 'السؤال:'
+    layout:
+      before: margin-top:26px
+  - type: markup
+    html: '<div style="margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:20px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-size:17px;line-height:1.7;font-weight:700;color:#7d8593">هل كل اختلاف هتعتبره مشكلة؟</div><div style="padding:20px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">ولا تقول:</div><div style="margin-top:4px;font-size:17px;line-height:1.7;font-weight:700;color:#fff">«تمام… أفهم الأول وبعدين أتصرف.»</div></div></div>'
+  - type: markup
+    html: '<div style="margin-top:22px;padding:22px;border-radius:4px;border:1px solid #e4e6ea;background:#f3f5f8;text-align:center"><span style="font-size:20px;font-weight:700;color:#12264d">ده </span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:24px;font-weight:700;color:#12264d">Adaptability.</span></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: trait_card
+    number: '02'
+    title: Leadership
+    note: مين قالك إن القيادة <bdi>Title</bdi>؟
+    html: '<div style="padding:18px 20px"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.85;color:#3a3f47">وهنا بلاش جيك يدخل يقول: <strong style="color:#12264d">«أنا مش <bdi>Student Council President</bdi>، خلاص مفيش <bdi>Leadership</bdi>.»</strong></p><p style="margin:0 0 8px;font-size:14.5px;line-height:1.85;color:#3a3f47">ممكن <bdi>Leadership</bdi> تبان لما:</p><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">نظمت حاجة.</div><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">بدأت نشاط.</div><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">ساعدت زمايلك.</div><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">حليت مشكلة.</div><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">دربت مجموعة.</div><div style="padding:16px 14px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">تحملت مسؤولية محدش طلبها منك.</div></div><div style="margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:10px 14px;border:1px dashed #b9bfc9;border-radius:4px;font-size:14.5px;color:#7d8593"><bdi>President</bdi> شكلها حلو.</div><div style="padding:10px 14px;border-radius:4px;background:#12264d;font-size:14.5px;font-weight:700;color:#fff">بس: عملت إيه؟ أهم.</div></div></div>'
+    layout:
+      before: margin-top:18px
+      after: margin-bottom:24px
+  - type: trait_card
+    number: '03'
+    title: Independence
+    note: حوالي 10 شهور بعيد عن أسرتك
+    html: <div style="padding:18px 20px"><p style="margin:0 0 6px;font-size:14.5px;line-height:1.85;color:#3a3f47">مش معنى إنك هتبقى لوحدك — عندك <bdi>Host Family</bdi> ودعم من البرنامج.</p><p style="margin:0 0 10px;font-size:14.5px;line-height:1.85;color:#3a3f47">بس <strong style="color:#12264d">مامتك مش هتبقى جنبك كل ما حاجة تتعقد.</strong> فهل تعرف:</p><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15.5px;line-height:1.75;color:#3a3f47"><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تتكلم لما عندك مشكلة؟</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تطلب مساعدة؟</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تدير وقتك؟</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تتعامل مع خلاف؟</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تلتزم بمواعيد؟</div><div style="display:flex;gap:8px"><span style="flex:none;margin-top:10px;width:5px;height:5px;border-radius:50%;background:#a7adb6"></span>تعيش مع <bdi>Rules</bdi> مختلفة؟</div></div><p style="margin:12px 0 0;font-size:14.5px;font-weight:700;color:#12264d">دي حاجات ممكن تفرق أكتر مما تتوقع.</p></div>
+    layout: null
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: trait_card
+    number: '04'
+    title: English Communication
+    note: والإنجليزي؟ مهم.
+    html: '<div style="padding:18px 20px"><p style="margin:0 0 10px;font-size:14.5px;line-height:1.85;color:#3a3f47">بس استنى قبل ما جيك يروح يحجز <bdi>IELTS</bdi>. الفكرة مش إنك تدخل عليهم تقول: <bdi dir="ltr" style="font-family:var(--font-doc-latin);font-size:13px;color:#12264d;font-weight:700">C2 Certified Native Speaker.</bdi></p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px"><div style="padding:16px 16px;border:1px solid #e4e6ea;border-radius:4px;background:#f3f5f8"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">TO START</div><div style="margin-top:4px;font-size:14.5px;line-height:1.75;font-weight:700;color:#12264d">مفيش <bdi>IELTS</bdi> أو <bdi>TOEFL</bdi> مطلوب عشان تبدأ التقديم.</div></div><div style="padding:16px 16px;border-radius:4px;background:#12264d"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#c4c6ca">DURING SELECTION</div><div style="margin-top:4px;font-size:14.5px;line-height:1.75;font-weight:700;color:#fff">فيه <bdi>English Testing</bdi>، وهتحتاج الإنجليزي في المدرسة والبيت والمقابلات.</div></div></div><p style="margin:0 0 8px;font-size:14.5px;line-height:1.85;color:#3a3f47">يعني اللغة لازم تكون <strong style="color:#12264d">عملية</strong>. تعرف:</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px"><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تتكلم</div><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تفهم</div><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تشرح مشكلة</div><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تحكي <bdi>Story</bdi></div><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تسأل</div><div style="padding:18px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تتناقش</div><div style="padding:18px 4px;border-radius:4px;background:#12264d;text-align:center;font-size:14px;font-weight:700;color:#fff">وتعيش يومك</div></div></div>'
+    layout:
+      before: margin-top:18px
+  - type: apex_take
+    html: <p style="margin:0 0 10px;font-size:15px;line-height:1.85;color:#eef3ff">لو إنت تقريبًا <bdi>B1/B2</bdi> عملي وبتعرف تتواصل بجد، اشتغل على نفسك ومتخافش من واحد حافظ <bdi>Vocabulary</bdi> أكتر منك.</p><div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:14px">يا جيك، <bdi>FLEX</bdi> مش <bdi>Spelling Bee</bdi>.</div><p style="margin:0 0 8px;font-size:14.5px;color:#c4c6ca">لكن برضه متجيش تقول:</p><div dir="ltr" style="padding:12px 16px;border:1px dashed rgba(207,224,255,.32);border-radius:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#a7adb6;text-align:left">My name Ahmed, America very good, thank you.</div><p style="margin:10px 0 0;font-size:14.5px;line-height:1.85;color:#dfe2e6">ونقول الدنيا تمام. <strong style="color:#fff">لازم اللغة تسمحلك تعيش وتدرس وتتواصل.</strong></p>
+    label: APEX TAKE — الإنجليزي
+    layout:
+      before: margin-top:30px
+      padding: 28px 26px
+      label_gap: 10
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: APPLICATION FORMAT
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: التقديم نفسه غريب شوية
+    layout:
+      before: margin:6px 0 6px
+  - type: paragraph
+    html: 'هنا <bdi>FLEX</bdi> قررت ترجعنا 2012. التقديم المصري مش كله:'
+    layout:
+      before: margin:0 0 14px
+  - type: markup
+    html: '<div dir="ltr" style="display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-bottom:6px"><span style="padding:14px 20px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">Click</span><span style="color:#b9bfc9">→</span><span style="padding:14px 20px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">Type</span><span style="color:#b9bfc9">→</span><span style="padding:14px 20px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">Submit</span></div>'
+  - type: page_title
+    html: لأ يا جيك. هتكتب الاستمارة بإيدك.
+    layout:
+      before: margin:22px 0 28px
+      size: 30
+  - type: markup
+    html: <div style="border-radius:4px;padding:36px 22px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);position:relative;overflow:hidden"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(150,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,255,.05) 1px,transparent 1px);background-size:16px 16px"></div><div style="position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px"><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(207,224,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#c4c6ca">01</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">بالعربي</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">Arabic</div></div><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(207,224,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#c4c6ca">02</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">بقلم جاف أزرق</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">Blue Pen</div></div><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(207,224,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#c4c6ca">03</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">خط واضح</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">Clear Handwriting</div></div><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(207,224,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#c4c6ca">04</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">بلاش شطب وفوضى</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">No Messy Corrections</div></div><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;border:1px solid rgba(207,224,255,.3);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#c4c6ca">05</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">تعمل <bdi>Scan</bdi></div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">Scan</div></div><div style="text-align:center"><div style="margin:0 auto;width:54px;height:54px;border-radius:50%;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#12264d">06</div><div style="margin-top:12px;font-size:16px;font-weight:700;color:#fff">وتبعتها</div><div dir="ltr" style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.06em;color:#a7adb6">Email</div></div></div></div>
+  - type: paragraph
+    html: وشكل الاستمارة وتنظيمها نفسه مهم.
+    layout:
+      before: margin:26px 0 14px
+  - type: callout
+    html: <div style="font-size:15px;line-height:1.85;color:#3a3f47">يعني آه… إنت مقدم منحة لأمريكا في 2027…</div><div style="margin-top:4px;font-size:21px;line-height:1.6;font-weight:700;color:#12264d">وخطك العربي دخل المنافسة معاك.</div>
+    layout:
+      padding: 28px 22px
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: SEND IT
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: هتبعت الطلب فين؟
+    layout:
+      before: margin:6px 0 12px
+  - type: markup
+    html: <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><span style="font-size:13.5px;color:#c4c6ca">بعد ما تخلص الاستمارة والمرفقات</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:22px;font-weight:700;color:#fff">flexglobal.egy@afs.org</span></div>
+  - type: paragraph
+    html: 'ويا جيك: <strong style="color:#12264d">ما تكتبش النسخة النهائية مباشرة.</strong>'
+    layout:
+      before: margin:16px 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px"><div style="padding:12px;border:1px solid #e4e6ea;border-radius:4px;font-size:15px;font-weight:700;color:#12264d"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6">01</div>اعمل <bdi>Draft</bdi> الأول.</div><div style="padding:12px;border:1px solid #e4e6ea;border-radius:4px;font-size:15px;font-weight:700;color:#12264d"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6">02</div>راجع.</div><div style="padding:12px;border:1px solid #e4e6ea;border-radius:4px;font-size:15px;font-weight:700;color:#12264d"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#a7adb6">03</div>صلح.</div><div style="padding:12px;border-radius:4px;background:#12264d;font-size:15px;font-weight:700;color:#fff"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10px;letter-spacing:.2em;color:#c4c6ca">04</div>وبعدين انقل النهائية بخطك.</div></div>'
+  - type: paragraph
+    html: لأن إنك تشطب نص الصفحة وتعمل سهم «الإجابة تكمل فوق» — مش الـ<bdi>aesthetic</bdi> اللي إحنا محتاجينه.
+    variant: muted
+    layout:
+      before: margin:12px 0 0
+  - type: section_bar
+    html: الأوراق اللي تجهزها
+  - type: paragraph
+    html: 'ركز هنا يا جيك. هتحتاج:'
+    layout:
+      before: margin:0 0 10px
+  - type: markup
+    html: '<div style="border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #e4e6ea"><span style="flex:none;width:22px;height:22px;border:1.5px solid #12264d;border-radius:4px;box-sizing:border-box"></span><span style="font-size:16px;font-weight:700;color:#12264d">شهادة نهاية عام <bdi>2024/2025</bdi></span><span dir="ltr" style="margin-inline-start:auto;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">REQUIRED</span></div><div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #e4e6ea"><span style="flex:none;width:22px;height:22px;border:1.5px solid #12264d;border-radius:4px;box-sizing:border-box"></span><span style="font-size:16px;font-weight:700;color:#12264d">شهادة نهاية عام <bdi>2025/2026</bdi></span><span dir="ltr" style="margin-inline-start:auto;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">REQUIRED</span></div><div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid #e4e6ea"><span style="flex:none;width:22px;height:22px;border:1.5px solid #12264d;border-radius:4px;box-sizing:border-box"></span><span style="font-size:16px;font-weight:700;color:#12264d">شهادة الميلاد الإلكترونية</span><span dir="ltr" style="margin-inline-start:auto;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">REQUIRED</span></div><div style="display:flex;align-items:center;gap:16px;padding:16px 20px;background:#f3f5f8"><span style="flex:none;width:22px;height:22px;border:1.5px dashed #8b929d;border-radius:4px;box-sizing:border-box"></span><span style="font-size:16px;font-weight:700;color:#12264d">صورة جواز سفر ساري — لو عندك</span><span dir="ltr" style="margin-inline-start:auto;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">IF AVAILABLE</span></div></div>'
+  - type: paragraph
+    html: ولو لسه معندكش <bdi>Passport</bdi>، <strong style="color:#12264d">ما توقفش التقديم عشانه</strong>؛ الاستمارة بتتعامل مع الجواز باعتباره مرفقًا إن وجد.
+    variant: compact
+    layout:
+      before: margin:12px 0 0
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: INSIDE THE FORM
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: بس الاستمارة مش درجات وبس
+    layout:
+      before: margin:6px 0 6px
+  - type: paragraph
+    html: وهنا بقى الموضوع بيبدأ يبقى <bdi>Interesting</bdi>.
+    layout:
+      before: margin:0 0 12px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 16px"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593;margin-bottom:6px">ABOUT YOU</div><div style="font-size:13px;color:#7d8593;margin-bottom:4px">هيطلبوا يعرفوا:</div><div style="display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.7;color:#12264d;font-weight:700"><span>أسرتك.</span><span>مدرستك.</span><span>أنشطتك.</span><span>هواياتك.</span><span>صور ليك مع أهلك وأصحابك.</span><span>وتعليقات عليها.</span></div></div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 16px"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593;margin-bottom:6px">YOUR WRITING</div><div style="font-size:13px;color:#7d8593;margin-bottom:4px">هتكتب كلام يشرح:</div><div style="display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.7;color:#12264d;font-weight:700"><span>ليه عايز <bdi>FLEX</bdi>؟</span><span>إيه اللي عايز تتعلمه؟</span><span>إنت متخيل تجربة الـ<bdi>Host Family</bdi> إزاي؟</span></div></div><div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 16px"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593;margin-bottom:6px">PARENTS</div><div style="font-size:13px;color:#7d8593;margin-bottom:4px">جزء الأهل يتكلموا فيه عن:</div><div style="display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.7;color:#12264d;font-weight:700"><span>شخصيتك.</span><span>علاقتك بالأسرة.</span><span>مستواك.</span><span>قدرتك على مواجهة الصعوبات.</span><span>وإيه اللي متوقعينه من الأسرة الأمريكية.</span></div></div></div>'
+  - type: markup
+    html: '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 18px;border:1px solid #e4e6ea;border-radius:4px;background:#f3f5f8"><span style="font-size:14.5px;font-weight:700;color:#12264d">وفي توصية من شخص بالغ يعرفك وعمره 30 سنة أو أكتر.</span><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;color:#7d8593;font-weight:700">RECOMMENDATION</span></div>'
+  - type: markup
+    html: '<div style="margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:14px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">واضح جدًا إنهم مش بيسألوا</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#7d8593">عندك كام <bdi>Certificate</bdi>؟</div></div><div style="padding:14px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">هم عايزين يعرفوا</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#fff">إنت مين أصلًا؟</div></div></div>'
+  - type: section_bar
+    html: لو الـCV عندك 4 صفحات
+  - type: paragraph
+    html: حلو. بس مش ده الـ<bdi>Main Character</bdi> هنا.
+    layout:
+      before: margin:0 0 12px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="border:1px dashed #b9bfc9;border-radius:4px;padding:14px 16px"><div dir="ltr" style="display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;margin-bottom:10px"><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">15 Competition</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">8 Certificates</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">Founder</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">Co-Founder</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">CEO</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">Ambassador</span><span style="padding:3px 9px;border:1px solid #e4e6ea;border-radius:4px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#7d8593">President</span></div><div style="font-size:14px;line-height:1.8;color:#3a3f47">لكن أهله مش شايفينه مسؤول، ومش بيعرف يتعامل مع حد مختلف عنه…</div><div style="margin-top:6px;font-size:15px;font-weight:700;color:#7d8593">عنده مشكلة.</div></div><div style="border-radius:4px;padding:14px 16px;background:#f3f5f8;border:1px solid #e4e6ea"><div style="display:flex;gap:6px;margin-bottom:10px"><span style="padding:3px 12px;border-radius:4px;background:#12264d;color:#fff;font-size:12px;font-weight:700">نشاط + قصة</span><span style="padding:3px 12px;border-radius:4px;background:#12264d;color:#fff;font-size:12px;font-weight:700">نشاط + دور</span></div><div style="font-size:14px;line-height:1.8;color:#3a3f47">وفي المقابل طالب عنده أنشطة أقل، بس كل نشاط له قصة ودور حقيقي؟</div><div style="margin-top:6px;font-size:15px;font-weight:700;color:#12264d">ده ملف مفهوم.</div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: APPLICATION FLOW
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: مراحل <bdi>FLEX</bdi>
+    layout:
+      before: margin:6px 0 6px
+  - type: paragraph
+    html: 'الصورة العامة ماشية بالشكل ده:'
+    layout:
+      before: margin:0 0 30px
+  - type: markup
+    html: '<div dir="ltr" style="position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px"><span style="position:absolute;left:7%;right:7%;top:21px;height:2px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></span><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">01</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">Application</div></div><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">02</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">English Testing + Proctored Essays</div></div><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">03</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">Interviews</div></div><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">04</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">Advanced Stages</div><div style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11.5px;color:#7d8593">Health Evaluation</div></div><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">05</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">Pre-Departure</div></div><div style="position:relative;text-align:center"><div style="margin:0 auto;width:44px;height:44px;border-radius:50%;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%);border:1px solid #a7adb6;box-sizing:border-box;color:#12264d;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700">→</div><div style="margin-top:14px;font-family:var(--font-doc-latin);font-size:13.5px;line-height:1.35;font-weight:700;color:#12264d">USA</div><div style="margin-top:4px;font-family:var(--font-doc-latin);font-size:11.5px;color:#7d8593">August 2027</div></div></div>'
+  - type: markup
+    html: <div style="margin-top:44px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:14px;font-weight:700">01</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:24px;font-weight:700;color:#12264d">Application</span><span style="margin-inline-start:auto;flex:none;white-space:nowrap;padding:6px 14px;border-radius:4px;background:#12264d;color:#fff;font-size:13px;font-weight:700">قبل 31 أكتوبر 2026 — 5:00 مساءً</span></div>
+  - type: paragraph
+    html: تبعت الاستمارة والمرفقات قبل الموعد ده.
+    layout:
+      before: margin:10px 0 0
+  - type: markup
+    html: <div style="margin:30px 0 0;height:1px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></div>
+  - type: markup
+    html: <div style="margin-top:30px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:14px;font-weight:700">02</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:24px;font-weight:700;color:#12264d">English + Essays</span></div>
+  - type: paragraph
+    html: 'بعد فرز الطلبات، فيه <bdi>English Testing</bdi> وكمان <bdi>Proctored Essays</bdi> — يعني <bdi>Essays</bdi> بتتكتب <strong style="color:#12264d">تحت مراقبة</strong>. وده معناه حاجة مهمة جدًا يا جيك:'
+    layout:
+      before: margin:10px 0 8px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px"><div style="padding:22px 20px;border:1px dashed #b9bfc9;border-radius:4px;font-size:14.5px;line-height:1.8;color:#7d8593">لو كل تدريبك إن <bdi>ChatGPT</bdi> يكتبلك <bdi>Essay</bdi> تحفظه… أول ما يقعدوك لوحدك قدام الورقة:</div><div style="padding:22px 20px;border-radius:4px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center"><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:30px;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Game Over</span></div></div>'
+  - type: markup
+    html: <p style="margin:12px 0 0;font-size:15px;font-weight:700;color:#12264d">لازم تعرف تكتب بصوتك إنت.</p>
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: markup
+    html: <div style="margin-top:18px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:14px;font-weight:700">03</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:24px;font-weight:700;color:#12264d">Interviews</span></div>
+  - type: paragraph
+    html: 'بعد كده فيه مقابلات. وهنا مش عايزين <bdi>Version</bdi> مصنوعة منك. أكبر غلطة تعملها إنك تحفظ:'
+    layout:
+      before: margin:10px 0 10px
+  - type: markup
+    html: '<div dir="ltr" style="padding:14px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#7d8593;text-align:left;text-decoration:line-through;text-decoration-color:#a7adb6">My greatest weakness is that I work too hard.</div>'
+  - type: markup
+    html: <div style="margin-top:10px;display:flex;gap:12px;align-items:center"><span style="font-size:15px;color:#3a3f47">يا عم كفاية <bdi>LinkedIn</bdi>.</span><span style="padding:6px 14px;border-radius:4px;background:#12264d;color:#fff;font-size:14.5px;font-weight:700">احكي موقف حقيقي.</span></div>
+  - type: markup
+    html: <div style="margin:22px 0 0;height:1px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></div>
+  - type: markup
+    html: <div style="margin-top:22px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:#12264d;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:14px;font-weight:700">04</span><span style="font-size:24px;font-weight:700;color:#12264d">مراحل متقدمة</span></div>
+  - type: paragraph
+    html: في المراحل المتقدمة فيه تقييمات إضافية، ومنها <bdi>Health Evaluation</bdi> للمتأهلين النهائيين. والاستمارة نفسها بتطلب تفاصيل طريق البيت وخريطة للوصول.
+    layout:
+      before: margin:10px 0 10px
+  - type: callout
+    html: <div style="font-size:15px;line-height:1.85;color:#12264d;font-weight:600">فخلي في دماغك إن عملية الاختيار ممكن توصل لتفاعل مباشر أكتر من مجرد مكالمة <bdi>Zoom</bdi>.</div>
+    layout:
+      padding: 14px 22px
+  - type: markup
+    html: <div style="margin:22px 0 0;height:1px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></div>
+  - type: markup
+    html: '<div style="margin-top:22px;display:flex;align-items:center;gap:14px"><span style="flex:none;width:40px;height:40px;border-radius:50%;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%);border:1px solid #a7adb6;box-sizing:border-box;color:#12264d;display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:14px;font-weight:700">05</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:24px;font-weight:700;color:#12264d">Pre-Departure</span></div>'
+  - type: paragraph
+    html: 'لو وصلت للقبول:'
+    layout:
+      before: margin:10px 0 14px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:6px;align-items:stretch"><div style="padding:18px;border:1px solid #e4e6ea;border-radius:4px;text-align:center"><div style="font-size:12.5px;color:#7d8593">تجهيز قبل السفر — تقريبًا</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#12264d">يونيو / يوليو 2027</div></div><div style="display:flex;align-items:center;justify-content:center;color:#8b929d;font-size:18px">←</div><div style="padding:18px;border-radius:4px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);text-align:center"><div style="font-size:12.5px;color:#c4c6ca">وبعدين</div><div style="margin-top:6px;font-size:20px;font-weight:700;color:#fff">أغسطس 2027 — <bdi>USA</bdi></div></div></div>'
+  - type: markup
+    html: <div style="margin-top:22px;font-size:21px;line-height:1.6;font-weight:700;color:#12264d;text-align:center">يا جيك هنا الموضوع قلب حقيقة.</div>
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: FINANCIAL COVERAGE
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: طيب المنحة بتغطي إيه؟ امسك بقى.
+    layout:
+      before: margin:6px 0 14px
+  - type: markup
+    html: <div style="border-radius:4px;padding:28px 28px 24px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);position:relative;overflow:hidden"><div style="position:absolute;inset:0;background-image:linear-gradient(rgba(150,180,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,255,.05) 1px,transparent 1px);background-size:16px 16px"></div><div style="position:relative"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:62px;line-height:1;font-weight:700;letter-spacing:-.01em;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Fully Funded</div><div style="margin-top:14px;font-size:16px;line-height:1.85;color:#dfe2e6"><bdi>FLEX</bdi> من النوع اللي كلمة <bdi>Fully Funded</bdi> فيه معناها حاجة فعلًا. البرنامج بيغطي التكاليف الأساسية الكبيرة، ومنها:</div></div></div>
+  - type: markup
+    html: '<div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">01</span><span style="font-size:15px;font-weight:700;color:#12264d">السفر الدولي ذهابًا وعودة</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">02</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:15px;font-weight:700;color:#12264d">Host Family</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">03</span><span style="font-size:15px;font-weight:700;color:#12264d">الدراسة في <bdi>High School</bdi> أمريكية</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">04</span><span style="font-size:15px;font-weight:700;color:#12264d"><bdi>Monthly Stipend</bdi> للاحتياجات الأساسية والأنشطة</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-left:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">05</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:15px;font-weight:700;color:#12264d">Medical Insurance</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-bottom:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">06</span><span style="font-size:15px;font-weight:700;color:#12264d">أنشطة البرنامج</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px;border-left:1px solid #e4e6ea"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">07</span><span style="font-size:15px;font-weight:700;color:#12264d"><bdi>Orientations</bdi> قبل وأثناء التجربة</span></div><div style="display:flex;gap:14px;align-items:center;padding:17px 18px"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">08</span><span style="font-size:15px;font-weight:700;color:#12264d">رسوم التأشيرة ضمن تغطية البرنامج المصري</span></div></div>'
+  - type: markup
+    html: '<div style="margin-top:22px;padding:22px;border-radius:4px;border:1px solid #e4e6ea;background:#f3f5f8;text-align:center"><div style="font-size:14.5px;color:#7d8593">يعني يا جيك…</div><div style="margin-top:4px;font-size:22px;line-height:1.6;font-weight:700;color:#12264d">سنة أمريكا مش محتاجة إن باباك يبيع العربية.</div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: PERSONAL EXTRAS
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: طب هدفع حاجة خالص؟
+    layout:
+      before: margin:6px 0 6px
+  - type: paragraph
+    html: 'فيه مصاريف جانبية تفضل عليك. زي:'
+    layout:
+      before: margin:0 0 14px
+  - type: markup
+    html: '<div style="border:1px dashed #b9bfc9;border-radius:4px;overflow:hidden"><div style="display:flex;align-items:center;gap:14px;padding:19px 20px;border-bottom:1px dashed #e4e6ea"><span style="flex:none;width:8px;height:8px;border:1.5px solid #8b929d;border-radius:50%"></span><span style="font-size:16px;font-weight:700;color:#3a3f47">استخراج <bdi>Passport</bdi>.</span></div><div style="display:flex;align-items:center;gap:14px;padding:19px 20px;border-bottom:1px dashed #e4e6ea"><span style="flex:none;width:8px;height:8px;border:1.5px solid #8b929d;border-radius:50%"></span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:16px;font-weight:700;color:#3a3f47">Extra Baggage.</span></div><div style="display:flex;align-items:center;gap:14px;padding:19px 20px;border-bottom:1px dashed #e4e6ea"><span style="flex:none;width:8px;height:8px;border:1.5px solid #8b929d;border-radius:50%"></span><span style="font-size:16px;font-weight:700;color:#3a3f47">استخدامات موبايل / <bdi>Internet</bdi> إضافية.</span></div><div style="display:flex;align-items:center;gap:14px;padding:19px 20px;border-bottom:1px dashed #e4e6ea"><span style="flex:none;width:8px;height:8px;border:1.5px solid #8b929d;border-radius:50%"></span><span style="font-size:16px;font-weight:700;color:#3a3f47"><bdi>Personal Spending</bdi> فوق الـ<bdi>Stipend</bdi>.</span></div><div style="display:flex;align-items:center;gap:14px;padding:19px 20px"><span style="flex:none;width:8px;height:8px;border:1.5px solid #8b929d;border-radius:50%"></span><span style="font-size:16px;font-weight:700;color:#3a3f47">وحاجات علاجية مش داخلة في التغطية، زي بعض الحالات السابقة أو <bdi>Dental Care</bdi>.</span></div></div>'
+  - type: section_bar
+    html: فـFully Funded هنا معناها إيه؟
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="padding:32px 22px;border-radius:4px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#a7adb6">MEANS</div><div style="margin-top:8px;font-size:19px;line-height:1.7;font-weight:700;color:#fff">الحاجات الكبيرة الأساسية متغطية.</div></div><div style="padding:32px 22px;border:1px dashed #b9bfc9;border-radius:4px"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.24em;font-weight:700;color:#7d8593">DOESN''T MEAN</div><div style="margin-top:8px;font-size:16px;line-height:1.8;font-weight:700;color:#7d8593">جيك خرج من البيت من غير جنيه ورجع بعد سنة مع <bdi>Change</bdi>.</div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: HOST FAMILY
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: ركز يا جيك. إنت مش رايح <bdi>Hotel</bdi>.
+    layout:
+      before: margin:6px 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;margin-bottom:14px"><div style="padding:16px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">دي مش</div><div dir="ltr" style="text-align:right;margin-top:4px;font-family:var(--font-doc-latin);font-size:18px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">Accommodation only</div></div><div style="padding:16px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">إنت هتعيش مع أسرة أمريكية</div><div style="margin-top:4px;font-size:18px;font-weight:700;color:#fff">دي جزء من التجربة.</div></div></div>'
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><div style="padding:14px 10px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">هتاكل معاهم.</div><div style="padding:14px 10px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تتكلم معاهم.</div><div style="padding:14px 10px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تعيش نظام بيتهم.</div><div style="padding:14px 10px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">تشاركهم مناسبات.</div><div style="padding:14px 10px;border-radius:4px;background:#f3f5f8;border:1px solid #e4e6ea;text-align:center;font-size:14px;font-weight:700;color:#12264d">وهم كمان هيتعلموا منك عن مصر.</div></div>'
+  - type: paragraph
+    html: 'عشان كده لو واحد داخل <bdi>FLEX</bdi> بفكرة:'
+    layout:
+      before: margin:14px 0 8px
+  - type: markup
+    html: '<div style="padding:12px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-size:15.5px;font-weight:700;color:#7d8593">«أنا هنام عند الأسرة وخلاص وباقي اليوم مع أصحابي.»</div>'
+  - type: markup
+    html: <p style="margin:8px 0 0;font-size:15px;font-weight:700;color:#12264d">هو فاهم البرنامج غلط.</p>
+  - type: section_bar
+    html: تخيل الموقف ده
+  - type: markup
+    html: '<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;gap:12px;align-items:flex-start"><span dir="ltr" style="flex:none;width:96px;padding-top:12px;font-family:var(--font-doc-latin);font-size:11px;letter-spacing:.18em;font-weight:700;color:#7d8593;text-align:right">HOST MOM</span><div dir="ltr" style="padding:12px 20px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%);font-family:var(--font-doc-latin);font-size:20px;font-weight:700;color:#fff">Dinner at 6!</div></div><div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:96px;padding-top:12px;font-size:12px;font-weight:700;color:#7d8593">جيك، الساعة 6</span><div style="padding:12px 20px;border:1px dashed #b9bfc9;border-radius:4px;font-size:15.5px;font-weight:700;color:#7d8593">«لا معلش إحنا في مصر بناكل 11 بالليل.»</div></div></div>'
+  - type: markup
+    html: <div style="margin-top:14px;font-size:19px;font-weight:700;color:#12264d">لا يا جيك.</div>
+  - type: paragraph
+    html: 'الفكرة إنك تدخل التجربة بعقل:'
+    layout:
+      before: margin:4px 0 10px
+  - type: markup
+    html: <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;gap:8px"><div style="padding:12px;border-radius:4px;background:#12264d;color:#fff;text-align:center;font-size:15px;font-weight:700">أفهم</div><div style="padding:12px;border-radius:4px;background:#1c3766;color:#fff;text-align:center;font-size:15px;font-weight:700">أجرب</div><div style="padding:12px;border-radius:4px;background:#142a5c;color:#fff;text-align:center;font-size:15px;font-weight:700">أحترم</div><div style="padding:12px;border-radius:4px;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%);color:#12264d;text-align:center;font-size:15px;font-weight:700">وأشارك ثقافتي برضه</div></div>
+  - type: paragraph
+    html: مش إنك تمسح شخصيتك. ومش إنك تحاول تخلي البيت الأمريكي نسخة من بيتك في مصر.
+    variant: muted
+    layout:
+      before: margin:12px 0 0
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: ESSAYS
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: الـ<bdi>Essays</bdi> — تكتب إيه؟
+    layout:
+      before: margin:6px 0 12px
+  - type: markup
+    html: <div style="font-size:13px;color:#7d8593;margin-bottom:6px">متكتبش:</div>
+  - type: markup
+    html: '<div dir="ltr" style="padding:22px 22px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:17px;line-height:1.5;font-weight:700;color:#7d8593;text-align:left;text-decoration:line-through;text-decoration-color:#a7adb6">I want to improve my English and learn about American culture.</div>'
+  - type: paragraph
+    html: وتفتكر إنك كسرت الدنيا. يا جيك… تقريبًا أي طالب ممكن يكتب الجملة دي.
+    layout:
+      before: margin:10px 0 18px
+  - type: markup
+    html: <div style="border-radius:4px;padding:26px 24px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"><div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.28em;font-weight:700;color:#a7adb6">THE STRONGER APPROACH</div><div style="margin-top:6px;font-size:18px;font-weight:700;color:#fff">ابدأ بحاجة حصلت لك فعلًا. مثلًا:</div><div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">موقف خلاك تتعامل مع شخص مختلف عنك.</div><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">مسؤولية خدتَها.</div><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">مشكلة حليتها.</div><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">مرة فشلت.</div><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">مرة اترفضت.</div><div style="padding:14px 14px;border:1px solid rgba(207,224,255,.24);border-radius:4px;font-size:14px;line-height:1.6;font-weight:700;color:#eef3ff">مرة كنت غلط وغيّرت رأيك.</div></div></div>
+  - type: paragraph
+    html: 'وبعدين اربط ده بـ:'
+    emphasis: true
+    layout:
+      before: margin:18px 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="display:flex;gap:12px;align-items:center;padding:18px 18px;border:1px solid #e4e6ea;border-radius:4px"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">01</span><span style="font-size:15px;font-weight:700;color:#12264d">ليه <bdi>FLEX</bdi> منطقي بالنسبة لتطورك؟</span></div><div style="display:flex;gap:12px;align-items:center;padding:18px 18px;border:1px solid #e4e6ea;border-radius:4px"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">02</span><span style="font-size:15px;font-weight:700;color:#12264d">إيه اللي هتضيفه للـ<bdi>Host Family</bdi>؟</span></div><div style="display:flex;gap:12px;align-items:center;padding:18px 18px;border:1px solid #e4e6ea;border-radius:4px"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#a7adb6">03</span><span style="font-size:15px;font-weight:700;color:#12264d">إيه اللي هتشارك بيه عن مصر؟</span></div><div style="display:flex;gap:12px;align-items:center;padding:18px 18px;border-radius:4px;background:#12264d"><span dir="ltr" style="flex:none;font-family:var(--font-doc-latin);font-size:12px;font-weight:700;color:#c4c6ca">04</span><span style="font-size:15px;font-weight:700;color:#fff">وإيه اللي هترجع تعمله هنا بعد السنة؟</span></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: STORY BANK
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: جيك، اعمل <bdi>Story Bank</bdi>
+    layout:
+      before: margin:6px 0 6px
+  - type: paragraph
+    html: 'دي من أقوى الحاجات اللي ممكن تعملها. اكتب عندك <strong style="color:#12264d">6–8 <bdi>Stories</bdi></strong> من حياتك. مش <bdi>Essays</bdi>. <bdi>Stories</bdi> بس. مثلًا:'
+    layout:
+      before: margin:0 0 14px
+  - type: story_bank
+    items:
+    - tag: LEADERSHIP
+      t: مرة قدت فيها ناس.
+    - tag: PROBLEM SOLVED
+      t: مشكلة حليتها.
+    - tag: FAILURE
+      t: فشل حصل لك.
+    - tag: REJECTION
+      t: رفض.
+    - tag: CONFLICT
+      t: خلاف مع حد.
+    - tag: DIFFERENCE
+      t: شخص مختلف عنك واتعلمت منه.
+    - tag: RESPONSIBILITY
+      t: مسؤولية محدش طلب منك تاخدها.
+    - tag: ADAPTATION
+      t: موقف اضطريت تتأقلم فيه بسرعة.
+    layout: null
+  - type: markup
+    html: '<div style="margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="padding:20px 20px;border:1px dashed #b9bfc9;border-radius:4px;text-align:center"><div style="font-size:12.5px;color:#7d8593">بدل ما تحفظ</div><div style="margin-top:4px;font-size:22px;font-weight:700;color:#7d8593">40 إجابة</div></div><div style="padding:20px 20px;border-radius:4px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);text-align:center"><div style="font-size:12.5px;color:#c4c6ca">وقت السؤال</div><div style="margin-top:4px;font-size:22px;font-weight:700;color:#fff">تختار <bdi>Story</bdi> مناسبة</div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: INTERVIEW
+    layout:
+      before: margin-top:18px
+  - type: markup
+    html: <div style="display:flex;align-items:baseline;gap:16px;margin:6px 0 8px"><span style="font-size:26px;line-height:1.5;font-weight:700;color:#12264d">المقابلة — هنا بقى يا جيك:</span><span dir="ltr" style="font-family:var(--font-doc-latin);font-size:30px;font-weight:700;background-image:linear-gradient(100deg,#5f646c 0%,#a7adb6 45%,#6f747c 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Be normal.</span></div>
+  - type: paragraph
+    html: 'متعملش <bdi>Voice</bdi> جديد للمقابلة. هم مش عايزين:'
+    layout:
+      before: margin:0 0 8px
+  - type: markup
+    html: '<div dir="ltr" style="padding:12px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-family:var(--font-doc-latin);font-size:14.5px;line-height:1.6;font-weight:700;color:#7d8593;text-align:left">Good evening respected selection committee, since my childhood I have always believed…</div>'
+  - type: paragraph
+    html: لا يا حبيبي. <strong style="color:#12264d">اتكلم باحترام، بس خليك إنسان.</strong>
+    layout:
+      before: margin:8px 0 0
+  - type: section_bar
+    html: أسئلة تدرب عليها
+  - type: paragraph
+    html: 'مش عشان تحفظهم، لكن عشان تعرف قصصك:'
+    variant: muted
+    layout:
+      before: margin:0 0 10px
+  - type: question_list
+    items:
+    - t: ليه FLEX؟
+    - t: احكي عن مشكلة واتصرفت فيها إزاي.
+    - t: إمتى اختلفت مع حد؟
+    - t: احكي عن Failure.
+    - t: إيه اللي ممكن يكون صعب عليك في أمريكا؟
+    - t: لو الـHost Family عندهم Rules مختلفة، هتعمل إيه؟
+    - t: إيه حاجة نفسك الأمريكيين يعرفوها عن مصر؟
+    - t: إيه اللي هتعمله بعد ما ترجع؟
+    layout: null
+  - type: section_bar
+    html: والإنجليزي في المقابلة؟
+    level: 2
+  - type: paragraph
+    html: 'متحاولش تعمل نفسك <bdi>Shakespeare</bdi>. لو كلمة بسيطة توصل المعنى، قولها. الأهم:'
+    variant: compact
+    layout:
+      before: margin:0 0 10px
+  - type: markup
+    html: <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><div style="padding:10px 6px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:14px;font-weight:700;color:#12264d">تسمع السؤال</div><div style="padding:10px 6px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:14px;font-weight:700;color:#12264d">تفهم</div><div style="padding:10px 6px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:14px;font-weight:700;color:#12264d">تجاوب</div><div style="padding:10px 6px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:14px;font-weight:700;color:#12264d">تدي <bdi>Example</bdi></div><div style="padding:10px 6px;border-radius:4px;background:#12264d;text-align:center;font-size:14px;font-weight:700;color:#fff">تكمل <bdi>Conversation</bdi></div></div>
+  - type: paragraph
+    html: يا جيك الجملة البسيطة اللي إنت فاهمها أقوى من كلمة <bdi>C2</bdi> حفظتها امبارح ومش عارف تنطقها.
+    variant: compact
+    layout:
+      before: margin:12px 0 0
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: EGYPTIAN EXAMPLES
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: قصتين من مصر
+    layout:
+      before: margin:6px 0 14px
+  - type: markup
+    html: '<div style="border:1px solid #e4e6ea;border-radius:4px;overflow:hidden;margin-bottom:14px"><div style="display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><span style="font-size:19px;font-weight:700;color:#fff">أمنية</span><span style="margin-inline-start:auto;font-size:13px;color:#cfd6e4">اترفضت… وقدمت تاني</span></div><div style="padding:14px 18px"><div dir="ltr" style="display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-bottom:10px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700"><span style="padding:4px 10px;border:1px dashed #b9bfc9;border-radius:4px;color:#7d8593">YES — Rejected</span><span style="color:#a7adb6">→</span><span style="padding:4px 10px;border:1px solid #e4e6ea;border-radius:4px;color:#12264d">Worked on herself</span><span style="color:#a7adb6">→</span><span style="padding:4px 10px;border:1px solid #e4e6ea;border-radius:4px;color:#12264d">Re-applied · Accepted</span><span style="color:#a7adb6">→</span><span style="padding:4px 10px;border-radius:4px;background:#12264d;color:#fff">Albuquerque, New Mexico</span></div><p style="margin:0 0 6px;font-size:14px;line-height:1.85;color:#3a3f47">قدمت قبل كده لبرنامج <bdi>YES</bdi> واترفضت. وده الجزء اللي ناس كتير كانت ممكن تقف عنده: «خلاص، أنا مش مناسب.» بس هي ما عملتش كده.</p><p style="margin:0 0 6px;font-size:14px;line-height:1.85;color:#3a3f47">اشتغلت على نفسها. شاركت في أنشطة وخدمة مجتمعية، وطورت الإنجليزي والـ<bdi>Teamwork</bdi> والـ<bdi>Presentation</bdi> والثقة بالنفس. قدمت تاني، واتقبلت، وعاشت مع <bdi>Host Family</bdi> في <bdi>Albuquerque, New Mexico</bdi>.</p><p style="margin:0 0 10px;font-size:14px;line-height:1.85;color:#3a3f47">ولما رجعت مصر كانت أكثر استقلالية وثقة، وبدأت تدرّس <bdi>English</bdi>، وبعدها كملت الثانوية ودخلت كلية الطب.</p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><div style="padding:8px 12px;border:1px dashed #b9bfc9;border-radius:4px;font-size:13.5px;color:#7d8593">مش: «اترفضت؟ اجمع <bdi>Certificates</bdi>.» لأ.</div><div style="padding:8px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;font-weight:700;color:#12264d">هي اتغيرت فعلًا. وده الفرق.</div></div></div></div>'
+  - type: markup
+    html: '<div style="border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="display:flex;align-items:center;gap:14px;padding:12px 18px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><span style="font-size:19px;font-weight:700;color:#fff">تيريزا خليل</span><span style="margin-inline-start:auto;font-size:13px;color:#cfd6e4">من المنيا</span></div><div style="padding:14px 18px"><div dir="ltr" style="display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-bottom:10px;font-family:var(--font-doc-latin);font-size:12px;font-weight:700"><span style="padding:4px 10px;border:1px solid #e4e6ea;border-radius:4px;color:#12264d">English Access</span><span style="color:#a7adb6">→</span><span style="padding:4px 10px;border:1px solid #e4e6ea;border-radius:4px;color:#12264d">YES · Age 16</span><span style="color:#a7adb6">→</span><span style="padding:4px 10px;border-radius:4px;background:#12264d;color:#fff">~10 months · Wisconsin</span></div><p style="margin:0 0 10px;font-size:14px;line-height:1.85;color:#3a3f47">شاركت في <bdi>English Access</bdi>، وخدت فرص تمارس فيها الإنجليزي وتتطوع وتتعرف أكتر على الثقافة الأمريكية. وبعدين اتقبلت في <bdi>YES</bdi> وهي عندها 16 سنة وعاشت حوالي عشرة شهور مع <bdi>Host Family</bdi> في <bdi>Wisconsin</bdi>. تجربتها كان فيها:</p><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px"><div style="padding:8px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:13.5px;font-weight:700;color:#12264d">فضول</div><div style="padding:8px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:13.5px;font-weight:700;color:#12264d">استقلالية</div><div style="padding:8px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:13.5px;font-weight:700;color:#12264d">خروج من الـ<bdi>Comfort Zone</bdi></div><div style="padding:8px;border-radius:4px;background:#f3f5f8;text-align:center;font-size:13.5px;font-weight:700;color:#12264d">مشاركة للثقافة المصرية</div></div><p style="margin:0;font-size:14px;line-height:1.85;color:#3a3f47">بس خد بالك: مش معنى إنها كانت في <bdi>Access</bdi> إنك محتاج <bdi>Access</bdi>. يا جيك متحولش كل قصة <bdi>Successful Applicant</bdi> إلى <bdi>Shopping List</bdi>. <strong style="color:#12264d">المبدأ هو المهم.</strong></p></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: BE YOURSELF
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: متقلدش الناس
+    layout:
+      before: margin:6px 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px;margin-bottom:12px"><div style="padding:12px 14px;border:1px solid #e4e6ea;border-radius:4px;font-size:14.5px;color:#3a3f47">أمنية عملت كذا؟ <strong style="color:#12264d">تمام.</strong></div><div style="padding:12px 14px;border:1px solid #e4e6ea;border-radius:4px;font-size:14.5px;color:#3a3f47">تيريزا عملت كذا؟ <strong style="color:#12264d">جميل.</strong></div><div style="padding:12px 14px;border:1px dashed #b9bfc9;border-radius:4px;font-size:14.5px;color:#7d8593">مش المطلوب: <bdi dir="ltr" style="font-family:var(--font-doc-latin);font-weight:700;text-decoration:line-through">Ctrl+C → Ctrl+V</bdi></div></div>'
+  - type: markup
+    html: <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><div style="padding:12px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;line-height:1.7;color:#12264d"><strong>رياضة</strong><br>وعندك قصة مسؤولية قوية منها؟ استخدمها.</div><div style="padding:12px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;line-height:1.7;color:#12264d"><strong>شغل الأسرة</strong><br>بتساعد فيه؟ دي ممكن تبقى قصة.</div><div style="padding:12px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;line-height:1.7;color:#12264d"><strong><bdi>Project</bdi> شخصي</strong><br>ممتاز.</div><div style="padding:12px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;line-height:1.7;color:#12264d"><strong>تطوع</strong><br>حلو.</div><div style="padding:12px 12px;border-radius:4px;background:#f3f5f8;font-size:13.5px;line-height:1.7;color:#12264d"><strong>مسؤول عن إخواتك</strong><br>برضه <bdi>Responsibility</bdi>.</div></div>
+  - type: markup
+    html: '<div style="margin-top:12px;padding:12px 18px;border-radius:4px;background:#12264d;font-size:16px;font-weight:700;color:#fff;text-align:center">المهم: إيه اللي إنت فعلًا عشته؟</div>'
+  - type: section_bar
+    html: أكتر حاجات ممكن تضيع Application
+  - type: markup
+    html: '<div style="display:flex;flex-direction:column;gap:10px"><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700;background-clip:padding-box"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">1</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">الإجابات الـ<bdi>Generic</bdi></div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47"><bdi dir="ltr" style="font-family:var(--font-doc-latin);color:#7d8593">I want to experience American culture.</bdi> — حلو. وإيه كمان؟</div></div></div><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">2</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">تعمل نفسك <bdi>Perfect</bdi></div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47">أنا <bdi>Leader</bdi>. أنا <bdi>Adaptable</bdi>. أنا <bdi>Responsible</bdi>. أنا <bdi>Never fail</bdi>. — يا جيك لو عمرك ما فشلت يبقى غالبًا إنت معملتش حاجة أصلًا.</div></div></div><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">3</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">أهلك يعملوا كل حاجة بدالك</div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47">إنت اللي مسافر. مش والدك. اللجنة محتاجة تشوف إنك تعرف تعتمد على نفسك.</div></div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: markup
+    html: '<div style="margin-top:18px;display:flex;flex-direction:column;gap:10px"><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">4</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">تبالغ في الأنشطة</div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47">متكتبش: <bdi dir="ltr" style="font-family:var(--font-doc-latin);color:#7d8593;font-weight:700">Led 500 students.</bdi> وبعدين في الـ<bdi>Interview</bdi> نكتشف إنهم <bdi>Members</bdi> في <bdi>WhatsApp Group</bdi> وإنت بعت رسالة صباح الخير مرة. <strong style="color:#12264d">الأرقام لها معنى.</strong></div></div></div><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">5</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">تحفظ <bdi>Interview Script</bdi></div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47">أول <bdi>Follow-up Question</bdi> هيبوظ النظام كله. <strong style="color:#12264d">اعرف القصة. مش النص.</strong></div></div></div><div style="display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid #e4e6ea;border-radius:4px;overflow:hidden"><div style="background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%);display:flex;align-items:center;justify-content:center;font-family:var(--font-doc-latin);font-size:26px;font-weight:700"><span style="background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">6</span></div><div style="padding:12px 18px"><div style="font-size:16px;font-weight:700;color:#12264d">تتعامل مع <bdi>FLEX</bdi> كأنها رحلة سياحية</div><div style="margin-top:4px;font-size:14px;line-height:1.8;color:#3a3f47">لو إجابتك كلها:</div><div dir="ltr" style="margin:6px 0;display:flex;gap:6px;justify-content:flex-end;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#7d8593"><span style="padding:4px 10px;border:1px dashed #b9bfc9;border-radius:4px">New York</span><span style="padding:4px 10px;border:1px dashed #b9bfc9;border-radius:4px">American School</span><span style="padding:4px 10px;border:1px dashed #b9bfc9;border-radius:4px">Snow</span></div><div style="font-size:14px;line-height:1.8;color:#3a3f47">يا جيك إحنا عندنا <bdi>Problem</bdi>. <strong style="color:#12264d">البرنامج تبادل ثقافي وتعليمي.</strong></div></div></div></div>'
+  - type: section_bar
+    html: شرط الهجرة
+  - type: paragraph
+    html: دي نقطة لازم تبص عليها قبل ما تضيع وقتك في الطلب. في نموذج مصر فيه سؤال متعلق بطلبات الهجرة لأمريكا للطالب أو الوالدين خلال السنوات الأخيرة.
+    layout:
+      before: margin:0 0 10px
+  - type: callout
+    html: <div dir="ltr" style="text-align:right;font-family:var(--font-doc-latin);font-size:10.5px;letter-spacing:.28em;font-weight:700;color:#7d8593">CHECK FIRST</div><div style="margin-top:4px;font-size:15.5px;line-height:1.85;font-weight:700;color:#12264d">فلو عندكم حالة <bdi>Immigration</bdi> مرتبطة بأمريكا، راجع الشرط كويس قبل ما تكمل.</div>
+    layout:
+      padding: 16px 22px
+  - type: section_bar
+    html: التأشيرة
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px"><div style="padding:20px 20px;border-radius:4px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"><div style="font-size:12.5px;color:#c4c6ca">الطلبة بيسافروا على</div><div dir="ltr" style="text-align:right;margin-top:6px;font-family:var(--font-doc-latin);font-size:40px;line-height:1;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">J-1</div><div dir="ltr" style="text-align:right;margin-top:6px;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#dfe2e6">Exchange Visitor Visa</div></div><div style="padding:16px 18px;border:1px solid #e4e6ea;border-radius:4px;font-size:14.5px;line-height:1.85;color:#3a3f47">وبعد القبول بيتم تجهيز مستندات البرنامج اللازمة لعملية التأشيرة. وفي نهاية <bdi>FLEX</bdi> <strong style="color:#12264d">لازم ترجع مصر في التاريخ المحدد لبرنامجك.</strong><div style="margin-top:8px;padding:8px 12px;border:1px dashed #b9bfc9;border-radius:4px;font-size:13.5px;color:#7d8593">مش: «وصلت أمريكا خلاص هشوف جامعة وأقعد هناك.» لأ.</div><div style="margin-top:8px;font-size:14.5px;font-weight:700;color:#12264d">ده <bdi>Exchange Program</bdi> بسنة لها بداية ونهاية.</div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: IMPORTANT · KEEP IN MIND
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: أهم تحذير للطالب المصري
+    layout:
+      before: margin:6px 0 10px
+  - type: paragraph
+    html: وهنا يا جيك ركز جدًا.
+    layout:
+      before: margin:0 0 14px
+  - type: markup
+    html: '<div style="border:1px solid #8b929d;border-radius:4px;overflow:hidden"><div style="padding:22px 24px;background:linear-gradient(135deg,#142a5c 0%,#0b1838 55%,#070f26 100%)"><div dir="ltr" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:10px"><span style="width:34px;height:2px;background:linear-gradient(90deg,#7b7e84,#f2f3f5)"></span><span style="font-family:var(--font-doc-latin);font-size:11px;font-weight:700;letter-spacing:.34em;color:#c4c6ca">IMPORTANT</span></div><div style="font-size:21px;line-height:1.65;font-weight:700;color:#fff">سنة المدرسة اللي هتقضيها في أمريكا مش معناها تلقائيًا إنها هتتحسب مكان سنة دراسية في مصر.</div></div><div style="padding:18px 24px;background:#fff"><p style="margin:0 0 10px;font-size:15px;line-height:1.9;color:#3a3f47">يعني قبل ما توافق نهائيًا على السفر: <strong style="color:#12264d">إنت وولي أمرك لازم تعرفوا موقف مدرستك ونظامك الدراسي.</strong> اسألوا بوضوح:</p><div style="display:flex;flex-direction:column;gap:8px"><div style="padding:12px 16px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">لما أرجع يونيو 2028، هدخل الصف اللي بعده ولا هحتاج أعيد سنة؟</div><div style="padding:12px 16px;border-radius:4px;background:#f3f5f8;font-size:15px;font-weight:700;color:#12264d">وإيه إجراءات المعادلة؟</div></div></div></div>'
+  - type: paragraph
+    html: 'خصوصًا إن الموضوع ممكن يختلف لو إنت:'
+    layout:
+      before: margin:18px 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px"><div style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">حكومي</div><div style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">خاص</div><div style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">لغات</div><div dir="ltr" style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-family:var(--font-doc-latin);font-size:13px;font-weight:700;color:#12264d">IGCSE</div><div dir="ltr" style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-family:var(--font-doc-latin);font-size:12px;line-height:1.3;font-weight:700;color:#12264d">American Diploma</div><div style="padding:12px 4px;border:1px solid #e4e6ea;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#12264d">أزهري</div><div style="padding:12px 4px;border:1px dashed #b9bfc9;border-radius:4px;text-align:center;font-size:14px;font-weight:700;color:#7d8593">أو نظام تاني</div></div>'
+  - type: markup
+    html: '<div style="margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div style="padding:16px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">يا جيك دي مش نقطة نخليها</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">«نبقى نشوف لما نتقبل.»</div></div><div style="padding:16px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">لأ.</div><div style="margin-top:4px;font-size:17px;font-weight:700;color:#fff">لو وصلت للقبول النهائي، حلها قبل السفر.</div></div></div>'
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: DEADLINE
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: آخر موعد
+    layout:
+      before: margin:6px 0 14px
+  - type: markup
+    html: '<div style="border-radius:4px;padding:30px 28px;border:1px solid #e4e6ea;background:#fff;text-align:center"><div style="display:flex;align-items:baseline;justify-content:center;gap:16px"><span style="font-family:var(--font-doc-latin);font-size:96px;line-height:1;font-weight:700;color:#12264d">31</span><span style="font-size:32px;font-weight:700;color:#12264d">أكتوبر 2026</span></div><div style="margin:16px auto 0;width:120px;height:2px;background:linear-gradient(90deg,#a7adb6 0%,#e4e6ea 38%,#c4c6ca 70%,#8b929d 100%)"></div><div style="margin-top:14px;font-size:20px;font-weight:700;color:#7d8593">الساعة 5 مساءً</div></div>'
+  - type: paragraph
+    html: 'بس يا جيك، إحنا مش هنلعب لعبة:'
+    layout:
+      before: margin:18px 0 10px
+  - type: markup
+    html: '<div style="display:flex;gap:12px;align-items:center"><span style="padding:12px 18px;border:1px dashed #b9bfc9;border-radius:4px;font-size:16px;font-weight:700;color:#7d8593;text-decoration:line-through;text-decoration-color:#a7adb6">«عندي لحد 5… هبعت 4:58.»</span><span style="font-size:20px;font-weight:700;color:#12264d">لا ونبي.</span></div>'
+  - type: apex_take
+    html: <div style="display:flex;align-items:center;gap:22px"><div style="flex:1"><div style="font-size:14px;color:#c4c6ca">اعتبر الـ<bdi>Deadline</bdi> بتاعك</div><div style="margin-top:4px;font-size:24px;font-weight:700;color:#fff">29 أو 30 أكتوبر</div></div><div dir="ltr" style="font-family:var(--font-doc-latin);font-size:56px;line-height:1;font-weight:700;background-image:linear-gradient(100deg,#c4c6ca 0%,#f4f6fa 38%,#b9bfc9 64%,#e4e6ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent">29–30</div></div><div style="margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><div style="padding:10px 6px;border:1px solid rgba(207,224,255,.24);border-radius:4px;text-align:center;font-size:14px;font-weight:700">خلص</div><div style="padding:10px 6px;border:1px solid rgba(207,224,255,.24);border-radius:4px;text-align:center;font-size:14px;font-weight:700">راجع</div><div style="padding:10px 6px;border:1px solid rgba(207,224,255,.24);border-radius:4px;text-align:center;font-size:14px;font-weight:700">اعمل <bdi>Scan</bdi> واضح</div><div style="padding:10px 6px;border:1px solid rgba(207,224,255,.24);border-radius:4px;text-align:center;font-size:14px;font-weight:700">اتأكد من المرفقات</div><div style="padding:10px 6px;border-radius:4px;background-image:linear-gradient(180deg,#f4f6fa 0%,#d9dee7 48%,#b6bdca 55%,#e6e9ef 100%);color:#12264d;text-align:center;font-size:14px;font-weight:700">وابعت</div></div><p style="margin:14px 0 0;font-size:14.5px;line-height:1.85;color:#dfe2e6">وخلي معاك نسخة <bdi>PDF</bdi> من كل حاجة ورسالة الإرسال.</p>
+    layout:
+      before: margin-top:22px
+      padding: 26px 26px
+      label_gap: 12
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: ACTION PLAN
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: خطة جيك من النهارده
+    layout:
+      before: margin:6px 0 14px
+  - type: plan_steps
+    items:
+    - t: راجع الأهلية
+      d: تاريخ ميلادك، صفك، ودرجات السنتين — قبل أي حاجة.
+    - t: جهز الأوراق
+      d: شهادتي الدرجات، شهادة الميلاد الإلكترونية، والجواز لو موجود.
+    - t: اطبع الاستمارة
+      d: بس ما تكتبش النسخة النهائية. اعمل Draft.
+    - t: اكتب Story Bank
+      d: 6 إلى 8 مواقف.
+    - t: تدريب English كل يوم
+      d: سؤال عشوائي، دقيقتين كلام، Essay صغير بوقت، Conversation. مش Vocabulary Lists طول اليوم.
+    - t: خلي أهلك فاهمين FLEX
+      d: إنت مش هتفاجئهم يوم القبول.
+    - t: اكتب النسخة النهائية بإيدك
+      d: Blue Pen. خط واضح. منظم.
+    - t: Scan كويس وابعت
+      d: راجع كل صفحة، وابعت قبل الـDeadline.
+    layout: null
+  - type: callout
+    html: '<div style="font-size:14.5px;line-height:1.85;color:#3a3f47">عن <bdi>Step 6</bdi>: إنت مش هتفاجئهم يوم القبول بـ<strong style="color:#12264d">«على فكرة يا جماعة أنا مسافر أمريكا 10 شهور.»</strong></div>'
+    layout:
+      before: margin-top:22px
+      padding: 16px 22px
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: FINAL CHECKLIST
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: <bdi>Checklist</bdi> يا جيك
+    layout:
+      before: margin:6px 0 4px
+  - type: paragraph
+    html: 'قبل ما تبعت، شوف دول:'
+    layout:
+      before: margin:0 0 14px
+  - type: checklist_rows
+    items:
+    - t: تاريخ ميلادي بين 15 أغسطس 2010 و15 أغسطس 2012.
+    - t: أنا Grade 9 أو 10 أو 11 في 2026/27.
+    - t: جبت 80%+ في 2024/25.
+    - t: جبت 80%+ في 2025/26.
+    - t: شهادة الميلاد جاهزة.
+    - t: شهادتا الدرجات جاهزين.
+    - t: الجواز مرفق لو عندي.
+    - t: كتبت الاستمارة بالعربي وبقلم أزرق.
+    - t: الخط واضح.
+    - t: مفيش شطب وفوضى.
+    - t: عندي Stories حقيقية للقيادة والتكيف والمسؤولية.
+    - t: الإنجليزي بتاعي يسمحلي أتكلم وأفهم.
+    - t: أنا فاهم إن Host Family جزء أساسي من التجربة.
+    - t: أهلي فاهمين البرنامج.
+    - t: عارف موقف السنة الدراسية في مصر قبل السفر.
+    - t: مش مستني 31 أكتوبر الساعة 4:59.
+    layout: null
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: kicker
+    text: IN THE END
+    layout:
+      before: margin-top:18px
+  - type: page_title
+    html: وفي الآخر يا جيك…
+    layout:
+      before: margin:6px 0 8px
+  - type: paragraph
+    html: خلينا نستوعب إحنا بنتكلم عن إيه. لو اتقبلت، إنت وأنت لسه في المدرسة هتسافر <strong style="color:#12264d">أمريكا</strong> وتعيش حوالي سنة كاملة مع أسرة هناك.
+    layout:
+      before: margin:0 0 10px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><div style="padding:16px 8px;border-top:3px solid #12264d;background:#f3f5f8;text-align:center;font-size:15px;font-weight:700;color:#12264d">تدخل مدرسة أمريكية</div><div style="padding:16px 8px;border-top:3px solid #12264d;background:#f3f5f8;text-align:center;font-size:15px;font-weight:700;color:#12264d">تتكلم <bdi>English</bdi> كل يوم</div><div style="padding:16px 8px;border-top:3px solid #12264d;background:#f3f5f8;text-align:center;font-size:15px;font-weight:700;color:#12264d">تدخل مجتمع مختلف</div><div style="padding:16px 8px;border-top:3px solid #12264d;background:#f3f5f8;text-align:center;font-size:15px;font-weight:700;color:#12264d">تمثل مصر</div><div style="padding:16px 8px;border-top:3px solid #12264d;background:#f3f5f8;text-align:center;font-size:15px;font-weight:700;color:#12264d">تشوف العالم من زاوية جديدة</div></div>'
+  - type: paragraph
+    html: 'وترجع عندك تجربة ناس أكبر منك بسنين كتير لسه معملوهاش. والتكاليف الأساسية الكبيرة؟ <strong style="color:#12264d">متغطية.</strong> يعني آه يا جيك: دي فرصة ما تتعوض.'
+    layout:
+      before: margin:16px 0 16px
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px"><div style="padding:18px 18px;border:1px dashed #b9bfc9;border-radius:4px"><div style="font-size:12px;color:#7d8593">بس ما تدخلش تحاول تبقى</div><div dir="ltr" style="text-align:right;margin-top:4px;font-family:var(--font-doc-latin);font-size:18px;font-weight:700;color:#7d8593">Perfect Applicant™</div></div><div style="padding:18px 18px;border-radius:4px;background:linear-gradient(90deg,#12264d 0%,#1c3766 100%)"><div style="font-size:12px;color:#c4c6ca">بدلها</div><div style="margin-top:4px;font-size:18px;font-weight:700;color:#fff">خليك إنت.</div></div></div>'
+  - type: markup
+    html: '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><div style="padding:14px 16px;border:1px solid #e4e6ea;border-radius:4px;font-size:15.5px;line-height:1.7;color:#12264d;font-weight:700">لو عندك موقف فشلت فيه، احكيه.</div><div style="padding:14px 16px;border:1px solid #e4e6ea;border-radius:4px;font-size:15.5px;line-height:1.7;color:#12264d;font-weight:700">لو حاجة خوفتك، قول اتعاملت معاها إزاي.</div><div style="padding:14px 16px;border:1px solid #e4e6ea;border-radius:4px;font-size:15.5px;line-height:1.7;color:#12264d;font-weight:700">لو قدت ناس، ورّيهم إنت عملت إيه.</div><div style="padding:14px 16px;border:1px solid #e4e6ea;border-radius:4px;font-size:15.5px;line-height:1.7;color:#12264d;font-weight:700">لو الإنجليزي بتاعك مش <bdi>Perfect</bdi>، طوره.</div></div>'
+  - type: callout
+    html: '<p style="margin:0;font-size:15px;line-height:1.9;color:#3a3f47">ولو عندك 80% ومستوفي الشروط، ما تعملش <bdi>Reject</bdi> لنفسك لأن حد على جروب قالك: <span style="color:#7d8593">«اللي أقل من 95% ملوش فرصة.»</span></p><div style="margin-top:8px;font-size:21px;font-weight:700;color:#12264d">قدم. وبعدين خلي طلبك هو اللي يتكلم عنك.</div>'
+    layout:
+      before: margin-top:22px
+      padding: 24px 22px
+- variant: continuation
+  dir: rtl
+  blocks:
+  - type: closing_panel
+    eyebrow: FLEX GLOBAL · 2027–2028
+    line1: <bdi>FLEX</bdi> عندها أمريكا.
+    line2: إنت يا جيك المطلوب منك تجيب الشخصية اللي تقدر تعيش السنة دي فعلًا.
+    foot: 'آخر موعد للتقديم: 31 أكتوبر 2026 — 5:00 مساءً'
+    mark: APEX
+    scale:
+      line1_size: 44
+      line2_size: 36
+      line2_leading: 1.65
+    layout:
+      before: margin-top:18px

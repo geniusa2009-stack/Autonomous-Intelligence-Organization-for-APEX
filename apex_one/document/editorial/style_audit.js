@@ -31,8 +31,32 @@
         cards += 1;
       if (el.matches('.b-panel, .apex-take, .important, .closing-panel, .deadline')) panels += 1;
     }
+    // Class-independent card count (FLEX/TGS evidence 2026-12-21: inline-styled sources have no classes): visible
+    // boxes (a border on all four sides, or an opaque / gradient fill different from the parent's) of at least
+    // 60 x 30 px holding text, outside the chrome, counted only when no other such box contains them.
+    const chromeSel = '[data-ed-footer],[data-ed-header],[data-ed-watermark],[data-ed-logo],[data-ed-page-number],' +
+                      '[data-ed-body],.apex-footer,.apex-running-header,.apex-watermark,.apex-cover-logo,.apex-page-number';
+    const isOpaque = c => { const m = c.match(/rgba?\(([^)]*)\)/); if (!m) return false;
+                            const v = m[1].split(',').map(Number); return v.length < 4 || v[3] >= 0.5; };
+    const found = [];
+    for (const el of page.querySelectorAll('*')) {
+      if (el.matches(chromeSel) || el.closest('svg, img, [data-ed-footer], [data-ed-header], [data-ed-watermark], ' +
+                                              '.apex-footer, .apex-watermark')) continue;
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      if (r.width < 60 || r.height < 30 || !(el.innerText || '').trim()) continue;
+      const border4 = ['Top', 'Right', 'Bottom', 'Left'].every(
+        s => parseFloat(cs['border' + s + 'Width']) > 0 && cs['border' + s + 'Style'] !== 'none');
+      const fill = (isOpaque(cs.backgroundColor) && cs.backgroundColor !== getComputedStyle(el.parentElement).backgroundColor) ||
+                   (cs.backgroundImage.includes('gradient') && !cs.backgroundClip.includes('text') &&
+                    !cs.backgroundImage.includes('1px, transparent 1px'));      // a grid texture is not a box
+      if (border4 || fill) found.push(el);
+    }
+    const inBox = new Set(found);
+    const boxes = found.filter(b => { for (let a = b.parentElement; a && a !== page; a = a.parentElement)
+                                         if (inBox.has(a)) return false; return true; }).length;
     out.push({index: +page.dataset.edSheet || +page.closest('[data-ed-sheet]').dataset.edSheet,
-              colors: [...colors], gradients: [...gradients], radii, shadows: [...shadows], smallBody, cards, panels});
+              colors: [...colors], gradients: [...gradients], radii, shadows: [...shadows], smallBody, cards, panels,
+              boxes});
   }
   return out;
 }

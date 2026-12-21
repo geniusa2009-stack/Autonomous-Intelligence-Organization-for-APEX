@@ -193,6 +193,22 @@ alumni profile, plan timeline, grids). They are typed only once FLEX or a later 
 **Status:** accepted. Validation compares the static structure, text, inline styles and logic values with the
 source, and the pixels with the approved PDF. No runtime-equivalence claim is made.
 
+## 31. FLEX Letter: glyph-level rasterizer noise on 1–2 pages per dpi
+**Evidence:** p13 at 72 dpi (0.0008 %), p2 at 150 (0.0002 %), and p1, p2 at 300 (≤ 0.001 %). 0 pages differ at the
+100 dpi gate resolution. The cause is float32 mark offsets in the PDF (`FLEX_REPRODUCTION.md`).
+**Status:** accepted and understood; under the gate; text, fonts, images and paths are identical.
+
+## 32. FLEX A4 has no approved reference
+**Status:** open (human review): 28 pages, no overflow, chrome intact. No parity is claimed.
+
+## 33. FLEX page 19 sits at the card-density limit
+**Evidence:** 16 boxes by geometry, where the draft limit is 16.
+**Status:** open (owner input before activating the profile). The approved design has no headroom here.
+
+## 34. Shared candidates deferred: the silver divider and the `text-wrap:pretty` paragraph
+**Status:** by choice. Both are in TGS and FLEX, but promoting them would retype committed TGS content. Revisit if
+a third document uses them.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

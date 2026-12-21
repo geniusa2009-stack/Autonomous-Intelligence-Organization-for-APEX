@@ -59,15 +59,38 @@ def dc_logic(src: str) -> str:
     return m.group(1) if m else ""
 
 
-def string_array_literals(js: str) -> dict[str, list[str]]:
-    """`const NAME = ["…", "…"];` arrays of plain double-quoted string literals, read as JSON (never evaluated)."""
-    out: dict[str, list[str]] = {}
-    for m in re.finditer(r"const\s+([A-Za-z_$][\w$]*)\s*=\s*(\[[\s\S]*?\]);", js):
+def _literal_end(js: str, start: int) -> int:
+    """Index after the `]` closing the array literal that opens at `start`, skipping double-quoted strings."""
+    depth, i, n = 0, start, len(js)
+    while i < n:
+        ch = js[i]
+        if ch == '"':
+            i += 1
+            while i < n and js[i] != '"':
+                i += 2 if js[i] == "\\" else 1
+        elif ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise DcSourceError("unterminated array literal in the dc logic")
+
+
+def string_array_literals(js: str) -> dict[str, list]:
+    """`const NAME = [ … ]` array literals whose items are double-quoted strings (TGS `items`) or arrays of
+    double-quoted strings (FLEX `stories`, `plan`), read as JSON and never evaluated. What follows the literal (`;` or a
+    `.map(…)` the document's Python port reproduces) is not interpreted. Any other literal is not returned."""
+    out: dict[str, list] = {}
+    for m in re.finditer(r"const\s+([A-Za-z_$][\w$]*)\s*=\s*\[", js):
+        start = m.end() - 1
         try:
-            v = json.loads(m.group(2))
-        except ValueError:
+            v = json.loads(js[start:_literal_end(js, start)])
+        except json.JSONDecodeError:              # not a plain data literal (identifiers, numbers…): not read
             continue
-        if isinstance(v, list) and all(isinstance(s, str) for s in v):
+        if isinstance(v, list) and all(isinstance(s, str) or (isinstance(s, list) and all(isinstance(x, str) for x in s))
+                                       for s in v):
             out[m.group(1)] = v
     return out
 

@@ -33,6 +33,11 @@ rules:
     severity: minor
     max_cards_per_page: 16           # measured max on approved STAR pages is 10 (checklists, mistakes, examples)
     note: "dense structured pages (checklists, worksheets, comparison blocks, tables) are legitimate"
+    counts: "the larger of the class-based count and a class-independent geometry count (style_audit `boxes`):
+             visible boxes >= 60 x 30 px holding text, outside the chrome, not nested in another box.
+             Added 2026-12-21: TGS and FLEX are inline-styled with no classes, so the class count was 0 there.
+             Approved maxima by geometry: STAR 10, Berea 8, TGS 15, FLEX 16 (page 19, at the limit). The
+             threshold was not changed for FLEX."
   page_integrity:
     severity: critical
     rule: "one footer and one robot per page, inside the page; no overflow beyond the page body except into

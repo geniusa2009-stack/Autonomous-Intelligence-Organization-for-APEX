@@ -38,7 +38,9 @@ LATIN = "font-family:var(--font-doc-latin)"
 KICKER = f"{LATIN};font-size:11px;font-weight:700;letter-spacing:.32em;color:#7d8593;text-align:right"
 TITLE = "font-size:{size}px;line-height:1.5;font-weight:700;color:#12264d"
 PARAGRAPH = {"body": "font-size:15px;line-height:1.9;color:#3a3f47",
-             "compact": "font-size:14.5px;line-height:1.85;color:#3a3f47"}
+             "compact": "font-size:14.5px;line-height:1.85;color:#3a3f47",
+             # FLEX only (3 uses): compact size in the muted grey, for asides under a figure or list
+             "muted": "font-size:14.5px;line-height:1.85;color:#7d8593"}
 STATEMENT = "font-size:{size}px;line-height:1.6;font-weight:700;color:#12264d"
 APEX_TAKE = "padding:{padding};border-radius:4px;background:" + GRAD_DEEP + ";color:#eef3ff"
 APEX_TAKE_LABEL = (f'<div dir="ltr" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;'
@@ -67,12 +69,16 @@ CLOSING_INNER = (
     'linear-gradient(90deg,rgba(150,180,255,.05) 1px,transparent 1px);background-size:16px 16px"></div>'
     '<div style="position:relative"><div dir="ltr" style="' + LATIN + ';font-size:11px;font-weight:700;'
     'letter-spacing:.34em;color:#a7adb6;text-align:right">{eyebrow}</div>'
-    '<div style="margin-top:40px;font-size:40px;line-height:1.6;font-weight:700;color:#fff">{line1}</div>'
+    '<div style="margin-top:40px;font-size:{line1_size}px;line-height:1.6;font-weight:700;color:#fff">{line1}</div>'
     f'<div style="margin:22px 0;width:120px;height:3px;background:{GRAD_RULE_SHORT}"></div>'
-    f'<div style="font-size:44px;line-height:1.6;font-weight:700;background-image:{GRAD_SILVER_TEXT};{CLIP_TEXT}">'
+    '<div style="font-size:{line2_size}px;line-height:{line2_leading};font-weight:700;background-image:'
+    f'{GRAD_SILVER_TEXT};{CLIP_TEXT}">'
     '{line2}</div><div style="margin-top:56px;display:flex;justify-content:space-between;align-items:center;gap:16px;'
     'font-size:12.5px;color:#9aa8c4"><span>{foot}</span><span dir="ltr" style="' + LATIN + ';font-size:10px;'
     'letter-spacing:.42em;font-weight:700;color:#c4c6ca">{mark}</span></div></div>')
+
+# Type scale of the two closing lines. TGS uses these defaults; FLEX stores its own (44 px, then 36 px at 1.65).
+CLOSING_SCALE = {"line1_size": 40, "line2_size": 44, "line2_leading": 1.6}
 
 
 def _a(**attrs: str | None) -> str:
@@ -153,9 +159,93 @@ def r_checklist(b: Block) -> str:
 
 
 def r_closing_panel(b: Block) -> str:
+    scale = {**CLOSING_SCALE, **(b.get("scale") or {})}
     inner = CLOSING_INNER.format(eyebrow=_t(b["eyebrow"]), line1=b["line1"], line2=b["line2"], foot=b["foot"],
-                                 mark=_t(b.get("mark", "APEX")))
+                                 mark=_t(b.get("mark", "APEX")), **scale)
     return f'<div{_a(style=_style(b, CLOSING))}>{inner}</div>'
+
+
+# ------------------------------------------------------------------ FLEX-only list components
+# Each is one `sc-for` of the FLEX source over a logic array: the container and the row template are the source's
+# own declarations; the items are the array's strings (numbers are computed, as the logic does). TGS has none of
+# them; its own checklist (`checklist`) is a different structure and is unchanged.
+
+_GRID2 = "display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:{gap}px"
+STORY_ROW = ('<div style="border:1px solid #e4e6ea;border-radius:4px;padding:14px 14px 16px;min-height:192px;'
+             'display:flex;flex-direction:column;background:#fff"><div dir="ltr" style="display:flex;'
+             'justify-content:space-between;align-items:center"><span style="' + LATIN + ';font-size:10px;'
+             'letter-spacing:.2em;font-weight:700;color:#7d8593">{tag}</span><span style="' + LATIN + ';font-size:11px;'
+             'font-weight:700;color:#a7adb6">{n}</span></div><div style="margin-top:14px;font-size:15px;line-height:1.65;'
+             'font-weight:700;color:#12264d">{t}</div><div style="margin-top:auto;padding-top:12px;display:flex;'
+             'flex-direction:column;gap:7px"><span style="height:1px;background:#e4e6ea"></span><span style="height:1px;'
+             'background:#e4e6ea"></span></div></div>')
+QUESTION_ROW = ('<div style="display:flex;gap:12px;align-items:center;padding:11px 14px;border:1px solid #e4e6ea;'
+                'border-radius:4px"><span dir="ltr" style="flex:none;' + LATIN + ';font-size:12px;font-weight:700;'
+                'color:#a7adb6">{n}</span><span style="font-size:14.5px;line-height:1.6;font-weight:700;color:#12264d">'
+                '{t}</span></div>')
+PLAN_ROW = ('<div style="display:flex;gap:14px;padding:20px 18px;border:1px solid #e4e6ea;border-radius:4px;'
+            'background:#fff"><div style="flex:none;text-align:center"><div dir="ltr" style="' + LATIN + ';'
+            'font-size:9.5px;letter-spacing:.2em;font-weight:700;color:#7d8593">STEP</div><div dir="ltr" style="'
+            + LATIN + ';font-size:28px;line-height:1.1;font-weight:700;color:#12264d">{n}</div></div>'
+            '<div style="min-width:0"><div style="font-size:15.5px;font-weight:700;color:#12264d">{t}</div>'
+            '<div style="margin-top:4px;font-size:14.5px;line-height:1.8;color:#3a3f47">{d}</div></div></div>')
+CHECK_ROW_FLEX = ('<div style="display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:1px solid #e4e6ea">'
+                  '<span dir="ltr" style="flex:none;width:20px;' + LATIN + ';font-size:11px;font-weight:700;'
+                  'color:#a7adb6">{n}</span><span style="flex:none;width:20px;height:20px;border:1.5px solid #12264d;'
+                  'border-radius:4px;box-sizing:border-box"></span><span style="font-size:14.5px;line-height:1.6;'
+                  'font-weight:700;color:#12264d">{t}</span></div>')
+
+# type -> (container declarations, row template, text fields in DOM order (None = literal), numbering)
+LISTS: dict[str, tuple[str, str, tuple[str | None, ...], str]] = {
+    "story_bank": ("display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px", STORY_ROW,
+                   ("tag", "n", "t"), "pad"),
+    "question_list": (_GRID2.format(gap=8), QUESTION_ROW, ("n", "t"), "pad"),
+    "plan_steps": (_GRID2.format(gap=14), PLAN_ROW, (None, "n", "t", "d"), "int"),
+    "checklist_rows": (CARD, CHECK_ROW_FLEX, ("n", "t"), "pad"),
+}
+FLEX_VARIANTS = ("story_bank", "question_list", "plan_steps", "checklist_rows")
+
+
+def _number(i: int, style: str) -> str:
+    return f"{i:02d}" if style == "pad" else str(i)
+
+
+def r_list(b: Block) -> str:
+    container, row, fields, numbering = LISTS[b["type"]]
+    rows = "".join(row.format(n=_number(i, numbering), **{k: _t(v) for k, v in it.items()})
+                   for i, it in enumerate(b["items"], 1))
+    return f'<div{_a(style=_style(b, container))}>{rows}</div>'
+
+
+def _texts(n: Node) -> list[str]:
+    out: list[str] = []
+    for c in n.get("c", []):
+        out.extend([c["x"]] if "x" in c else _texts(c))
+    return out
+
+
+def _rec_list(kind: str) -> Callable[[Node], Block | None]:
+    container, _row, fields, numbering = LISTS[kind]
+
+    def rec(n: Node) -> Block | None:
+        if not (_only(n, "div", "style") and n["c"]):
+            return None
+        sp = _split(_attrs(n)["style"], container)
+        if not sp or any("t" not in r for r in n["c"]):
+            return None
+        items = []
+        for i, r in enumerate(n["c"], 1):
+            texts = _texts(r)
+            if len(texts) != len(fields):
+                return None
+            it = dict(zip(fields, texts))
+            if it.pop("n") != _number(i, numbering):
+                return None
+            it.pop(None, None)
+            items.append(it)
+        return {"type": kind, "items": items, "layout": _layout(*sp)}
+    rec.__name__ = f"rec_{kind}"
+    return rec
 
 
 def _size(b: Block, default: int) -> int | float:
@@ -180,6 +270,7 @@ RENDERERS: dict[str, Callable[[Block], str]] = {
     "trait_card": r_trait_card,
     "checklist": r_checklist,
     "closing_panel": r_closing_panel,
+    **{k: r_list for k in LISTS},
 }
 SHARED_SPOTLIGHT = ("section_bar", "kicker", "page_title", "paragraph", "apex_take", "callout", "trait_card",
                     "closing_panel")
@@ -276,11 +367,16 @@ def rec_apex_take(n: Node) -> Block | None:
                       _attrs(n)["style"])
         head = _ser([n["c"][0]])
         g = re.search(r"margin-bottom:(\d+)px", head)
-        if m and g:
+        spans = [c for c in n["c"][0].get("c", []) if "t" in c]
+        label = _text_only(spans[1]) if len(spans) == 2 else None
+        if m and g and label:
             sp = _split(_attrs(n)["style"], APEX_TAKE.format(padding=m.group(1)))
-            if sp and head == APEX_TAKE_LABEL.format(gap=g.group(1), label="APEX TAKE"):
-                return {"type": "apex_take", "html": _ser(n["c"][1:]),
-                        "layout": _layout(*sp, padding=m.group(1), label_gap=int(g.group(1)))}
+            if sp and head == APEX_TAKE_LABEL.format(gap=g.group(1), label=_t(label)):
+                b = {"type": "apex_take", "html": _ser(n["c"][1:])}
+                if label != "APEX TAKE":
+                    b["label"] = label
+                b["layout"] = _layout(*sp, padding=m.group(1), label_gap=int(g.group(1)))
+                return b
 
 
 def rec_callout(n: Node) -> Block | None:
@@ -321,14 +417,21 @@ def rec_closing_panel(n: Node) -> Block | None:
         if sp and len(inner.get("c", [])) == 5:
             eyebrow, line1, _rule, line2, foot = inner["c"]
             spans = [c for c in foot["c"] if "t" in c]
-            return {"type": "closing_panel", "eyebrow": _text_only(eyebrow), "line1": _ser(line1["c"]),
-                    "line2": _ser(line2["c"]), "foot": _ser(spans[0]["c"]), "mark": _text_only(spans[1]),
-                    "layout": _layout(*sp)}
+            m1 = re.search(r"font-size:(\d+)px", _attrs(line1).get("style", ""))
+            m2 = re.search(r"font-size:(\d+)px;line-height:([\d.]+)", _attrs(line2).get("style", ""))
+            scale = {"line1_size": int(m1.group(1)), "line2_size": int(m2.group(1)),
+                     "line2_leading": float(m2.group(2)) if "." in m2.group(2) else int(m2.group(2))}
+            b = {"type": "closing_panel", "eyebrow": _text_only(eyebrow), "line1": _ser(line1["c"]),
+                 "line2": _ser(line2["c"]), "foot": _ser(spans[0]["c"]), "mark": _text_only(spans[1])}
+            if scale != CLOSING_SCALE:
+                b["scale"] = scale
+            b["layout"] = _layout(*sp)
+            return b
 
 
 RECOGNIZERS: list[Callable[[Node], Block | None]] = [
     rec_kicker, rec_page_title, rec_paragraph, rec_statement, rec_apex_take, rec_callout, rec_checklist,
-    rec_trait_card, rec_closing_panel,
+    rec_trait_card, rec_closing_panel, *(_rec_list(k) for k in LISTS),
 ]
 
 

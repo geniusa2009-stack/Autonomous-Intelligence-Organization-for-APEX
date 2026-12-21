@@ -70,9 +70,12 @@ def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
         for s in pg["smallBody"]:
             issues.append(QAIssue(check="editorial.body_text", severity=rules["body_text"]["severity"], page=pid,
                                   message=f"body text {s['size']} < {rules['body_text']['min_px']}px"))
-        if pg["cards"] > rules["card_density"]["max_cards_per_page"]:
+        # the stricter of the class-based count and the class-independent geometry count (`boxes`)
+        n_cards = max(pg["cards"], pg.get("boxes", 0))
+        if n_cards > rules["card_density"]["max_cards_per_page"]:
             issues.append(QAIssue(check="editorial.card_density", severity=rules["card_density"]["severity"], page=pid,
-                                  message=f"{pg['cards']} card-like boxes"))
+                                  message=f"{n_cards} card-like boxes ({pg['cards']} by class, "
+                                          f"{pg.get('boxes', 0)} by geometry)"))
     sev = rules["page_integrity"]["severity"]
     for sh in geometry.get("sheets", []):
         pid = f"page-{sh['index']:02d}"

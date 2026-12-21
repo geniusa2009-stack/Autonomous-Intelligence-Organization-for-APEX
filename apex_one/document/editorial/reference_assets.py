@@ -32,6 +32,7 @@ PINNED = {
         "a04f5a2adbae92ec7ff31f2cbe1243a2b94116540887eec68139ea7568e76998",
     # dc-runtime (React DocPage) sources: read statically by scripts/migrate_react_reference.py, never executed
     "TGS 2027-28 Spotlight.dc.html": "31e1a0ed4a3f4cef4dcad757b647f160915db7f3358e33e6aff4f53322219ef8",
+    "FLEX Global 2027-28.dc.html": "0a166b02ae1f2a25209c80215bfff7af89c32b4e2666cce1d47f2a11b91468b6",
     # the dc-runtime and design-system bundle: read only to validate that the static reader and the chrome port
     # follow the approved runtime's rules (tests), never loaded into a render
     "support.js": "8fe7df74405f3c55f49b7249c74ea1397e65d07dea2b1bd3b4a489bec2e28cbe",
