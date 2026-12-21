@@ -1,11 +1,23 @@
-# Editorial QA profile: DRAFT for owner review (2026-12-01). NOT ACTIVE.
+# Editorial QA profile. Since 2026-12-21 it runs on every editorial release candidate in REPORT_ONLY mode
+# (docs/design-system/EDITORIAL_QA_RELEASE.md): findings are recorded as release evidence and never block.
 # Evidence: the approved Directory and STAR references (docs/design-system/STAR_REPRODUCTION.md). The legacy brand QA
 # (config/apex_brand.yaml `forbidden`, apex_one/qa/brand) rejects every approved editorial reference: it treats any
 # gradient as critical and allows at most 2 card-like boxes per page. This profile replaces those two rules for
 # editorial templates only; the legacy rules stay in force for legacy output and are not modified.
 schema_version: 1
-status: draft
-active: false                       # activation is a deliberate owner decision; nothing in the pipeline reads this yet
+status: draft                       # the rules are not owner-approved; since 2026-12-21 they run on every editorial
+                                    # release candidate in REPORT_ONLY (apex_one/document/editorial/candidate.py)
+active: false                       # false = never blocks a release. Blocking needs operating_mode BLOCKING, which
+                                    # requires an independent real-opportunity document, review of its findings and
+                                    # owner approval (EDITORIAL_QA_RELEASE.md)
+operating_mode: REPORT_ONLY         # OFF (not executed) | REPORT_ONLY (executed and recorded, never blocks) |
+                                    # BLOCKING (findings of a blocking severity block release). NOT BLOCKING yet.
+severity_model:                     # every rule below names one of these
+  critical: "release safety: content, page integrity, fonts, palette. Would block a release in BLOCKING mode"
+  major: "visible design-system violation (corner radius, shadow). Reported; never blocks"
+  minor: "heuristic quality signal with known limits (semantic card density). Reported; never blocks"
+  informational: "measurement recorded for review; never a violation"
+blocking_severities: [critical]     # what BLOCKING mode would block on; inert while operating_mode is REPORT_ONLY
 applies_to: [directory, skills-guide, opportunity-spotlight]
 
 rules:

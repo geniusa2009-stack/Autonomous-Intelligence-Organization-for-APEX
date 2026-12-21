@@ -104,11 +104,15 @@ def approval_binding_problems(job_dir: Path) -> list[str]:
 
     from apex_one.document.editorial.modes import render_mode_problems
 
+    from apex_one.qa.editorial.report import editorial_qa_problems
+
     p = job_dir / "human_approval.json"
     if not p.exists():
-        return ["no human_approval.json: never approved", *render_mode_problems(job_dir)]
+        return ["no human_approval.json: never approved", *render_mode_problems(job_dir),
+                *editorial_qa_problems(job_dir)]
     rec = json.loads(p.read_text(encoding="utf-8"))
     probs = render_mode_problems(job_dir)   # an approved-reference rendering can never become FINAL
+    probs += editorial_qa_problems(job_dir)  # editorial candidates: QA evidence must still match these bytes
     if rec.get("decision") != "APPROVED":
         probs.append(f"decision is {rec.get('decision')}, not APPROVED")
     for name, key in (("final.pdf", "final_pdf_sha256"), ("final.html", "final_html_sha256")):

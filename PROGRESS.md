@@ -260,3 +260,18 @@ Test status: editorial tests (`tests/test_editorial*.py`): 171 passed, 0 failed.
 | QA activation verdict | READY TO ACTIVATE (not activated) | owner decisions + wiring remain (EDITORIAL_QA_PROFILE.md) |
 
 Test status: editorial tests (`tests/test_editorial*.py`): 194 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 449 passed, 3 failed, 1 skipped of 453 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 15: editorial QA in the release pipeline, REPORT_ONLY (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Release path | INTEGRATED | editorial candidate flow (8 stages, fixed order) + `editorial_qa_problems` in `h_release_candidate` and `approval_binding_problems`; EDITORIAL_QA_RELEASE.md |
+| Operating modes | DONE | OFF / REPORT_ONLY / BLOCKING; default REPORT_ONLY; BLOCKING tested, not enabled |
+| QA report + summary | DONE | `editorial_qa_report.json` (schema v1, deterministic except the PDF hash) + `editorial_qa_summary.md` |
+| Identity binding | DONE | content / HTML / PDF / profile sha256 + mode + self digest; stale, missing, copied, edited reports detected |
+| Gates | UNCHANGED | brand / approver / real opportunity reported separately, all NO; reference candidates unreleasable |
+| Profile | UNCHANGED rules | thresholds and severities as in 50edf25; `status: draft`; contrast candidate only |
+| Entry point | DONE | `apex-one editorial candidate <content.yaml> --out <dir>`; `apex-one release check --candidate <dir>` |
+| Regressions | VERIFIED | 11 reference HTML builds + Directory byte-identical; legacy A4 hashes equal |
+
+Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 224 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 478 passed, 4 failed, 1 skipped of 483 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).

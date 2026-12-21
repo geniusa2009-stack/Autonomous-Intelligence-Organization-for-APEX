@@ -754,9 +754,19 @@ app.add_typer(release_app, name="release")
 
 
 @release_app.command("check")
-def release_check_cmd():
+def release_check_cmd(candidate: Path = typer.Option(None, help="An editorial candidate directory (apex-one "
+                                                                "editorial candidate): report its editorial QA "
+                                                                "evidence separately from the production gates")):
     """READY or BLOCKED under config/production_acceptance.yaml; prints only the required dimensions that block
-    production, each with its next action (experimental improvements are never listed). Exit 0 = READY."""
+    production, each with its next action (experimental improvements are never listed). Exit 0 = READY.
+    With --candidate: the candidate's problems, its editorial QA (mode, profile, findings, evidence, blocking) and
+    the production gates, as separate reasons, then the overall decision."""
+    if candidate is not None:
+        from apex_one.document.editorial.candidate import format_decision, release_decision
+
+        dec = release_decision(candidate, write=False)
+        print("\n".join(format_decision(dec)))
+        raise typer.Exit(0 if dec["overall"] == "READY" else 1)
     from apex_one.lab.blockers import release_check
 
     verdict, lines = release_check()
@@ -823,6 +833,32 @@ def release_export(job_id: str, out: Path = typer.Option(None)):
     except RuntimeError as e:
         console.print(f"[red]Refused[/]: {e}")
         raise typer.Exit(1) from e
+
+
+editorial_app = typer.Typer(help="Editorial documents: release candidates with editorial QA evidence.")
+app.add_typer(editorial_app, name="editorial")
+
+
+@editorial_app.command("candidate")
+def editorial_candidate(content: Path = typer.Argument(..., help="Content YAML (template-engine guide or DocPage)"),
+                        out: Path = typer.Option(..., help="Candidate directory to write"),
+                        page: str = typer.Option("LETTER", help="Page profile: LETTER | A4"),
+                        render_mode: str = typer.Option("reference", help="reference (approved-reference assets; "
+                                                        "never releasable) | production (refused until the brand "
+                                                        "package and brand typography are validated)"),
+                        qa_mode: str = typer.Option(None, help="Override the profile's operating_mode: OFF | "
+                                                    "REPORT_ONLY | BLOCKING (default: the profile's, REPORT_ONLY)")):
+    """Content validation → field binding → compile → render → analysis → editorial QA → release evidence →
+    release decision. Writes final.html, final.pdf, editorial_qa_report.json, editorial_qa_summary.md,
+    candidate.json and release_check.json into --out, and prints the release decision. Exit 0 only if READY."""
+    from apex_one.document.editorial.candidate import build_candidate, format_decision
+    from apex_one.document.editorial.modes import RenderMode
+    from apex_one.qa.editorial.report import QAMode
+
+    dec = build_candidate(content, out, profile_id=page.upper(), render_mode=RenderMode(render_mode.lower()),
+                          qa_mode=QAMode(qa_mode.upper()) if qa_mode else None)
+    print("\n".join(format_decision(dec)))
+    raise typer.Exit(0 if dec["overall"] == "READY" else 1)
 
 
 evidence_app = typer.Typer(help="Evidence packs: validate a real opportunity from saved official pages/PDFs offline.")

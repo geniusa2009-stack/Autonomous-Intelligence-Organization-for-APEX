@@ -1,8 +1,12 @@
-# Editorial QA profile: proposal (DRAFT, not active)
+# Editorial QA profile
 
-Files: `config/editorial_qa_profile.yaml` (`status: draft`, `active: false`) and `apex_one/qa/editorial/__init__.py`
-(`evaluate`). Nothing in the job pipeline calls it. The legacy brand QA (`apex_one/qa/brand`,
-`config/apex_brand.yaml`) is unchanged.
+**Status 2026-12-21: integrated in REPORT_ONLY mode** (`operating_mode: REPORT_ONLY`; `status: draft`, because the rules are
+not owner-approved; `active: false`). It runs on every editorial release candidate and records evidence. It never blocks a release on
+its findings. See [EDITORIAL_QA_RELEASE.md](EDITORIAL_QA_RELEASE.md). The rules, thresholds and severities below are
+unchanged by the integration. The history below documents how the profile was derived, while it was still a draft.
+
+Files: `config/editorial_qa_profile.yaml` and `apex_one/qa/editorial/__init__.py` (`findings` / `evaluate`). The
+legacy brand QA (`apex_one/qa/brand`, `config/apex_brand.yaml`) is unchanged.
 
 ## Why a separate profile
 The legacy rules reject every approved editorial reference:
@@ -309,5 +313,7 @@ added. The profile is complete without it, by design. Low-contrast running text 
 
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
-2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.
+2. ~~Wire `evaluate` into the editorial render path's release candidate.~~ Done 2026-12-21 in REPORT_ONLY mode
+   (EDITORIAL_QA_RELEASE.md). Blocking on critical issues additionally needs an independent real-opportunity run,
+   a review of its findings, and owner approval.
 3. Keep the legacy brand QA for legacy output.

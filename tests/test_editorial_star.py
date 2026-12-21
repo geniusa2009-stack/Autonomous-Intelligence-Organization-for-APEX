@@ -128,8 +128,14 @@ def test_star_production_render_is_refused_without_brand(tmp_path):
 def test_editorial_qa_profile_is_a_draft_and_inactive():
     prof = yaml.safe_load((REPO_ROOT / "config" / "editorial_qa_profile.yaml").read_text(encoding="utf-8"))
     assert prof["status"] == "draft" and prof["active"] is False
-    for path in ("apex_one/core/governor/runner.py", "apex_one/qa/deterministic.py", "apex_one/qa/brand/__init__.py"):
-        assert "qa.editorial" not in (REPO_ROOT / path).read_text(encoding="utf-8"), path   # not wired anywhere
+    for path in ("apex_one/qa/deterministic.py", "apex_one/qa/brand/__init__.py"):
+        assert "qa.editorial" not in (REPO_ROOT / path).read_text(encoding="utf-8"), path   # legacy QA untouched
+    # since 2026-12-21 (release integration, REPORT_ONLY) the job pipeline imports only the evidence guard, which
+    # returns nothing for a legacy job; the rules themselves (evaluate / findings) never run in the legacy pipeline
+    runner = (REPO_ROOT / "apex_one/core/governor/runner.py").read_text(encoding="utf-8")
+    assert [ln.strip() for ln in runner.splitlines() if "qa.editorial" in ln] == [
+        "from apex_one.qa.editorial.report import editorial_qa_problems"]
+    assert prof["operating_mode"] == "REPORT_ONLY"
     legacy = yaml.safe_load((REPO_ROOT / "config" / "apex_brand.yaml").read_text(encoding="utf-8"))
     assert legacy["invariants"]["forbidden"]["gradients"] is True                         # legacy rule unchanged
     assert legacy["invariants"]["forbidden"]["max_card_like_boxes_per_page"] == 2

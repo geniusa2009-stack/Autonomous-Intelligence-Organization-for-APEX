@@ -10,6 +10,7 @@ var/
 artifacts/jobs/
 artifacts/bench/
 artifacts/lab/
+artifacts/candidates/
 *.db
 *.sqlite
 build/

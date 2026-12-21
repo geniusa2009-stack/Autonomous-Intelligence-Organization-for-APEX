@@ -40,36 +40,45 @@ def _hexes(css_value: str) -> list[str]:
     return out
 
 
-def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
-             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None) -> list[QAIssue]:
+def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
+             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """Every rule violation as a structured finding: rule, check, severity, page, measured value, threshold and the
+    message. `evaluate()` is the same list as QAIssue objects (unchanged messages)."""
     prof = profile or load_profile()
     rules = prof["rules"]
     forbidden = {c.lower() for c in rules["colors"]["forbidden"]}
-    issues: list[QAIssue] = []
+    out: list[dict[str, Any]] = []
+
+    def add(rule: str, check: str, severity: str, page: str | None, measured: Any, threshold: Any, message: str):
+        out.append({"rule": rule, "check": check, "severity": severity, "page": page, "measured": measured,
+                    "threshold": threshold, "message": message})
+
     for pg in style_audit:
         pid = f"page-{pg['index']:02d}"
         for value in pg["colors"]:
             for h in _hexes(value):
                 if h in forbidden or not is_editorial_color(h):
-                    issues.append(QAIssue(check="editorial.colors", severity=rules["colors"]["severity"], page=pid,
-                                          message=f"colour {h} outside the editorial palette families"))
+                    add("colors", "editorial.colors", rules["colors"]["severity"], pid, h,
+                        "navy / blue-grey / silver / white families; not " + ", ".join(sorted(forbidden)),
+                        f"colour {h} outside the editorial palette families")
         for g in pg["gradients"]:
             bad = [h for h in _hexes(g) if h in forbidden or not is_editorial_color(h)]
             if bad:
-                issues.append(QAIssue(check="editorial.gradients", severity=rules["gradients"]["severity"], page=pid,
-                                      message=f"gradient stop(s) {bad} outside the editorial families"))
+                add("gradients", "editorial.gradients", rules["gradients"]["severity"], pid, bad,
+                    "every stop in the editorial families", f"gradient stop(s) {bad} outside the editorial families")
         for r in pg["radii"]:
             px = float(r["radius"].rstrip("px%") or 0)
             circle = r["radius"].endswith("%") or px * 2 >= min(r["w"], r["h"]) - 1
             if px > rules["corner_radius"]["max_px"] and not (circle and rules["corner_radius"]["circles_allowed"]):
-                issues.append(QAIssue(check="editorial.radius", severity=rules["corner_radius"]["severity"], page=pid,
-                                      message=f"border-radius {r['radius']} on .{r['cls']}"))
+                add("corner_radius", "editorial.radius", rules["corner_radius"]["severity"], pid, r["radius"],
+                    f"<= {rules['corner_radius']['max_px']}px (circles allowed)",
+                    f"border-radius {r['radius']} on .{r['cls']}")
         if len(pg["shadows"]) > rules["box_shadow"]["max_per_page"]:
-            issues.append(QAIssue(check="editorial.shadow", severity=rules["box_shadow"]["severity"], page=pid,
-                                  message=f"box-shadow {pg['shadows'][:2]}"))
+            add("box_shadow", "editorial.shadow", rules["box_shadow"]["severity"], pid, len(pg["shadows"]),
+                rules["box_shadow"]["max_per_page"], f"box-shadow {pg['shadows'][:2]}")
         for s in pg["smallBody"]:
-            issues.append(QAIssue(check="editorial.body_text", severity=rules["body_text"]["severity"], page=pid,
-                                  message=f"body text {s['size']} < {rules['body_text']['min_px']}px"))
+            add("body_text", "editorial.body_text", rules["body_text"]["severity"], pid, s["size"],
+                f">= {rules['body_text']['min_px']}px", f"body text {s['size']} < {rules['body_text']['min_px']}px")
         cd = rules["card_density"]
         if cd.get("count") == "semantic" and "semantic" in pg:
             # semantic units (style_audit `density`): a repeated structure counts once; headings and chips not at all
@@ -80,18 +89,26 @@ def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
             n_cards = max(pg["cards"], pg.get("boxes", 0))
             how = f"card-like boxes ({pg['cards']} by class, {pg.get('boxes', 0)} by geometry)"
         if n_cards > cd["max_cards_per_page"]:
-            issues.append(QAIssue(check="editorial.card_density", severity=cd["severity"], page=pid,
-                                  message=f"{n_cards} {how}"))
+            add("card_density", "editorial.card_density", cd["severity"], pid, n_cards, cd["max_cards_per_page"],
+                f"{n_cards} {how}")
     sev = rules["page_integrity"]["severity"]
     for sh in geometry.get("sheets", []):
         pid = f"page-{sh['index']:02d}"
         if len(sh["footers"]) != 1 or len(sh["robots"]) != 1:
-            issues.append(QAIssue(check="editorial.page_integrity", severity=sev, page=pid,
-                                  message=f"{len(sh['footers'])} footers / {len(sh['robots'])} robots"))
+            add("page_integrity", "editorial.page_integrity", sev, pid,
+                {"footers": len(sh["footers"]), "robots": len(sh["robots"])}, {"footers": 1, "robots": 1},
+                f"{len(sh['footers'])} footers / {len(sh['robots'])} robots")
         if sh["overflowing"]:
-            issues.append(QAIssue(check="editorial.page_integrity", severity=sev, page=pid,
-                                  message=f"content outside the page body: {sh['overflowing'][:2]}"))
+            add("page_integrity", "editorial.page_integrity", sev, pid, len(sh["overflowing"]), 0,
+                f"content outside the page body: {sh['overflowing'][:2]}")
     foreign = sorted(f for f, rec in rendered_fonts.items() if f not in allowed_fonts or not rec.get("custom"))
     if foreign:
-        issues.append(QAIssue(check="editorial.fonts", severity=sev, message=f"fallback/undeclared fonts {foreign}"))
-    return issues
+        add("fonts", "editorial.fonts", sev, None, foreign, sorted(allowed_fonts),
+            f"fallback/undeclared fonts {foreign}")
+    return out
+
+
+def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
+             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None) -> list[QAIssue]:
+    return [QAIssue(check=f["check"], severity=f["severity"], page=f["page"], message=f["message"])
+            for f in findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile)]

@@ -31,7 +31,9 @@ native build. It is the primary gate for an engine document approved without a P
 - `tokens.py`;
 - `render.py` (offline Chromium, font gate, geometry);
 - `visual_diff.py` (pixels at 72/150/300 dpi, 0.005 % gate at 100 dpi, plus text, fonts, images and paths);
-- `style_audit.js`, `geometry.js` and the draft editorial QA profile;
+- `style_audit.js`, `geometry.js` and the editorial QA profile;
+- `candidate.py`: the release-candidate flow (both families; it calls `render.py` only, never a path's internals)
+  and `apex_one/qa/editorial/report.py` (REPORT_ONLY QA evidence; EDITORIAL_QA_RELEASE.md);
 - the reference/production separation.
 
 **Boundary decision:** the paths are not merged.

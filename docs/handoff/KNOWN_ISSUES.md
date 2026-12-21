@@ -246,7 +246,9 @@ STAR, Berea Guide and Brief HTML were not detected. The PDF stamp and `render_mo
    (approved maximum 15) but is not a rule.
 2. Chips are defined by size: a one-line box under 40 px high is a label.
 3. The model was designed with the six approved references in view; it has no held-out validation yet.
-**Status:** open (accepted for activation; review on the first production documents).
+**Status:** open (accepted for activation; review on the first production documents). Since 2026-12-21 every
+editorial candidate records the semantic and the legacy counts per page (`measurements.pages`), which gives the
+review its data.
 
 ## 41. Engine demo: 24 verbatim blocks and four near-miss components
 **Evidence:** these one-off catalogue compositions stay verbatim: timeline, process, stage-head, hero-deep, covered,
@@ -263,6 +265,23 @@ single instance.
 ## 42. Engine demo A4 has no approved reference
 **Status:** open (human review): 10 pages, no overflow, chrome intact, QA 0 issues. Review package
 `artifacts/lab/a4-review/` (it also now holds the Brief A4). No parity is claimed.
+
+## 43. Editorial candidates are not governor jobs
+**Evidence:** `EDITORIAL_QA_RELEASE.md` §1. The governor job pipeline compiles with the legacy compiler. An
+editorial candidate is a separate workspace (`apex-one editorial candidate`), not a JobRunner job. The release-side
+guards (`editorial_qa_problems` beside `render_mode_problems` in `h_release_candidate` and
+`approval_binding_problems`) read both kinds of workspace. Approval and FINAL export of an editorial candidate
+need a job record, which does not exist yet, and production editorial rendering is refused anyway (no brand
+package).
+**Status:** open (by design until the brand package exists; a production editorial job path comes with it).
+
+## 44. Editorial QA is report-only; three rules are not enforced
+**Evidence:** `editorial_qa_report.json` → `qa.rules_not_evaluated`, `qa.contrast.enforced = false`.
+1. In REPORT_ONLY, findings (including critical ones) never block. Only missing or stale evidence does.
+2. Contrast is a candidate rule only. `raster` is declared, not measured.
+3. `pdf_sha256` differs between two renders of the same content (Chromium's PDF creation date). Identity is
+   therefore per rendered file, and a re-render needs a new report. The `renderer` fields describe the machine.
+**Status:** open. BLOCKING needs an independent real-opportunity run, a review of its findings, and owner approval.
 
 ## Owner-listed categories — what is known
 

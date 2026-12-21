@@ -1004,6 +1004,11 @@ class JobRunner:
         from apex_one.document.editorial.modes import render_mode_problems
 
         report.release_blockers += render_mode_problems(self.ws.root)   # reference-mode output is never releasable
+        from apex_one.qa.editorial.report import editorial_qa_problems
+
+        # an editorial candidate workspace (candidate.json) needs QA evidence bound to these bytes; REPORT_ONLY
+        # findings never block; a legacy job has no candidate.json and is unaffected
+        report.release_blockers += editorial_qa_problems(self.ws.root)
         if self.synthetic:
             report.warnings.append("SYNTHETIC benchmark: fictional institution/data — never publish as a real guide")
         report.release_candidate = not report.release_blockers

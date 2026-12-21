@@ -433,6 +433,26 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
 - **Verdict:** QA PROFILE READY TO ACTIVATE, but **not activated**. Activation is the owner's decision (rule set,
   density at 16 semantic units, no contrast rule), followed by wiring.
 
+## Editorial QA in the release pipeline, REPORT_ONLY (2026-12-21)
+
+- **Where:** the editorial renderer had no release path, and the governor job pipeline uses the legacy compiler.
+  So the integration is (a) the editorial candidate flow, `apex-one editorial candidate`, with stages in a fixed
+  order, and (b) the existing release-side guards: `editorial_qa_problems` sits beside `render_mode_problems` in
+  `h_release_candidate` and `approval_binding_problems`. No parallel release command; legacy jobs are unaffected.
+- **Mode:** `operating_mode: REPORT_ONLY` (OFF / REPORT_ONLY / BLOCKING). Findings never block. Missing or stale
+  evidence does. BLOCKING is implemented and tested but not enabled. Enabling it needs an independent
+  real-opportunity run, a review of its findings, and owner approval.
+- **Identity:** the report binds the content, HTML, PDF and profile sha256 and the mode, plus a digest over itself.
+  Any change makes the evidence STALE. A report is never edited, only regenerated.
+- **Severities** are central (`severity_model`); `blocking_severities: [critical]`. Density stays minor and
+  contrast is not enforced. The rules, thresholds and severities are unchanged, and `status` stays draft (the rules
+  are not owner-approved).
+- **Gates:** QA is reported separately from `BRAND_ASSETS_VALIDATED`, `AUTHORIZED_APPROVER_CONFIGURED` and
+  `REAL_OPPORTUNITY_VALIDATED`, and cannot set any of them. A reference candidate stays unreleasable whatever its QA
+  says.
+- **Candidate artifacts** go to `artifacts/candidates/` (now gitignored), so real-opportunity data is never committed
+  by accident.
+
 ---
 
 ## Owner proposals: status after the local session
