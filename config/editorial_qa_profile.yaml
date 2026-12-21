@@ -69,6 +69,40 @@ rules:
   raster:
     severity: critical
     rule: "no full-page raster images; the page stays vector"
+  text_integrity:
+    severity: critical               # the rule's highest signal severity; each signal has its own below
+    added: "2026-12-21, after the first independent real-opportunity run (AFS Global STEM Academies 2027) drew
+            'São Paulo' as 'PauloãS o' and split mixed Arabic / English list rows into columns, with every other
+            rule passing"
+    rule: "the rendered text represents the source text: logical (DOM) order is compared with Chromium's laid-out
+           glyph boxes (apex_one/document/editorial/text_integrity.js, read-only). Not a naive 'English inside
+           Arabic' rule: isolated Latin runs, numbers, dates, currency and punctuation in Arabic text are legitimate"
+    signals:
+      word_order: critical           # a Latin or Arabic word whose letters are not drawn in its script's direction
+      run_order: critical            # Arabic runs of one right-to-left paragraph drawn out of logical order
+      detached_punctuation: major    # punctuation written against its word drawn far from it
+      bracket_pair: major            # a bracket pair drawn apart from the content it encloses
+      split_row:                     # one text row laid out as several side-by-side flex / grid items
+        columns: major               #   a fragment wraps beside another: the row no longer reads line by line
+        single_line: minor           #   the row stays on one line: reading order intact, word spacing changed
+    thresholds:
+      word_order: "letters of one word (letters + combining marks, logically contiguous, one paragraph) advance
+                   left-to-right for Latin and right-to-left for Arabic on each line, 1px tolerance"
+      run_order: "logically successive Arabic letters of one right-to-left paragraph on one line advance
+                  right-to-left (elements set to direction ltr inside the paragraph are the author's intent),
+                  1px tolerance"
+      detached_punctuation: "punctuation touching a word or number in the source is within 0.75 em of a glyph of
+                             its own paragraph line"
+      bracket_pair: "( ) [ ] { } « » paired in one paragraph and drawn on one line with their content enclose every
+                     content glyph (1px tolerance)"
+      split_row: "a flex / grid row holding bare text has ONE text item (bare text, bdi, strong, unstyled span);
+                  classed or box-styled parts (number badges, bullets) are layout parts and do not count"
+    approved_reference_evidence: "measured 2026-12-21, Letter = A4: 0 findings on STAR, the Berea Guide, the engine demo
+                                  and the Directory. Rows split in the approved sources themselves are reported:
+                                  Berea 2027 Brief 4 minor (pages 7, 8, 11, 11); TGS 2 major (page 12 detached
+                                  full stop, page 19 row in columns) and 4 minor (pages 4, 5, 12, 14); FLEX 1 minor
+                                  (page 7). No critical anywhere. Reproductions keep the approved output
+                                  (APPROVED_ENGINE text layout); every other guide document compiles COHERENT"
 
 candidate_rules:                    # evidence gathered, NOT enforced by evaluate()
   contrast:

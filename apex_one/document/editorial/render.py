@@ -21,6 +21,7 @@ from apex_one.document.editorial.tokens import load_tokens
 
 GEOMETRY_JS = (Path(__file__).parent / "geometry.js").read_text(encoding="utf-8")
 STYLE_AUDIT_JS = (Path(__file__).parent / "style_audit.js").read_text(encoding="utf-8")
+TEXT_INTEGRITY_JS = (Path(__file__).parent / "text_integrity.js").read_text(encoding="utf-8")
 DIRECTORY_FONT_KEYS = ("latin-400", "latin-700")    # the Directory is English only: no Arabic face is loaded
 
 
@@ -41,6 +42,8 @@ class EditorialRender:
     # every font that actually rendered glyphs, from Chromium itself: {family: {"custom": bool, "glyphs": int}}
     rendered_fonts: dict[str, dict[str, Any]] = field(default_factory=dict)
     style_audit: list[dict[str, Any]] = field(default_factory=list)   # computed styles per page (editorial QA draft)
+    # logical vs rendered text per page (text_integrity.js; read-only, never changes the DOM or the PDF)
+    text_integrity: list[dict[str, Any]] = field(default_factory=list)
 
 
 def reference_font_faces(dir_name: str = "fonts") -> str:
@@ -126,6 +129,7 @@ def render_html_to_pdf(html_path: Path, pdf_path: Path, profile: PageProfile, *,
             res.geometry = page.evaluate(GEOMETRY_JS)
             res.rendered_fonts = _rendered_fonts(page)
             res.style_audit = page.evaluate(STYLE_AUDIT_JS)
+            res.text_integrity = page.evaluate(TEXT_INTEGRITY_JS)
             page.pdf(path=str(pdf_path), format=profile.playwright_format, print_background=True,
                      prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
                      tagged=True)   # the approved reference PDFs are tagged (StructTreeRoot): same structure
@@ -170,7 +174,7 @@ GUIDE_FONT_KEYS = ("latin-400", "latin-700", "arabic")   # template-engine guide
 
 
 def build_guide_html(name: str, out_dir: Path, *, profile: PageProfile, mode: RenderMode,
-                     doc: dict[str, Any] | None = None) -> Path:
+                     doc: dict[str, Any] | None = None, text_layout: Any = None) -> Path:
     from apex_one.document.editorial.guide_document import compose_guide, load_guide
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -179,7 +183,8 @@ def build_guide_html(name: str, out_dir: Path, *, profile: PageProfile, mode: Re
     (out_dir / "assets").mkdir(parents=True, exist_ok=True)
     (out_dir / "assets" / "reference-logo.png").write_bytes(ra.logo_png())
     ra.install_fonts(out_dir / "fonts", GUIDE_FONT_KEYS)
-    html = compose_guide(doc or load_guide(name), load_tokens(), profile, mode=mode, logo_src="assets/reference-logo.png")
+    html = compose_guide(doc or load_guide(name), load_tokens(), profile, mode=mode, logo_src="assets/reference-logo.png",
+                         text_layout=text_layout)
     path = out_dir / f"{name}.html"
     path.write_text(html, encoding="utf-8")
     return path

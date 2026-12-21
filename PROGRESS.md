@@ -275,3 +275,16 @@ Test status: editorial tests (`tests/test_editorial*.py`): 194 passed, 0 failed.
 | Regressions | VERIFIED | 11 reference HTML builds + Directory byte-identical; legacy A4 hashes equal |
 
 Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 224 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 478 passed, 4 failed, 1 skipped of 483 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 16: mixed-script text integrity (2026-12-22)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Accented Latin split by isolation | FIXED | Unicode Latin script class in `bidi.py`; "São Paulo" is one run |
+| Mixed Arabic / English rows split into columns | FIXED for new documents | COHERENT text layout; approved reproductions keep APPROVED_ENGINE |
+| Bracket pairs split across directions | FIXED for new documents | COHERENT runs never take half of a pair |
+| `text_integrity` QA rule | ADDED (REPORT_ONLY) | 5 signals; 26 findings on the first AFS render, 0 on the rerun; synthetic failing and legitimate controls |
+| References | UNCHANGED | 13 builds byte- and pixel-identical to 32bafe9; legacy A4 hashes equal |
+| Known remainder | OPEN | number ranges and digit-led dates (KNOWN_ISSUES #46); split rows in approved sources (#45) |
+
+Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 327 passed, 0 failed. Full suite `python -m pytest` → 581 passed, 4 failed, 1 skipped of 586 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).

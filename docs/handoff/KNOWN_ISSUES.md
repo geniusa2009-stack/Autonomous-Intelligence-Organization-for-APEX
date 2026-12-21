@@ -283,6 +283,21 @@ package).
    therefore per rendered file, and a re-render needs a new report. The `renderer` fields describe the machine.
 **Status:** open. BLOCKING needs an independent real-opportunity run, a review of its findings, and owner approval.
 
+## 45. Mixed-script text corruption in real content (fixed for new documents)
+Found by the first independent real-opportunity run (AFS, 2026-12-21). The guide engine split accented Latin words
+("São Paulo" drawn as "PauloãS o"), broke mixed Arabic / English flex rows into columns, and isolated half of a
+bracket pair. Fixed in `bidi.py`; the `text_integrity` QA rule now detects the class (EDITORIAL_QA_RELEASE.md, 10).
+**Status:** fixed for candidates and new guide documents. The approved Berea Brief, TGS and FLEX sources contain
+split rows of their own (4, 6 and 1 findings, none critical). Their reproductions keep them to match the approved
+PDFs; correcting them is an owner decision.
+
+## 46. Number ranges and digit-led dates in Arabic text follow the bidi algorithm
+"15–17.5 سنة" is drawn "17.5–15", and "1 September 2009" is drawn "September 2009 1", because the engine isolates only
+runs that start with a Latin letter. Read right to left the order is correct, but it is inconsistent with the same
+values set in left-to-right spans. `text_integrity` does not report it. Content can wrap the value in
+`<span class="inline-en">`.
+**Status:** open. Isolating them automatically is a typographic policy for the owner to decide.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

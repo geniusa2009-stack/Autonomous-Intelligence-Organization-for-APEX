@@ -334,3 +334,23 @@ def test_tgs_reference_output_is_stamped_and_production_is_refused(letter, tmp_p
     assert pdf_mode(letter.pdf_path) == "reference"
     with pytest.raises(ProductionBrandUnavailable):
         build_docpage_html("tgs_spotlight", tmp_path, profile=get_profile("A4"), mode=RenderMode.PRODUCTION)
+
+
+@requires_browser
+@pytest.mark.browser
+def test_text_integrity_on_the_approved_reference(letter, a4):
+    """The approved TGS source itself has flex rows whose text is split into several items (visible as wide gaps in
+    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    from apex_one.qa.editorial import load_profile, text_integrity_findings
+
+    expected = [("page-04", "split_row", "minor"),
+                ("page-05", "split_row", "minor"),
+                ("page-12", "detached_punctuation", "major"),
+                ("page-12", "split_row", "minor"),
+                ("page-14", "split_row", "minor"),
+                ("page-19", "split_row", "major")]
+    rule = load_profile()["rules"]["text_integrity"]
+    for res in (letter, a4):
+        assert sum(p["chars"] for p in res.text_integrity) > 1000
+        found = text_integrity_findings(res.text_integrity, rule)
+        assert sorted((f["page"], f["measured"]["signal"], f["severity"]) for f in found) == expected

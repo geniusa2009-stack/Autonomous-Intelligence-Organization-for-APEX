@@ -15,7 +15,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from apex_one.document.editorial import reference_assets as ra
-from apex_one.document.editorial.bidi import isolate_rtl_bodies
+from apex_one.document.editorial.bidi import TextLayout, isolate_rtl_bodies, row_container_selectors
 from apex_one.document.editorial.engine_chrome import EngineChromeConfig, apply_engine_chrome
 from apex_one.document.editorial.fields import bind_fields
 from apex_one.document.editorial.guide_blocks import render_block
@@ -27,6 +27,8 @@ PKG = Path(__file__).parent
 CONTENT_DIR = PKG / "content"
 STYLES_DIR = PKG / "styles"
 PAGE_VARIANTS = ("cover-page", "content-page", "full-visual-page")
+# The approved design project every reference reproduction was migrated from (content YAML `source.archive`).
+APPROVED_ARCHIVE = "references/00-claude-design-project/project.zip"
 # Reference typography for template-engine guides: the engine's own family names, loaded from the pinned files.
 GUIDE_FONT_FACES = (("DejaVu Sans", "400", "latin-400"), ("DejaVu Sans", "700", "latin-700"),
                     ("Noto Naskh Arabic", "400 700", "arabic"))
@@ -67,9 +69,19 @@ def profile_css(profile: PageProfile) -> str:
             f"@page{{size:{profile.css_page_size};margin:0}}\n@media print{{@page{{size:{profile.css_page_size};margin:0}}}}\n")
 
 
+def text_layout_for(doc: dict[str, Any]) -> TextLayout:
+    """APPROVED_ENGINE only for a reproduction of an approved reference: content migrated verbatim from the approved
+    design project, which records the archive, the approved source's sha256 and its reference folder. Every other
+    document (real opportunities, new templates) compiles in the COHERENT text layout (bidi.py)."""
+    src = doc.get("source") or {}
+    approved = src.get("archive") == APPROVED_ARCHIVE and src.get("sha256") and src.get("reference")
+    return TextLayout.APPROVED_ENGINE if approved else TextLayout.COHERENT
+
+
 def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PageProfile, *, mode: RenderMode,
-                  logo_src: str) -> str:
+                  logo_src: str, text_layout: TextLayout | None = None) -> str:
     meta = doc["document"]
+    layout = text_layout or text_layout_for(doc)
     sections = []
     for p in doc["pages"]:
         body = "".join(render_block(b) for b in p["blocks"])
@@ -92,7 +104,8 @@ def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PagePro
     cfg = EngineChromeConfig(program_name=meta["program_name"], running_header=meta.get("running_header", ""),
                              logo_src=logo_src, default_dir=meta.get("dir", "rtl"))
     apply_engine_chrome(soup, cfg, tokens, ra.robot_svg if mode == RenderMode.REFERENCE else _no_robot)
-    html, _ = isolate_rtl_bodies(str(soup))
+    rows = row_container_selectors(css) if layout == TextLayout.COHERENT else ()
+    html, _ = isolate_rtl_bodies(str(soup), layout=layout, row_selectors=rows)
     return html
 
 

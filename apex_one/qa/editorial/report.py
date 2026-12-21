@@ -28,7 +28,7 @@ CANDIDATE_KIND = "apex.editorial_candidate"
 SEVERITIES = ("critical", "major", "minor", "informational")
 RESULT_OF = {"critical": "FAIL", "major": "FAIL", "minor": "WARN", "informational": "INFO"}
 EVALUATED_RULES = ("colors", "gradients", "corner_radius", "box_shadow", "body_text", "card_density",
-                   "page_integrity", "fonts")
+                   "page_integrity", "fonts", "text_integrity")
 # declared in the profile but not measured by evaluate(): reported as such, never silently counted as passing
 NOT_EVALUATED = {"raster": "declared; no measurement in evaluate() (the renderer prints vector HTML; not enforced)",
                  "contrast": "candidate rule only: NOT ENFORCED (needs alpha compositing, the rendered background, "
@@ -97,11 +97,19 @@ def chromium_revision() -> str:
 
 def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, candidate: dict[str, Any],
                  style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
-                 allowed_fonts: set[str], blocked_requests: list[str], renderer: dict[str, Any]) -> dict[str, Any]:
+                 allowed_fonts: set[str], blocked_requests: list[str], renderer: dict[str, Any],
+                 text_integrity: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     from apex_one.qa.editorial import findings as rule_findings
 
     blocking_sev = set(profile.get("blocking_severities", ["critical"]))
-    found = rule_findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile)
+    found = rule_findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile,
+                          text_integrity=text_integrity)
+    # a rule is reported as evaluated only when its measurement exists (never silently counted as passing)
+    evaluated = [r for r in EVALUATED_RULES if r != "text_integrity" or
+                 (text_integrity is not None and "text_integrity" in profile["rules"])]
+    not_evaluated = dict(NOT_EVALUATED)
+    if "text_integrity" not in evaluated:
+        not_evaluated["text_integrity"] = "not measured for this candidate (no text_integrity.js audit)"
     found.sort(key=lambda f: (SEVERITIES.index(f["severity"]), f["page"] or "", f["rule"], json.dumps(f["measured"],
                                                                                                          sort_keys=True)))
     for i, f in enumerate(found, 1):
@@ -132,8 +140,8 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
                "severity_model": profile.get("severity_model", {}), "blocking_severities": sorted(blocking_sev),
                "rules_evaluated": [{"rule": r, "severity": (profile["rules"]["page_integrity"]["severity"]
                                                             if r == "fonts" else profile["rules"][r]["severity"]),
-                                    "threshold": _threshold(profile, r)} for r in EVALUATED_RULES],
-               "rules_not_evaluated": NOT_EVALUATED,
+                                    "threshold": _threshold(profile, r)} for r in evaluated],
+               "rules_not_evaluated": not_evaluated,
                "contrast": {"status": "candidate_only", "enforced": False}},
         "candidate": candidate,
         "renderer": renderer,
@@ -146,7 +154,13 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
             "geometry": {"overflow_pages": [p["page"] for p in pages if p["overflowing"]],
                          "chrome_ok_pages": sum(1 for p in pages if p["footers"] == 1 and p["robots"] == 1)},
             "network": {"blocked_requests": len(blocked_requests), "offline": True,
-                        "requests": sorted(set(blocked_requests))[:20]}},
+                        "requests": sorted(set(blocked_requests))[:20]},
+            "text_integrity": (None if text_integrity is None else
+                               {"characters_measured": sum(p["chars"] for p in text_integrity),
+                                "issues_by_signal": {sig: sum(1 for p in text_integrity for i in p["issues"]
+                                                              if i["signal"] == sig)
+                                                     for sig in ("word_order", "run_order", "detached_punctuation",
+                                                                 "bracket_pair", "split_row")}})},
         "findings": found,
         "summary": {"counts": counts, "result": result},
         "disposition": {"mode": mode.value, "qa_result": result, "blocks_release": blocks, "release_effect": effect,
@@ -168,7 +182,8 @@ def _threshold(profile: dict[str, Any], rule: str) -> Any:
             "card_density": {"max_per_page": r["card_density"]["max_cards_per_page"],
                              "count": r["card_density"].get("count", "class_or_geometry")},
             "page_integrity": {"footers": 1, "robots": 1, "overflow": 0},
-            "fonts": "declared faces only, custom (no system fallback)"}[rule]
+            "fonts": "declared faces only, custom (no system fallback)",
+            "text_integrity": {"signals": r["text_integrity"]["signals"] if "text_integrity" in r else None}}[rule]
 
 
 def write_report(report: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:

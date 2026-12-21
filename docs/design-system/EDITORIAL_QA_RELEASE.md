@@ -62,9 +62,9 @@ Severities are defined centrally in `severity_model`. Each rule names one.
 
 | severity | meaning | rules | would block in BLOCKING |
 |---|---|---|---|
-| critical | release safety | colors, gradients, body_text (< 14 px running text), page_integrity (footer/robot/overflow), fonts | **yes** (`blocking_severities: [critical]`) |
-| major | visible design-system violation | corner_radius, box_shadow | no |
-| minor | heuristic signal with known limits | card_density (semantic, limit 16) | no |
+| critical | release safety | colors, gradients, body_text (< 14 px running text), page_integrity (footer/robot/overflow), fonts, text_integrity `word_order` / `run_order` | **yes** (`blocking_severities: [critical]`) |
+| major | visible design-system violation | corner_radius, box_shadow, text_integrity `detached_punctuation` / `bracket_pair` / `split_row` in columns | no |
+| minor | heuristic signal with known limits | card_density (semantic, limit 16), text_integrity `split_row` on one line | no |
 | informational | measurement only | none yet | no |
 
 Each finding carries `would_block_in_blocking_mode`. Results: critical and major findings are **FAIL**, minor is
@@ -197,3 +197,42 @@ The output is `final.pdf`, `editorial_qa_report.json`, `editorial_qa_summary.md`
 production rendering is refused until the brand package exists. The candidate is therefore never releasable, and the
 decision is BLOCKED for that reason and for the three gates. The point of the run is the QA evidence. Review every
 finding before any decision about BLOCKING, and do not tune the semantic model against another approved reference.
+
+## 10. Result of the first independent run, and the text-integrity rule (2026-12-21)
+
+The first run (AFS Global STEM Academies 2027, 14 Letter pages) reported 0 findings while three pages were visibly
+corrupted: "São Paulo" was drawn as "PauloãS o", and mixed Arabic / English rows in `covered__item` and
+`extras__item` were split into columns. Both were shared-engine defects, and no rule measured text.
+
+**Engine fixes** (`apex_one/document/editorial/bidi.py`):
+
+- Latin letters are the Unicode Latin script (derived from `unicodedata`), not `[A-Za-z]`. Combining marks continue a
+  word. Text is never normalised.
+- Guide documents compile in one of two text layouts. `COHERENT` keeps the running text of a flex / grid row in one
+  `<span class="ed-row-text">` and never isolates half of a bracket pair. `APPROVED_ENGINE` is the approved engine's
+  output, and applies only to content whose `source` records the approved archive, sha256 and reference folder.
+  Release candidates always compile `COHERENT`; `candidate.json` records it as `text_layout`.
+
+**The `text_integrity` rule** compares logical text with the glyph boxes Chromium laid out
+(`text_integrity.js`, read-only, stored as `qa/text_integrity.json`):
+
+| signal | fires when | severity |
+|---|---|---|
+| `word_order` | the letters of one Latin or Arabic word are not drawn in its script's direction | critical |
+| `run_order` | Arabic runs of one right-to-left paragraph are drawn out of logical order | critical |
+| `detached_punctuation` | punctuation is more than 0.75 em from the run it is written against | major |
+| `bracket_pair` | a bracket pair does not enclose its own content | major |
+| `split_row` | one row's text is laid out as several flex / grid items | major in columns, minor on one line |
+
+**Evidence.** The rule reports 26 findings (1 critical, 15 major, 10 minor) on the first AFS render and 0 on the
+re-render of the same YAML. Each signal has a synthetic failing fixture, and a page of legitimate mixed text reports
+nothing (`tests/test_editorial_text_integrity.py`).
+
+**Approved references.** STAR, the Berea Guide, the engine demo and the Directory have 0 findings. Rows split in the
+approved sources themselves are reported: Berea Brief 4 minor, TGS 2 major and 4 minor, FLEX 1 minor. The
+reproductions keep them, because they must match the approved PDFs. None is critical.
+
+**What the rule does not cover.** Number ranges and digit-led dates inside Arabic text ("15–17.5",
+"1 September 2009") follow the bidi algorithm, so they can be drawn right to left. That is valid layout, so there is
+no finding, but it can read awkwardly (KNOWN_ISSUES). DocPage content is audited, but not repaired: it isolates its
+own runs.

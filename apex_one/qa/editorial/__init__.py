@@ -1,7 +1,8 @@
 """Editorial QA profile (DRAFT, not active): evaluates rendered editorial pages against config/editorial_qa_profile.yaml.
 
 Input is what the editorial renderer already measures: the computed-style audit (style_audit.js), DOM geometry
-(geometry.js), Chromium's rendered-font audit and the PDF. Nothing in the job pipeline calls this module until the
+(geometry.js), Chromium's rendered-font audit, the text-integrity audit (text_integrity.js: logical text vs rendered
+glyph order and geometry) and the PDF. Nothing in the job pipeline calls this module until the
 owner activates the profile; the legacy brand QA (apex_one/qa/brand) is unchanged."""
 
 from __future__ import annotations
@@ -41,9 +42,11 @@ def _hexes(css_value: str) -> list[str]:
 
 
 def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
-             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None,
+             text_integrity: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
     """Every rule violation as a structured finding: rule, check, severity, page, measured value, threshold and the
-    message. `evaluate()` is the same list as QAIssue objects (unchanged messages)."""
+    message. `evaluate()` is the same list as QAIssue objects (unchanged messages). `text_integrity` (the renderer's
+    text_integrity.js audit) is evaluated when given; without it the rule is not evaluated (and the report says so)."""
     prof = profile or load_profile()
     rules = prof["rules"]
     forbidden = {c.lower() for c in rules["colors"]["forbidden"]}
@@ -105,10 +108,45 @@ def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
     if foreign:
         add("fonts", "editorial.fonts", sev, None, foreign, sorted(allowed_fonts),
             f"fallback/undeclared fonts {foreign}")
+    if text_integrity is not None and "text_integrity" in rules:
+        out.extend(text_integrity_findings(text_integrity, rules["text_integrity"]))
+    return out
+
+
+TEXT_SIGNAL_MESSAGES = {
+    "word_order": lambda i: f"{i['script']} word {i['text']!r} is drawn as {i['drawn']!r} (letters out of order)",
+    "run_order": lambda i: f"right-to-left runs drawn out of logical order around {i['text']!r}",
+    "detached_punctuation": lambda i: f"punctuation {i['text']!r} drawn {i['gap_px']}px from its text "
+                                      f"(font {i['font_px']:g}px)",
+    "bracket_pair": lambda i: f"brackets drawn apart from their content {i['text']!r} "
+                              f"({i['outside']} glyph(s) outside the pair)",
+    "split_row": lambda i: f"one text row laid out as {i['fragments']} side-by-side {i['display']} items "
+                           f"(.{i['cls'] or 'unclassed'}){', wrapping as separate columns' if i['columns'] else ''}",
+}
+
+
+def text_integrity_findings(audit: list[dict[str, Any]], rule: dict[str, Any]) -> list[dict[str, Any]]:
+    """`text_integrity` findings: one per audited issue, its severity from the rule's per-signal table. Measured is
+    the issue itself (text, rendered order or gap, and the paragraph it belongs to), so a reviewer can see it."""
+    out = []
+    for pg in audit:
+        pid = f"page-{pg['index']:02d}"
+        for i in pg["issues"]:
+            sig = i["signal"]
+            sev = rule["signals"][sig]
+            if isinstance(sev, dict):                  # split_row: by measured outcome (columns / one line)
+                sev = sev["columns" if i.get("columns") else "single_line"]
+            out.append({"rule": "text_integrity", "check": f"editorial.text_integrity.{sig}",
+                        "severity": sev, "page": pid,
+                        "measured": {k: v for k, v in i.items() if k != "signal"} | {"signal": sig},
+                        "threshold": rule["thresholds"][sig],
+                        "message": TEXT_SIGNAL_MESSAGES[sig](i) + f": {i.get('context', '')[:60]!r}"})
     return out
 
 
 def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
-             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None) -> list[QAIssue]:
+             allowed_fonts: set[str], *, profile: dict[str, Any] | None = None,
+             text_integrity: list[dict[str, Any]] | None = None) -> list[QAIssue]:
     return [QAIssue(check=f["check"], severity=f["severity"], page=f["page"], message=f["message"])
-            for f in findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile)]
+            for f in findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile,
+                              text_integrity=text_integrity)]

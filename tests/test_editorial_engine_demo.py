@@ -314,3 +314,17 @@ def test_semantic_density_distinguishes_cards_structures_headings_and_chips(body
     geo = {"sheets": [{"index": 1, "footers": [1], "robots": [1], "overflowing": []}]}
     checks = [i.check for i in evaluate(audit, geo, {"DejaVu Sans": {"custom": True}}, {"DejaVu Sans"})]
     assert checks == (["editorial.card_density"] if flagged else [])
+
+
+@requires_browser
+@pytest.mark.browser
+def test_text_integrity_on_the_approved_reference(letter, a4):
+    """The approved mixed Arabic / English text of the engine demo has no text-integrity finding (Letter = A4)."""
+    from apex_one.qa.editorial import load_profile, text_integrity_findings
+
+    expected = []
+    rule = load_profile()["rules"]["text_integrity"]
+    for res in (letter, a4):
+        assert sum(p["chars"] for p in res.text_integrity) > 1000
+        found = text_integrity_findings(res.text_integrity, rule)
+        assert sorted((f["page"], f["measured"]["signal"], f["severity"]) for f in found) == expected

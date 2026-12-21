@@ -311,6 +311,11 @@ added. The profile is complete without it, by design. Low-contrast running text 
     - accept that there is no contrast rule.
   - Blocker 4 (wiring) follows them.
 
+**Update 2026-12-21, after the first independent run:** the profile had a serious false negative. It passed a
+document with corrupted text. The `text_integrity` rule closes it (EDITORIAL_QA_RELEASE.md, section 10). With that
+rule, the approved Berea Brief, TGS and FLEX report non-critical findings for split rows in their own sources. The
+readiness statement above covers the earlier rules only.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. ~~Wire `evaluate` into the editorial render path's release candidate.~~ Done 2026-12-21 in REPORT_ONLY mode

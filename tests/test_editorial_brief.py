@@ -297,3 +297,21 @@ def test_reference_marker_is_detected_in_any_attribute_order(meta, tmp_path):
     (tmp_path / "final.html").write_text(f"<html><head>{meta}</head></html>", encoding="utf-8")
     assert any("final.html" in p for p in render_mode_problems(tmp_path))
     assert html_mode('<meta name="viewport" content="x">') is None
+
+
+@requires_browser
+@pytest.mark.browser
+def test_text_integrity_on_the_approved_reference(letter, a4):
+    """The approved the Berea Brief source itself has flex rows whose text is split into several items (visible as wide gaps in
+    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    from apex_one.qa.editorial import load_profile, text_integrity_findings
+
+    expected = [("page-07", "split_row", "minor"),
+                ("page-08", "split_row", "minor"),
+                ("page-11", "split_row", "minor"),
+                ("page-11", "split_row", "minor")]
+    rule = load_profile()["rules"]["text_integrity"]
+    for res in (letter, a4):
+        assert sum(p["chars"] for p in res.text_integrity) > 1000
+        found = text_integrity_findings(res.text_integrity, rule)
+        assert sorted((f["page"], f["measured"]["signal"], f["severity"]) for f in found) == expected

@@ -115,7 +115,10 @@ def test_docpage_candidate_runs_the_same_flow(tmp_path):
     dec = build_candidate(CONTENT / "tgs_spotlight.yaml", tmp_path)
     rep = _report(tmp_path)
     assert rep["candidate"]["family"] == "docpage" and rep["candidate"]["page_count"] == 23
-    assert rep["findings"] == [] and dec["editorial_qa"]["evidence"] == "VALID"
+    # the approved TGS source has split text rows of its own; text_integrity reports exactly those, nothing else fires
+    assert {f["rule"] for f in rep["findings"]} == {"text_integrity"}
+    assert rep["summary"]["counts"] == {"critical": 0, "major": 2, "minor": 4, "informational": 0}
+    assert dec["editorial_qa"]["evidence"] == "VALID" and dec["editorial_qa"]["blocking"] is False
 
 
 def test_minor_violation_is_a_warning_that_never_blocks(tmp_path):
@@ -300,7 +303,10 @@ def test_report_json_schema(clean):
     assert all({"rule", "severity", "threshold"} == set(r) for r in rep["qa"]["rules_evaluated"])
     m = rep["measurements"]
     assert set(m) == {"page_count", "pages", "semantic_density_max", "fonts_observed", "fonts_allowed", "geometry",
-                      "network"}
+                      "network", "text_integrity"}
+    assert m["text_integrity"]["characters_measured"] > 1000
+    assert m["text_integrity"]["issues_by_signal"] == {"word_order": 0, "run_order": 0, "detached_punctuation": 0,
+                                                       "bracket_pair": 0, "split_row": 0}
     assert m["network"]["blocked_requests"] == 0 and m["geometry"]["overflow_pages"] == []
     assert set(rep["disposition"]) == {"mode", "qa_result", "blocks_release", "release_effect", "blocking_findings"}
     assert set(rep["summary"]["counts"]) == set(R.SEVERITIES)
@@ -362,7 +368,12 @@ def test_contrast_is_explicitly_not_enforced(clean):
 
 def test_profile_rules_are_unchanged_by_the_integration():
     prof, _ = R.load_profile_file()
-    r = prof["rules"]
+    assert prof["status"] == "draft" and prof["active"] is False and prof["operating_mode"] == "REPORT_ONLY"
+    r = dict(prof["rules"])
+    # added 2026-12-21 after the first independent run; every earlier rule keeps its severity and threshold
+    assert r.pop("text_integrity")["signals"] == {
+        "word_order": "critical", "run_order": "critical", "detached_punctuation": "major", "bracket_pair": "major",
+        "split_row": {"columns": "major", "single_line": "minor"}}
     assert {k: v["severity"] for k, v in r.items()} == {
         "colors": "critical", "gradients": "critical", "corner_radius": "major", "box_shadow": "major",
         "body_text": "critical", "card_density": "minor", "page_integrity": "critical", "raster": "critical"}

@@ -455,6 +455,19 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
 
 ---
 
+## Mixed-script text integrity (2026-12-21)
+
+- **Latin is a script, not A-Z.** The letter class comes from Python's Unicode database, so there is no hand-kept list.
+- **Fix the engine without changing approved output.** The approved Berea Brief contains the same split rows as the
+  AFS candidate, so a global row fix would have changed an approved reference. Guide documents therefore compile
+  `COHERENT` by default, and `APPROVED_ENGINE` only with recorded approved provenance. Rejected: changing
+  `engine.css` (it is embedded in every reference) and rewriting the affected content.
+- **Row text becomes one flex item at compile time.** Bidi isolation stays inside it; number badges and bullets keep
+  their own items.
+- **Text integrity is measured, not pattern-matched.** The rule compares logical order with laid-out glyph boxes.
+  English inside Arabic is never a finding in itself. It reports only; REPORT_ONLY, the thresholds and the profile
+  status are unchanged.
+
 ## Owner proposals: status after the local session
 
 - **React + TypeScript:** rejected for now (see the stack decision above).

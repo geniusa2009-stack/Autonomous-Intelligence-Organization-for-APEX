@@ -24,6 +24,7 @@ from typing import Any
 
 import yaml
 
+from apex_one.document.editorial.bidi import TextLayout
 from apex_one.document.editorial.modes import ProductionBrandUnavailable, RenderMode, render_mode_problems
 from apex_one.document.page_profiles import get_profile
 from apex_one.qa.editorial import report as R
@@ -132,8 +133,13 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     else:
         done["field_binding"] = "not applicable (DocPage content has no data-fields)"
     try:
-        build = build_docpage_html if family == "docpage" else build_guide_html
-        html_tmp = build(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc)
+        if family == "docpage":
+            html_tmp = build_docpage_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc)
+            cand["text_layout"] = "not applicable (DocPage content isolates its own runs)"
+        else:   # a release candidate is never an approved-reference reproduction: mixed-script rows stay coherent
+            html_tmp = build_guide_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc,
+                                        text_layout=TextLayout.COHERENT)
+            cand["text_layout"] = TextLayout.COHERENT.value
     except FieldBindingError as e:
         return fail("field_binding", str(e))
     except ProductionBrandUnavailable as e:
@@ -155,6 +161,7 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     _write_json(out_dir / "qa" / "geometry.json", res.geometry)
     _write_json(out_dir / "qa" / "style_audit.json", res.style_audit)
     _write_json(out_dir / "qa" / "rendered_fonts.json", res.rendered_fonts)
+    _write_json(out_dir / "qa" / "text_integrity.json", res.text_integrity)
     done["analysis"] = "ok"
     if mode == R.QAMode.OFF:
         done["editorial_qa"] = "not executed (mode OFF)"
@@ -166,7 +173,7 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
         rep = R.build_report(mode=mode, profile=prof, profile_sha256=prof_sha, candidate=identity,
                              style_audit=res.style_audit, geometry=res.geometry, rendered_fonts=res.rendered_fonts,
                              allowed_fonts=_allowed_fonts(family), blocked_requests=res.blocked_requests,
-                             renderer=renderer)
+                             renderer=renderer, text_integrity=res.text_integrity)
         R.write_report(rep, out_dir)
         cand["qa_report_sha256"] = R.sha256_file(out_dir / R.REPORT_NAME)
         done["editorial_qa"] = f"{rep['summary']['result']} ({rep['disposition']['release_effect']})"

@@ -349,3 +349,18 @@ def test_editorial_qa_profile_stays_draft_with_unchanged_density_and_candidate_c
     assert prof["rules"]["card_density"]["max_cards_per_page"] == 16
     assert "contrast" not in prof["rules"] and "contrast" in prof["candidate_rules"]
     assert len(prof["candidate_rules"]["contrast"]["requires"]) == 5
+
+
+@requires_browser
+@pytest.mark.browser
+def test_text_integrity_on_the_approved_reference(letter, a4):
+    """The approved FLEX source itself has flex rows whose text is split into several items (visible as wide gaps in
+    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    from apex_one.qa.editorial import load_profile, text_integrity_findings
+
+    expected = [("page-07", "split_row", "minor")]
+    rule = load_profile()["rules"]["text_integrity"]
+    for res in (letter, a4):
+        assert sum(p["chars"] for p in res.text_integrity) > 1000
+        found = text_integrity_findings(res.text_integrity, rule)
+        assert sorted((f["page"], f["measured"]["signal"], f["severity"]) for f in found) == expected
