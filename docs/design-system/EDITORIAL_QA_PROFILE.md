@@ -226,6 +226,87 @@ and the geometry count also includes headings and tags.
 **Activation:** further away, not closer. A rule now fails an approved design. Card density needs a redesign, and the
 engine component demo is still unevaluated. The verdict stays KEEP DRAFT.
 
+## Engine demo round (2026-12-21): final evaluation and the semantic density model
+
+**Why the 16-card count was replaced.** The approved Brief page 19 counts 17 by class and 18 by geometry. It holds one
+grid of 15 one-line tiles, a banner, a keep-in-mind and a section bar. Both counts treat every outermost box as a
+card. So they measure list length and include headings, not clutter. The limit is **not raised**. The *count* changes
+(`card_density.count: semantic`).
+
+**Semantic model** (`style_audit.js` `semantic` / `density`; deterministic; class-independent, so it works for TGS /
+FLEX inline styles). Each outermost box from the geometry count is classified:
+
+| unit | definition | counts |
+|---|---|---|
+| heading | full-width (≥ 75 % of the body), one line, ≤ 64 px, an h1–h6 or holding one | 0 |
+| chip / label | one line, < 40 px high, < 40 % of the body wide (a row of them too) | 0 |
+| repeated structure | ≥ 3 sibling boxes with one visual signature (fill, gradient, border, radius) and one width (± 6 %) or height (± 12 %); an accent member with another fill (the highlighted last stop) joins it when it fits the structure's defining width or height. Headings never group | **1 per structure** |
+| banner | any other full-width one-line strip | 1 |
+| container | a box holding ≥ 2 boxes | 1 |
+| card | everything else | 1 |
+
+`semantic = cards + containers + banners + repeated structures`; a page fails at > 16. An audit without the semantic
+measurement falls back to the stricter class / geometry count.
+
+**Comparison across every approved output** (Letter = A4 on every page of every multi-format document, verified through the render path):
+
+| output | pages | class max | geometry max | semantic max (page) | semantic median | largest repeated structure | issues |
+|---|---|---|---|---|---|---|---|
+| Directory A4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| STAR Letter / A4 | 38 | 10 | 10 | 6 (p17) | 2 | 10 (p33 mistakes) | 0 / 0 |
+| Berea Guide Letter / A4 | 33 | 7 | 8 | 4 (p11) | 2 | 7 | 0 / 0 |
+| Berea Brief Letter / A4 | 27 | **17** | **18** | 8 (p16); p19 = 3 | 4 | 15 (p19 majors) | 0 / 0 |
+| TGS Letter / A4 | 23 | 0 | 15 | 7 (p6) | 3 | 8 | 0 / 0 |
+| FLEX Letter / A4 | 28 | 0 | 16 | 10 (p16); p19 = 4 | 3 | 8 | 0 / 0 |
+| Engine demo Letter / A4 | 10 | 7 | 7 | 5 (p3) | 3 | 4 | 0 / 0 |
+
+**Final QA result: 13 of 13 outputs, 0 issues on every rule.** The rules are colours, gradients, radius, shadow, body
+text, card density, page integrity and fonts. The highest semantic count on any approved page is 10, so headroom to
+the limit is 6. Before the change it was 0 (FLEX p19) and −2 (Brief p19).
+
+**Sensitivity** (synthetic pages, `tests/test_editorial_engine_demo.py`):
+
+| page | semantic | result |
+|---|---|---|
+| 17 distinct cards | 17 | fails |
+| 3 tile grids + 14 distinct cards | 17 | fails |
+| 16 cards + 5 headings + 6 chips | 16 | passes |
+| a 40-tile grid | 1 | passes |
+| 20 headings | 0 | passes |
+| 20 chips | 0 | passes |
+| a pair of equal cards | 2 | passes |
+
+Two defects were found and fixed before adoption:
+- **Sibling headings:** the first prototype grouped 20 sibling headings into one "structure" (1 instead of 0).
+  Headings never group now.
+- **Accent members:** the accent rule required at most 3 text lines. On Brief A4 page 24, the highlighted STEP 8 tile
+  wraps to 4 lines and fell out of its structure, so A4 measured 2 where Letter measured 1. The accent now joins on
+  the structure's defining size only.
+- **Letter = A4** for every page of all six documents is now verified through the render path itself, not only by
+  comparing maxima.
+
+**Known limits of the model** (density is a `minor` rule; none of these affects release safety):
+1. **A repeated structure counts once whatever its size.** A 40-tile grid passes density, and its legibility is left
+   to the body-text and overflow rules. `largest_repeated` is recorded (approved maximum 15) but is not a rule.
+2. **A chip is defined by size.** A one-line box under 40 px high and under 40 % of the width is treated as a label
+   whatever its styling.
+3. **The model was designed with these six references in view.** It has no held-out validation yet; the first
+   production documents are the first independent evidence.
+
+**Contrast:** still candidate only. Nothing in this phase implements the five requirements (alpha compositing,
+rendered background, gradient text, decorative exemption by role, running-text enforcement), so no contrast rule was
+added. The profile is complete without it, by design. Low-contrast running text is not checked by this profile.
+
+**Final activation verdict: QA PROFILE READY TO ACTIVATE. It is not activated** (`active: false`, `status: draft`).
+- **Readiness:** every approved reference passes the redesigned rules with no known false positive. The known false
+  negatives above are in the `minor` density rule and do not affect release safety.
+- **The stabilization blockers:**
+  - Blocker 1 (evaluate the demo and the Brief) is cleared.
+  - Blockers 2 and 3 are owner decisions:
+    - approve the rule set, including the semantic count at 16;
+    - accept that there is no contrast rule.
+  - Blocker 4 (wiring) follows them.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.

@@ -330,7 +330,8 @@ def test_geometry_card_count_sees_class_less_cards(letter):
 @pytest.mark.parametrize("cards, boxes, flagged", [(0, 16, False), (0, 17, True), (16, 0, False), (17, 0, True),
                                                    (16, 16, False), (10, 17, True), (17, 10, True)])
 def test_card_density_counts_geometry_boxes_without_classes(cards, boxes, flagged):
-    """Stabilization 2026-12-21: <= 16 passes, > 16 fails, on the larger of the class and geometry counts."""
+    """Stabilization 2026-12-21: <= 16 passes, > 16 fails, on the larger of the class and geometry counts. Since the
+    engine demo phase this is the fallback for an audit without a semantic measurement (the stricter count)."""
     from apex_one.qa.editorial import evaluate
 
     page = {"index": 1, "colors": [], "gradients": [], "radii": [], "shadows": [], "smallBody": [], "cards": cards,

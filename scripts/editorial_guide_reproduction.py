@@ -5,7 +5,7 @@ engine source run in the same Chromium (DOM, element and text-run geometry, comp
 images of the most informative resolution (150 dpi); other resolutions are measured, not kept. Never writes a baseline.
 
 usage: .venv/bin/python scripts/editorial_guide_reproduction.py <name> [out_dir]
-       name: star_method_guide | berea_guide | berea_brief | tgs_spotlight | flex_global
+       name: star_method_guide | berea_guide | berea_brief | tgs_spotlight | flex_global | engine_demo
        (default out_dir: artifacts/lab/editorial-<name>)"""
 
 from __future__ import annotations
@@ -22,11 +22,15 @@ from apex_one.settings import REPO_ROOT
 REFERENCES = {"star_method_guide": REPO_ROOT / "references" / "02-star-guide" / "reference.pdf",
               "berea_guide": REPO_ROOT / "references" / "03-berea-guide" / "reference.pdf",
               "tgs_spotlight": REPO_ROOT / "references" / "05-tgs-spotlight" / "reference.pdf",
-              "flex_global": REPO_ROOT / "references" / "06-flex-global" / "reference.pdf"}
+              "flex_global": REPO_ROOT / "references" / "06-flex-global" / "reference.pdf",
+              "engine_demo": REPO_ROOT / "references" / "07-template-engine" / "reference.pdf"}
 FONTS = {"DejaVu Sans", "Noto Naskh Arabic"}              # the faces Chromium reports drawing glyphs (any CSS alias)
 DOCPAGE = {"tgs_spotlight", "flex_global"}
 # approved without a PDF: source member and page count (structural / geometry reproduction, no pixel parity claimed)
-STRUCTURAL = {"berea_brief": ("documents/berea-2027/Berea 2027 Brief.html", 27)}                                              # React-source documents (DocPage chrome)
+STRUCTURAL = {"berea_brief": ("documents/berea-2027/Berea 2027 Brief.html", 27)}
+# template-engine documents that have BOTH an approved PDF and a runnable engine source: both gates are required
+# (engine-runtime equivalence AND PDF parity); neither alone is accepted
+DUAL_GATE = {"engine_demo": ("templates/apex-document/demo.html", 10)}
 
 
 def _render(name: str, out: Path, profile_id: str):
@@ -42,7 +46,7 @@ def _density(res) -> list[dict]:
 def _structural(name: str, out: Path, letter) -> dict:
     from apex_one.document.editorial import engine_snapshot as es
 
-    member, n = STRUCTURAL[name]
+    member, n = {**STRUCTURAL, **DUAL_GATE}[name]
     engine = es.snapshot(es.extract_engine_source(member, out / "engine-source"), pages=n, engine=True)
     native = es.snapshot(letter.html_path, pages=n)
     cmp = es.compare(engine, native)
@@ -85,6 +89,8 @@ def main(name: str, out: Path) -> dict:
                      "max_word_shift_px": max(t.max_shift_px for t in rep.text),
                      "fonts_equal": rep.fonts_ref == rep.fonts_cand, "images_equal": rep.images_ref == rep.images_cand,
                      "vector_paths_equal": rep.vector_paths_ref == rep.vector_paths_cand}
+    if name in DUAL_GATE:
+        summary["source_equivalence"] = _structural(name, out, letter)
     summary["letter"] = {"pdf": str(letter.pdf_path), "pages": len(letter.geometry["sheets"]), "diff": diff,
                          "rendered_fonts": letter.rendered_fonts,
                          "qa_profile_issues": [i.model_dump() for i in evaluate(letter.style_audit, letter.geometry,
@@ -111,6 +117,8 @@ if __name__ == "__main__":
     n = s["letter"]["pages"]
     if "source_equivalence" in s["letter"]:
         print("letter source equivalence:", s["letter"]["source_equivalence"])
+    if "source_equivalence" in s:
+        print("letter source equivalence:", s["source_equivalence"])
     for dpi, d in s["letter"].get("diff", {}).items():
         nz = [(p[0], p[1], p[3]) for p in d["pages"] if p[1] > 0]
         print(f"letter {dpi}dpi: nonzero pages {nz} text_equal {d['text_equal_pages']}/{n} "

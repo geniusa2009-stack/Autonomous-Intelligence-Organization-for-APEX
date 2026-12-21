@@ -243,3 +243,20 @@ Test status: editorial tests only (`tests/test_editorial*.py`): 147 passed, 0 fa
 | Regressions | VERIFIED | 8 recompiled HTML builds byte-identical; legacy A4 hashes equal |
 
 Test status: editorial tests (`tests/test_editorial*.py`): 171 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 425 passed, 4 failed, 1 skipped of 430 collected (inside the Claude Code sandbox; the same 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 14: engine component demo and the final editorial QA evaluation (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Demo source + PDF audit | DONE | ENGINE_DEMO_REPRODUCTION.md; REFERENCE_AUDIT.md §3.7 |
+| Template-engine path reused | DONE | registry entry + pin only; opt-in card/stat/banner; previous content re-migrates byte-identical |
+| Gate A: engine-runtime equivalence | VERIFIED | 10/10 pages; 1,115 elements, 239 text runs at 0.00 px; styles, images, 2 `<bdi>`, 9 bindings equal |
+| Gate B: approved-PDF parity | VERIFIED | pixel-identical at 72 / 150 / 300 dpi; text, line breaks, fonts, 286 images, vector paths equal |
+| Negative controls | DONE | one digit (0.0046 % pixels, below tolerance: caught by text), block swap, 12 px margin: each caught on its page only |
+| Coverage | 65 / 89 (73.0 %) | 24 verbatim one-offs / near-misses (KNOWN_ISSUES #41) |
+| Density model | REPLACED (draft) | semantic units, limit 16 unchanged; approved max 10; 13/13 outputs 0 issues; Letter = A4 per page |
+| Demo A4 | DONE (human review pending) | 10 pages, no overflow, chrome intact; artifacts/lab/a4-review/ |
+| Regressions | VERIFIED | 10 recompiled HTML builds byte-identical; legacy A4 hashes equal |
+| QA activation verdict | READY TO ACTIVATE (not activated) | owner decisions + wiring remain (EDITORIAL_QA_PROFILE.md) |
+
+Test status: editorial tests (`tests/test_editorial*.py`): 194 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 449 passed, 3 failed, 1 skipped of 453 collected (inside the Claude Code sandbox; 2 sandbox-blocked server-reliability tests and the stale test-count check; not green).

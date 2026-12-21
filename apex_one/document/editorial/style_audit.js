@@ -52,11 +52,74 @@
       if (border4 || fill) found.push(el);
     }
     const inBox = new Set(found);
-    const boxes = found.filter(b => { for (let a = b.parentElement; a && a !== page; a = a.parentElement)
-                                         if (inBox.has(a)) return false; return true; }).length;
+    const outer = found.filter(b => { for (let a = b.parentElement; a && a !== page; a = a.parentElement)
+                                        if (inBox.has(a)) return false; return true; });
+    const boxes = outer.length;
+    // Semantic density (engine component demo phase, 2026-12-21; draft): each outermost box is classified, and a
+    // visually repeated structure counts once. heading = a full-width one-line bar holding an h1-h6; banner = any
+    // other full-width one-line strip; chip = a one-line label under 40 px high (a row of them is labels too);
+    // repeated = >= 3 sibling boxes with one visual signature and one width (+-6 %) or height (+-12 %), plus an
+    // accent member (a highlighted last stop) that fits that same width / height; container = a box holding >= 2 boxes; card = the rest.
+    // semantic = cards + containers + banners + repeated structures (headings and chips are not clutter).
+    const body = page.querySelector('[data-ed-body], .page-body') || page;
+    const cw = body.getBoundingClientRect().width;
+    const lineCount = el => { const rg = document.createRange(); rg.selectNodeContents(el);
+      return new Set([...rg.getClientRects()].filter(q => q.height > 4 && q.width > 1)
+                     .map(q => Math.round(q.top / 4))).size; };
+    const units = outer.map(el => {
+      let slot = el;      // the highest ancestor that holds no other unit: units whose slots share a parent are siblings
+      while (slot.parentElement && slot.parentElement !== page &&
+             outer.filter(o => slot.parentElement.contains(o)).length === 1) slot = slot.parentElement;
+      const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+      const u = {el, parent: slot.parentElement, w: r.width, h: r.height, lines: lineCount(el), group: 0,
+              inner: found.filter(f => f !== el && el.contains(f)).length,
+              sig: [cs.backgroundColor, cs.backgroundImage.slice(0, 60), cs.borderTopColor, cs.borderTopWidth,
+                    cs.borderTopLeftRadius].join('|')};
+      u.heading = u.w >= 0.75 * cw && u.lines <= 1 && u.h <= 64 &&
+                  (/^H[1-6]$/.test(el.tagName) || !!el.querySelector('h1,h2,h3,h4,h5,h6'));
+      return u;
+    });
+    const near = (a, b, tol) => Math.abs(a - b) <= tol * b;
+    const median = xs => xs.slice().sort((a, b) => a - b)[xs.length >> 1];
+    const byParent = new Map();
+    for (const u of units.filter(x => !x.heading)) {                 // headings never form a repeated structure
+      if (!byParent.has(u.parent)) byParent.set(u.parent, []); byParent.get(u.parent).push(u); }
+    const groups = [];
+    for (const sibs of byParent.values()) {
+      const bySig = new Map();
+      for (const u of sibs) { if (!bySig.has(u.sig)) bySig.set(u.sig, []); bySig.get(u.sig).push(u); }
+      for (const g of bySig.values()) {
+        if (g.length < 3) continue;
+        const w = median(g.map(u => u.w)), h = median(g.map(u => u.h));
+        const sameW = g.every(u => near(u.w, w, 0.06)), sameH = g.every(u => near(u.h, h, 0.12));
+        if (sameW || sameH) {
+          groups.push(g); g.forEach(u => { u.group = groups.length; });
+          g.fit = u => (sameW && near(u.w, w, 0.06)) || (sameH && near(u.h, h, 0.12));
+        }
+      }
+    }
+    for (const g of groups) {         // an accent member (another fill) joins if it fits the structure's defining size
+      const {group, parent} = g[0];
+      for (const u of byParent.get(parent)) if (!u.group && g.fit(u)) { u.group = group; g.push(u); }
+    }
+    const isChip = u => u.h < 40 && u.w < 0.4 * cw && u.lines <= 1;
+    const chipGroups = new Set(groups.filter(g => g.every(isChip)).map(g => g[0].group));
+    const density = {heading: 0, banner: 0, chip: 0, container: 0, card: 0,
+                     repeated: groups.length - chipGroups.size, repeated_items: 0, largest_repeated: 0};
+    for (const g of groups) if (!chipGroups.has(g[0].group)) density.largest_repeated = Math.max(density.largest_repeated, g.length);
+    for (const u of units) {
+      if (u.heading) density.heading += 1;
+      else if (u.group && chipGroups.has(u.group)) density.chip += 1;
+      else if (u.group) density.repeated_items += 1;
+      else if (u.w >= 0.75 * cw && u.lines <= 1 && u.h <= 64) density.banner += 1;
+      else if (isChip(u)) density.chip += 1;
+      else if (u.inner >= 2) density.container += 1;
+      else density.card += 1;
+    }
+    const semantic = density.card + density.container + density.banner + density.repeated;
     out.push({index: +page.dataset.edSheet || +page.closest('[data-ed-sheet]').dataset.edSheet,
               colors: [...colors], gradients: [...gradients], radii, shadows: [...shadows], smallBody, cards, panels,
-              boxes});
+              boxes, semantic, density});
   }
   return out;
 }

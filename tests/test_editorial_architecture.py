@@ -63,5 +63,6 @@ def test_every_reproduced_document_belongs_to_exactly_one_path():
         elif "stylesheet" in (d.get("document") or {}):      # null when the source uses the engine CSS only
             paths[f.stem] = "engine"
     assert paths == {"global_scholarships_directory": "directory", "star_method_guide": "engine",
-                     "berea_guide": "engine", "berea_brief": "engine", "tgs_spotlight": "react",
+                     "berea_guide": "engine", "berea_brief": "engine", "engine_demo": "engine",
+                     "tgs_spotlight": "react",
                      "flex_global": "react"}

@@ -42,6 +42,10 @@ DOCUMENTS = {
     "berea_brief": {"member": "documents/berea-2027/Berea 2027 Brief.html", "id": "berea-2027-brief",
                     "family": "opportunity-spotlight", "reference": "references/04-berea-brief/",
                     "components": ("card", "stat", "banner")},
+    # the engine's component catalogue (approved PDF): the same opt-in engine components as the Brief
+    "engine_demo": {"member": "templates/apex-document/demo.html", "id": "template-engine",
+                    "family": "component-catalogue", "reference": "references/07-template-engine/",
+                    "components": ("card", "stat", "banner")},
 }
 
 

@@ -419,6 +419,20 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
 - **The 16-card limit:** it is not raised. The approved Brief page 19 breaks it (17 by class, 18 by geometry), so
   the rule is recorded as not general and the profile stays KEEP DRAFT until it is redesigned.
 
+## Engine component demo and the final editorial QA evaluation (2026-12-21)
+
+- **Two gates, both required:** a template-engine document with an approved PDF must pass engine-runtime equivalence
+  AND PDF parity (`DUAL_GATE`). The demo passes both exactly. A one-digit text change sits below the pixel tolerance,
+  so the text gates are required, not optional.
+- **Coverage:** no new component for a single instance. The demo reuses the opt-in card / stat / banner components;
+  one-offs stay verbatim.
+- **Density:** the 16-card count is **replaced** by a semantic count, with the same limit of 16. Repeated structures
+  count once, and headings and chips count zero. All 13 approved outputs pass with headroom 6; synthetic clutter
+  still fails.
+- **Contrast:** stays a candidate.
+- **Verdict:** QA PROFILE READY TO ACTIVATE, but **not activated**. Activation is the owner's decision (rule set,
+  density at 16 semantic units, no contrast rule), followed by wiring.
+
 ---
 
 ## Owner proposals: status after the local session

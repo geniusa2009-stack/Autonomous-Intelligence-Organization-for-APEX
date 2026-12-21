@@ -70,12 +70,18 @@ def evaluate(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
         for s in pg["smallBody"]:
             issues.append(QAIssue(check="editorial.body_text", severity=rules["body_text"]["severity"], page=pid,
                                   message=f"body text {s['size']} < {rules['body_text']['min_px']}px"))
-        # the stricter of the class-based count and the class-independent geometry count (`boxes`)
-        n_cards = max(pg["cards"], pg.get("boxes", 0))
-        if n_cards > rules["card_density"]["max_cards_per_page"]:
-            issues.append(QAIssue(check="editorial.card_density", severity=rules["card_density"]["severity"], page=pid,
-                                  message=f"{n_cards} card-like boxes ({pg['cards']} by class, "
-                                          f"{pg.get('boxes', 0)} by geometry)"))
+        cd = rules["card_density"]
+        if cd.get("count") == "semantic" and "semantic" in pg:
+            # semantic units (style_audit `density`): a repeated structure counts once; headings and chips not at all
+            n_cards, how = pg["semantic"], (f"semantic units ({pg['cards']} by class, {pg.get('boxes', 0)} boxes by "
+                                            f"geometry, {pg['density']})")
+        else:
+            # no semantic measurement (or the legacy count configured): the stricter class / geometry count
+            n_cards = max(pg["cards"], pg.get("boxes", 0))
+            how = f"card-like boxes ({pg['cards']} by class, {pg.get('boxes', 0)} by geometry)"
+        if n_cards > cd["max_cards_per_page"]:
+            issues.append(QAIssue(check="editorial.card_density", severity=cd["severity"], page=pid,
+                                  message=f"{n_cards} {how}"))
     sev = rules["page_integrity"]["severity"]
     for sh in geometry.get("sheets", []):
         pid = f"page-{sh['index']:02d}"

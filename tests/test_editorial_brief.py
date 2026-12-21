@@ -2,8 +2,8 @@
 
 The approved HTML is the authority, so there is no pixel baseline here. Instead the native document is compared with
 the approved engine source run in the same Chromium (apex_one.document.editorial.engine_snapshot): DOM, element and
-text-run geometry, computed styles, images, chrome, bidi and bound fields. The draft QA profile's card-density rule
-is measured against it (the approved page 19 exceeds the draft limit of 16)."""
+text-run geometry, computed styles, images, chrome, bidi and bound fields. Its page 19 broke the 16-card count, which
+the semantic density count (engine demo phase) replaced."""
 
 import copy
 import importlib.util
@@ -44,6 +44,8 @@ EXPECTED_BINDINGS = [                                   # (key, value, page) in 
 # measured on the approved design (Letter = A4): class-based count and class-independent geometry count per page
 CLASS_CARDS = [7, 4, 10, 3, 1, 3, 1, 4, 4, 4, 8, 3, 1, 7, 10, 5, 0, 9, 17, 10, 1, 7, 2, 8, 0, 13, 1]
 GEOMETRY_BOXES = [7, 8, 5, 3, 2, 10, 3, 6, 9, 10, 16, 4, 11, 14, 11, 9, 2, 15, 18, 13, 4, 7, 3, 8, 1, 13, 1]
+# semantic density units (engine demo phase): a repeated structure counts once, headings and chips not at all
+SEMANTIC = [4, 7, 4, 3, 2, 4, 3, 5, 5, 7, 4, 4, 2, 4, 6, 8, 2, 6, 3, 8, 3, 1, 3, 1, 1, 6, 1]
 
 
 def _source():
@@ -252,18 +254,22 @@ def test_brief_letter_chrome_fonts_and_network(letter):
 
 @requires_browser
 @pytest.mark.browser
-def test_brief_card_density_is_measured_and_page_19_exceeds_the_draft_limit(letter):
-    """The approved Brief invalidates 16 as a universal limit: page 19 (15 one-line major tiles in a grid, a banner,
-    a section bar and a keep-in-mind) counts 17 by class and 18 by geometry. The limit is NOT raised."""
-    from apex_one.qa.editorial import evaluate
+def test_brief_page_19_broke_the_16_card_count_and_the_semantic_count_resolves_it(letter):
+    """The approved Brief page 19 (15 one-line major tiles in one grid, a banner, a keep-in-mind and a section bar)
+    counts 17 by class and 18 by geometry: it invalidated the 16-card count. The semantic count (engine demo phase)
+    sees one repeated structure, one banner and one card, and does not count the heading. The limit stays 16."""
+    from apex_one.qa.editorial import evaluate, load_profile
 
-    assert [p["cards"] for p in letter.style_audit] == CLASS_CARDS
+    assert [p["cards"] for p in letter.style_audit] == CLASS_CARDS                 # legacy measurements, kept
     assert [p["boxes"] for p in letter.style_audit] == GEOMETRY_BOXES
     rule = [max(c, b) for c, b in zip(CLASS_CARDS, GEOMETRY_BOXES)]
-    assert (min(rule), statistics.median(rule), max(rule)) == (1, 8, 18)
-    assert [i + 1 for i, n in enumerate(rule) if n > 16] == [19]
-    issues = evaluate(letter.style_audit, letter.geometry, letter.rendered_fonts, REF_FONTS)
-    assert [(i.check, i.page) for i in issues] == [("editorial.card_density", "page-19")]
+    assert (min(rule), statistics.median(rule), max(rule)) == (1, 8, 18) and [i + 1 for i, n in enumerate(rule)
+                                                                             if n > 16] == [19]
+    p19 = letter.style_audit[18]
+    assert p19["semantic"] == 3 and p19["density"]["repeated_items"] == 15 and p19["density"]["heading"] == 1
+    assert [p["semantic"] for p in letter.style_audit] == SEMANTIC and max(SEMANTIC) == 8
+    assert load_profile()["rules"]["card_density"]["max_cards_per_page"] == 16
+    assert evaluate(letter.style_audit, letter.geometry, letter.rendered_fonts, REF_FONTS) == []
 
 
 @requires_browser
@@ -275,8 +281,8 @@ def test_brief_a4_geometry_fonts_and_qa(a4):
     assert a4.blocked_requests == [] and set(a4.rendered_fonts) == REF_FONTS
     assert all(pg["smallBody"] == [] for pg in a4.style_audit)          # no running text below 14 px
     assert [p["boxes"] for p in a4.style_audit] == GEOMETRY_BOXES      # density is profile-independent
-    issues = evaluate(a4.style_audit, a4.geometry, a4.rendered_fonts, REF_FONTS)
-    assert [(i.check, i.page) for i in issues] == [("editorial.card_density", "page-19")]
+    assert [p["semantic"] for p in a4.style_audit] == SEMANTIC
+    assert evaluate(a4.style_audit, a4.geometry, a4.rendered_fonts, REF_FONTS) == []
 
 
 @pytest.mark.parametrize("meta", ['<meta name="apex-render-mode" content="reference">',

@@ -311,6 +311,11 @@ Audited in full on 2026-12-21, before migration, with the same static reader as 
 - **Pages:** 10, one per component group: cover; typography + facts; statistics + deadline; numbered cards + APEX TAKE; important + keep-in-mind; timeline + process; checklist + comparison; financial aid; profiles + mistakes; closing.
 - **Role:** the canonical component catalogue. `apex-document.css` (all tokens and about 40 components), `apex-document.js` (page chrome, numbering, config binding, auto-bidi, overflow guard), `master.html` (cover → content → closing), and `components/*.html` (16 snippets).
 - **PDF vs HTML:** pixel-identical.
+- **Reproduced 2026-12-21** (`ENGINE_DEMO_REPRODUCTION.md`):
+  - 10 labelled RTL pages; 9 `data-field`; 63 top-level blocks; 143 classes, 17 of them unused by STAR, the
+    Berea Guide and the Brief;
+  - engine-runtime equivalent (1,115 elements, 0.00 px) and pixel-identical to the approved PDF at 72, 150 and
+    300 dpi.
 - **Note:** the engine README says it was "extracted 1:1 from the finished TGS and FLEX Spotlight documents". STAR, Berea Guide and Berea Brief are built on it.
 
 ## 4. Implications for implementation

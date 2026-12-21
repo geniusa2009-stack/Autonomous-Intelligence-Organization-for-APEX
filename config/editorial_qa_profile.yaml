@@ -32,6 +32,13 @@ rules:
   card_density:
     severity: minor
     max_cards_per_page: 16           # measured max on approved STAR pages is 10 (checklists, mistakes, examples)
+    count: semantic                  # 2026-12-21 (engine demo phase): semantic units replace the class / box count
+    semantic: "style_audit `density`: each outermost box is a heading, banner, chip, repeated-structure item,
+               container or card. A visually repeated structure (>= 3 sibling boxes with one visual signature and
+               one width or height, plus an accent member fitting that width or height) counts ONCE; headings and chips count zero.
+               semantic = cards + containers + banners + repeated structures. Approved maxima: STAR 6, Berea Guide
+               4, Berea Brief 8, TGS 7, FLEX 10, engine demo 5 (Letter = A4); Directory 0. The limit of 16 is
+               unchanged. Without a semantic measurement evaluate() falls back to the stricter class / box count."
     note: "dense structured pages (checklists, worksheets, comparison blocks, tables) are legitimate"
     counts: "the larger of the class-based count and a class-independent geometry count (style_audit `boxes`):
              visible boxes >= 60 x 30 px holding text, outside the chrome, not nested in another box.
@@ -41,7 +48,8 @@ rules:
     generality: "NOT GENERAL (2026-12-21): the approved Berea 2027 Brief page 19 counts 17 by class and 18 by
                  geometry (15 one-line major tiles in one grid, a banner, a keep-in-mind, and a section bar that the
                  geometry count includes). The threshold was not raised; the rule needs a redesign (count a tile grid
-                 as one structure, exclude headings and chips) before the profile can be activated."
+                 as one structure, exclude headings and chips) before the profile can be activated.
+                 REPLACED 2026-12-21 by the semantic count above (Brief page 19: 3 semantic units)."
   page_integrity:
     severity: critical
     rule: "one footer and one robot per page, inside the page; no overflow beyond the page body except into

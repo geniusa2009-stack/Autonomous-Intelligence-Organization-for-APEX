@@ -213,20 +213,21 @@ at top level with identical declarations.
 ## 35. The editorial QA profile has not been run on two approved references
 **Evidence:** `07-template-engine` (component demo, approved PDF) has no reproduction yet, so the draft profile has
 never evaluated it. `04-berea-brief` was evaluated on 2026-12-21 (Letter and A4; see #36).
-**Status:** half cleared. The component demo still blocks activating the profile (verdict KEEP DRAFT).
+**Status:** cleared 2026-12-21. The component demo was reproduced (both gates) and evaluated: 0 issues.
 
 ## 36. The 16-card limit fails on an approved design (Berea Brief page 19)
 **Evidence:** the approved Brief page 19 (MAJORS) counts 17 by class and 18 by geometry. That is 15 one-line major
 tiles in one 3-column grid, a banner, a keep-in-mind, and a section bar that the geometry count includes. The draft
 profile reports `editorial.card_density` on that page, on Letter and A4 (`EDITORIAL_QA_PROFILE.md`).
-**Status:** open (rule redesign + owner decision). The threshold was NOT raised. The rule is not general: it counts
-list items and headings as cards.
+**Status:** resolved 2026-12-21 (engine demo phase). The draft rule now counts semantic units: a repeated structure
+counts once, and headings and chips count zero. Page 19 = 3 units. The threshold is unchanged at 16. Owner approval is
+still needed before activation.
 
 ## 37. The geometry card count includes headings, chips and route stops
 **Evidence:** Brief pages 11, 18 and 19: navy section bars, 32 px chips and route stops are counted as card-like
 boxes (pages 11: 8 by class / 16 by geometry; 18: 9 / 15).
-**Status:** open. It is part of the #36 redesign: exclude headings and inline tags, and count a homogeneous tile
-grid as one structure.
+**Status:** resolved 2026-12-21 by the semantic classification (headings 0, chips 0, routes and tile grids as one
+structure). The legacy counts are still recorded for comparison.
 
 ## 38. Berea Brief: no pixel baseline, 53 verbatim blocks, no approved A4
 **Evidence:** there is no approved PDF (#17/#27), so the Brief is gated by engine-runtime DOM and geometry
@@ -238,6 +239,30 @@ the keep-in-mind variants and the one-off compositions. The A4 build (27 pages) 
 **Evidence:** `modes.html_mode()` matched only `name` before `content`. BeautifulSoup writes `content` first, so
 STAR, Berea Guide and Brief HTML were not detected. The PDF stamp and `render_mode.json` still blocked release.
 **Status:** fixed 2026-12-21: detection is independent of attribute order, with a test. No output changes.
+
+## 40. Semantic density: known limits (minor rule)
+**Evidence:** `EDITORIAL_QA_PROFILE.md` (engine demo round).
+1. A repeated structure counts once whatever its size: a 40-tile grid passes. `largest_repeated` is recorded
+   (approved maximum 15) but is not a rule.
+2. Chips are defined by size: a one-line box under 40 px high is a label.
+3. The model was designed with the six approved references in view; it has no held-out validation yet.
+**Status:** open (accepted for activation; review on the first production documents).
+
+## 41. Engine demo: 24 verbatim blocks and four near-miss components
+**Evidence:** these one-off catalogue compositions stay verbatim: timeline, process, stage-head, hero-deep, covered,
+extras, aid-bars, profile, numbered, compare-table and section-bar `--sub`. Four blocks are near-misses of proven
+components:
+- `route` with a spacing class;
+- APEX take with a chips row;
+- keep-in-mind with a micro label;
+- roomy checklist with tags.
+Widening those recognizers would risk the committed STAR / Berea / Brief content.
+**Status:** open (type them, opt-in, when a production document repeats one). No new component was invented for a
+single instance.
+
+## 42. Engine demo A4 has no approved reference
+**Status:** open (human review): 10 pages, no overflow, chrome intact, QA 0 issues. Review package
+`artifacts/lab/a4-review/` (it also now holds the Brief A4). No parity is claimed.
 
 ## Owner-listed categories — what is known
 
