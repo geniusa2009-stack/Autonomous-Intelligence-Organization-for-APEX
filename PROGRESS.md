@@ -211,3 +211,17 @@ Test status: `.venv/bin/python -m pytest` → 370 passed, 3 failed, 1 skipped of
 
 Test status: `.venv/bin/python -m pytest` → 395 passed, 4 failed, 1 skipped of 400 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
 
+## Session 12: editorial stabilization (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Two migration paths frozen and documented | DONE | EDITORIAL_ARCHITECTURE.md; tests/test_editorial_architecture.py |
+| Cross-document matrix (Directory, STAR, Berea, TGS, FLEX) | DONE | EDITORIAL_ARCHITECTURE.md, from recorded measurements |
+| Silver divider and `text-wrap:pretty` paragraph | DECIDED: kept verbatim | not identical; TGS copies are inside the cover |
+| Card-density rule (≤ 16 pass, > 16 fail; max of class and geometry) | CONFIRMED, draft | 7 rule cases tested; profile draft and inactive |
+| Contrast | candidate only | five requirements in the profile and the QA doc |
+| A4 review package | DONE (gitignored) | artifacts/lab/a4-review/ (4 PDFs + contact sheets) |
+| Regression | VERIFIED | 147 editorial tests passed; 8 recompiled HTML builds byte-identical to the stored builds; legacy A4 hashes equal |
+| QA activation | KEEP DRAFT | two approved references not yet evaluated (KNOWN_ISSUES #35) |
+
+Test status: editorial tests only (`tests/test_editorial*.py`): 147 passed, 0 failed (the new architecture test file then 4 passed). The full suite was not re-run this session; the last full result stays the FLEX-phase record in CURRENT_STATE.json.

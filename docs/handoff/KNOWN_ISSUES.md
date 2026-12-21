@@ -206,8 +206,14 @@ source, and the pixels with the approved PDF. No runtime-equivalence claim is ma
 **Status:** open (owner input before activating the profile). The approved design has no headroom here.
 
 ## 34. Shared candidates deferred: the silver divider and the `text-wrap:pretty` paragraph
-**Status:** by choice. Both are in TGS and FLEX, but promoting them would retype committed TGS content. Revisit if
-a third document uses them.
+**Status:** decided 2026-12-21: kept verbatim. They are not identical (the margins differ by instance), and the
+TGS copies live inside the cover composition (`EDITORIAL_ARCHITECTURE.md`). Revisit if a third document repeats one
+at top level with identical declarations.
+
+## 35. The editorial QA profile has not been run on two approved references
+**Evidence:** `07-template-engine` (component demo, approved PDF) and `04-berea-brief` (approved, no PDF) have no
+reproduction yet, so the draft profile has never evaluated them.
+**Status:** open. This blocks activating the profile (verdict KEEP DRAFT).
 
 ## Owner-listed categories — what is known
 

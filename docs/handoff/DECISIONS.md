@@ -386,6 +386,26 @@ class-independent geometry count.
 approved outputs; the threshold of 16 is unchanged, and FLEX page 19 sits at it.
 **Current status:** in the draft profile; activation is still an owner decision.
 
+**Decision:** FROZEN. Two editorial migration paths, not merged.
+- The template-engine path (STAR, Berea) and the React / dc-runtime path (TGS, FLEX) keep their own reader,
+  components, composition, chrome and bidi.
+- They share reference assets, page profiles, render modes, tokens, the renderer, visual diff and QA.
+**Evidence:**
+- Each path's typed-block rule, chrome port and bidi strategy reproduces its own source format exactly.
+- The near-duplicates (`coverage()`, `story_bank`) count or render differently, so merging them would change output.
+**Guard:** `tests/test_editorial_architecture.py`. **Current status:** frozen (`EDITORIAL_ARCHITECTURE.md`).
+
+**Decision:** KEPT VERBATIM. The silver 1 px divider and the `text-wrap:pretty` paragraph stay local to each document.
+**Evidence:**
+- The margins differ by instance (divider 18/18, 30/0 and 22/0; paragraph bottom 18 and 10).
+- The only TGS instances sit inside the TGS cover composition.
+- Promoting either would create a FLEX-only component, not a shared one.
+**Current status:** decided; no shared code changed.
+
+**Decision:** CONFIRMED (draft profile). Card density: ≤ 16 passes and > 16 fails, on the larger of the class and
+geometry counts. The limit is not raised for headroom. Contrast stays a candidate rule with five documented
+requirements. **Current status:** draft and inactive; the activation verdict is KEEP DRAFT (`EDITORIAL_QA_PROFILE.md`).
+
 ---
 
 ## Owner proposals: status after the local session

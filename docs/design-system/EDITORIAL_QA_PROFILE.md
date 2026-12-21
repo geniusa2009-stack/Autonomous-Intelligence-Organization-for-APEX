@@ -143,6 +143,51 @@ no classes. "Low contrast" counts text below 3:1.
   arrows). It stays a candidate rule; the alpha-compositing blocker remains.
 - **Density:** see the geometry count above; the threshold stays at 16.
 
+## Stabilization (2026-12-21): rule semantics, contrast and activation readiness
+
+**Card density (fixed, not raised for headroom):**
+- `max_cards_per_page = 16`. A page passes at ≤ 16 and fails at > 16.
+- The count is the larger of the class-based count and the geometry count. Either count alone can fail a page.
+- Tests cover class only, geometry only, both, and both just over the limit (`tests/test_editorial_flex.py`).
+- **Geometry count (`style_audit.js` `boxes`):** deterministic. It walks the page's elements in document order and
+  reads only computed style and layout boxes, with no randomness, timing or sampling.
+  - A box counts if it has a border on all four sides, or an opaque (alpha ≥ 0.5) or gradient fill different from
+    its parent's.
+  - It must be at least 60 × 30 CSS px and contain text.
+  - Chrome and anything inside an svg or img are excluded. So are `background-clip:text` gradients and `1px,
+    transparent 1px` grid textures.
+  - Only outermost boxes count.
+  - Measured values are the same on Letter and A4 for all eight multi-format outputs.
+
+**Contrast: candidate only.** No contrast check exists, and none is added. The approved references use decorative
+silver typography (about 2.3:1) and translucent layers on purpose, so a plain WCAG ratio on `color` against the page
+white would flag approved designs. A future implementation needs all of the following (also listed in the profile's
+`candidate_rules.contrast.requires`):
+1. **Alpha compositing:** every translucent ancestor layer (rgba fills, the 5 % grid textures, the 0.16–0.32 alpha
+   hairlines on navy) blended to an opaque colour before measuring.
+2. **The real rendered background** behind each text run: the nearest painted ancestor, gradient panels included,
+   sampled at the text box using the worst stop.
+3. **Gradient text** (`background-clip:text` silver numerals) measured by its own gradient stops, not by `color`.
+4. **A decorative-text exemption by role:** ordinals, step numbers, arrows, operators and separators.
+5. **Running text vs ornament:** enforce only on running text (more than 20 characters of words, or classed body).
+   A short decorative label must never fail an approved design.
+
+**Activation verdict: KEEP DRAFT.** The profile is not activated.
+
+| condition | state |
+|---|---|
+| approved references evaluated with zero violations | **not met**: the five reproduced references (nine outputs) have 0 issues, but two approved references have never been evaluated: the engine component demo (`07-template-engine`, 10 pages, approved PDF) and the Berea 2027 Brief (`04-berea-brief`, approved without a PDF; 81 `card`s on 27 pages, the densest source yet) |
+| geometry card counting stable | met: deterministic, tested, identical on Letter and A4 |
+| no known false positive | met on the nine evaluated outputs |
+| no unresolved rule that would invalidate an approved design | **not met**: the density limit has zero headroom on FLEX p19 (16 / 16), and the Brief's density is unmeasured. Contrast is unresolved but kept out of the enforced rules. |
+
+**Blockers:**
+1. Evaluate `07-template-engine` and `04-berea-brief` with the profile. Each needs a reproduction first; that is
+   reference work, not part of stabilization.
+2. Owner approval of the rule set and of 16 as the density limit, knowing that FLEX p19 has no headroom.
+3. Owner acceptance that the profile has no contrast rule until the five requirements above exist.
+4. Wiring `evaluate` into the editorial release path (step 2 below), after 1–3.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.

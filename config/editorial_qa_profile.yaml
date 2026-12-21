@@ -53,3 +53,15 @@ candidate_rules:                    # evidence gathered, NOT enforced by evaluat
     exemptions: "decorative ordinals, arrows and operators (silver numerals at about 2.3:1 are approved design)"
     blocker: "needs alpha compositing of translucent overlays (the 5 % blueprint grid on navy panels) to avoid
               false positives; measured approved violations after exemption: 0"
+    status: "candidate only (stabilization 2026-12-21); no global contrast check exists or is planned until all of
+             `requires` is implemented and the five approved references measure 0 violations"
+    requires:
+      - "alpha compositing: blend every translucent ancestor layer (rgba fills, the 5 % grid textures, 0.16-0.32
+         alpha hairlines on navy) down to an opaque colour before measuring"
+      - "the actual rendered background behind each glyph run: the nearest painted ancestor, including gradient
+         panels (sample the gradient at the text box, worst stop), never the page white by default"
+      - "gradient text (background-clip:text silver numerals) measured by its own gradient stops, not by `color`"
+      - "decorative-text exemption: ordinals, step numbers, arrows, operators and separators (approved silver at
+         about 2.3:1) by role, not by colour"
+      - "running text vs ornament: enforce only on running text (> 20 characters of words, or classed body), so a
+         short decorative label can never fail an approved design"

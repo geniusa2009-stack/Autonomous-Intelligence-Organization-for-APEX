@@ -6,6 +6,7 @@ import copy
 import re
 
 import pytest
+import yaml
 
 from apex_one.document.editorial import dc_source as dc
 from apex_one.document.editorial import reference_assets as ra
@@ -326,12 +327,24 @@ def test_geometry_card_count_sees_class_less_cards(letter):
     assert max(boxes) == 16 and boxes.index(16) + 1 == 19
 
 
-@pytest.mark.parametrize("boxes, flagged", [(16, False), (17, True)])
-def test_card_density_counts_geometry_boxes_without_classes(boxes, flagged):
+@pytest.mark.parametrize("cards, boxes, flagged", [(0, 16, False), (0, 17, True), (16, 0, False), (17, 0, True),
+                                                   (16, 16, False), (10, 17, True), (17, 10, True)])
+def test_card_density_counts_geometry_boxes_without_classes(cards, boxes, flagged):
+    """Stabilization 2026-12-21: <= 16 passes, > 16 fails, on the larger of the class and geometry counts."""
     from apex_one.qa.editorial import evaluate
 
-    page = {"index": 1, "colors": [], "gradients": [], "radii": [], "shadows": [], "smallBody": [], "cards": 0,
+    page = {"index": 1, "colors": [], "gradients": [], "radii": [], "shadows": [], "smallBody": [], "cards": cards,
             "panels": 0, "boxes": boxes}
     geo = {"sheets": [{"index": 1, "footers": [1], "robots": [1], "overflowing": []}]}
     checks = [i.check for i in evaluate([page], geo, {"DejaVu Sans": {"custom": True}}, {"DejaVu Sans"})]
     assert checks == (["editorial.card_density"] if flagged else [])
+
+
+def test_editorial_qa_profile_stays_draft_with_unchanged_density_and_candidate_contrast():
+    """Stabilization 2026-12-21: the profile is not activated, the density limit is not raised for headroom, and
+    contrast stays a candidate rule that evaluate() never reads."""
+    prof = yaml.safe_load((REPO_ROOT / "config" / "editorial_qa_profile.yaml").read_text(encoding="utf-8"))
+    assert prof["status"] == "draft" and prof["active"] is False
+    assert prof["rules"]["card_density"]["max_cards_per_page"] == 16
+    assert "contrast" not in prof["rules"] and "contrast" in prof["candidate_rules"]
+    assert len(prof["candidate_rules"]["contrast"]["requires"]) == 5
