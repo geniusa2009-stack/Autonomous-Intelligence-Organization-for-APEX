@@ -19,7 +19,8 @@ REACT = {f"{ED}.dc_source", f"{ED}.docpage_blocks", f"{ED}.docpage_document"}
 FILES = {
     "engine": ["apex_one/document/editorial/guide_blocks.py", "apex_one/document/editorial/guide_document.py",
                "apex_one/document/editorial/engine_chrome.py", "apex_one/document/editorial/fields.py",
-               "apex_one/document/editorial/bidi.py", "scripts/migrate_engine_reference.py"],
+               "apex_one/document/editorial/bidi.py", "apex_one/document/editorial/engine_snapshot.py",
+               "scripts/migrate_engine_reference.py"],
     "react": ["apex_one/document/editorial/dc_source.py", "apex_one/document/editorial/docpage_blocks.py",
               "apex_one/document/editorial/docpage_document.py", "scripts/migrate_react_reference.py"],
 }
@@ -59,7 +60,8 @@ def test_every_reproduced_document_belongs_to_exactly_one_path():
             paths[f.stem] = "directory"
         elif str(src.get("engine", "")).startswith("dc-runtime"):
             paths[f.stem] = "react"
-        elif "stylesheet" in (d.get("document") or {}):
+        elif "stylesheet" in (d.get("document") or {}):      # null when the source uses the engine CSS only
             paths[f.stem] = "engine"
     assert paths == {"global_scholarships_directory": "directory", "star_method_guide": "engine",
-                     "berea_guide": "engine", "tgs_spotlight": "react", "flex_global": "react"}
+                     "berea_guide": "engine", "berea_brief": "engine", "tgs_spotlight": "react",
+                     "flex_global": "react"}

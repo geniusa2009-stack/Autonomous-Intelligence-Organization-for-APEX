@@ -252,6 +252,28 @@ def r_closing_panel(b: Block) -> str:
     return f'<div{_attrs("closing-panel", _L(b))}>{"".join(render_block(c) for c in b["blocks"])}</div>'
 
 
+# Berea 2027 Brief (2026-12-21): engine components the Brief repeats (`card` 81, `stat` 16, `banner` 7).
+
+def r_card(b: Block) -> str:
+    """Engine card (`card` plus modifiers: --navy, --muted, --roomy, --struck, --silver, and layout classes), holding
+    child blocks, or inline content (`html`) when the source card holds text directly."""
+    inner = b["html"] if "html" in b else "".join(render_block(c) for c in b["blocks"])
+    return f'<div{_attrs(["card", *b.get("classes", [])], _L(b))}>{inner}</div>'
+
+
+def r_stat(b: Block) -> str:
+    """Engine stat tile: a large value over a label (`stat`, `stat--deep`)."""
+    return (f'<div{_attrs(["stat", *b.get("classes", [])], _L(b))}>'
+            f'<div{_attrs("stat__value", _L(b, "value"))}>{b["value"]}</div>'
+            f'<div{_attrs(["stat__label", *b.get("label_classes", [])], _L(b, "label"))}>{b["label"]}</div></div>')
+
+
+def r_banner(b: Block) -> str:
+    """Engine banner: one navy line made of spans (statement, optional muted or Latin continuation)."""
+    items = "".join(f'<span{_attrs(i.get("classes"), i.get("style"))}>{i["html"]}</span>' for i in b["items"])
+    return f'<div{_attrs(["banner", *b.get("classes", [])], _L(b))}>{items}</div>'
+
+
 def r_markup(b: Block) -> str:
     """Verbatim fragment of an approved page (a one-off composition)."""
     return b["html"]
@@ -265,7 +287,7 @@ RENDERERS: dict[str, Callable[[Block], str]] = {
     "container": r_container, "panel": r_panel, "important": r_important, "star_tile": r_star_tile, "rule": r_rule,
     "question_row": r_question_row, "sequence": r_sequence,
     "comparison": r_comparison, "facts": r_facts, "mistakes": r_mistakes, "route": r_route,
-    "closing_panel": r_closing_panel,
+    "closing_panel": r_closing_panel, "card": r_card, "stat": r_stat, "banner": r_banner,
 }
 
 

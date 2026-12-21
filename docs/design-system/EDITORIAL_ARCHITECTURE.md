@@ -10,7 +10,7 @@ The approved references come in two source formats. Each has its own proven path
 
 | | template-engine path | React / dc-runtime path |
 |---|---|---|
-| proven by | STAR Method Guide, Berea Guide | TGS Spotlight, FLEX Global |
+| proven by | STAR Method Guide, Berea Guide; structurally Berea Brief (no PDF) | TGS Spotlight, FLEX Global |
 | approved source | `apex-document.js` engine pages (`section.page`, classed markup, one stylesheet per document) | `.dc.html` React `DocPage` templates: every element inline-styled, no classes, CDN runtime |
 | source reader | `scripts/migrate_engine_reference.py` (BeautifulSoup over the pinned HTML) | `dc_source.py` (static dc-runtime reader: `walkText`, `x-import`, `sc-for`, `{{ }}`) and `scripts/migrate_react_reference.py` |
 | logic / data | `fields.py`: strict port of the engine's `bindFields()` (`document.fields`) | per-document Python port of the logic arrays, read as JSON and checked against the script offline |
@@ -19,6 +19,10 @@ The approved references come in two source formats. Each has its own proven path
 | composition | `guide_document.py`: blocks → bind → engine chrome → bidi → stylesheet | `docpage_document.py`: blocks → DocPage chrome, with the source's own `dir` and `<bdi>` |
 | chrome | `engine_chrome.py` (port of the engine's `build()`) | `components.editorial_page` (the Directory's chrome; the DocPage chrome is the same design) |
 | bidi | compile-time port of the engine's `autoIsolate` (`bidi.py`) | none added: the source's `<bdi>` and `dir` are kept verbatim |
+
+**Engine-path source equivalence** (`engine_snapshot.py`, added with the Berea Brief): runs the approved engine
+page offline in the pinned Chromium and compares DOM, element and text-run geometry, styles and images with the
+native build. It is the primary gate for an engine document approved without a PDF.
 
 **Shared by both paths:**
 - `reference_assets.py` (pinned archive members);
@@ -44,21 +48,21 @@ and paginate rules. Its chrome (`components.editorial_page`) became the DocPage 
 
 ## Cross-document matrix
 
-| | Directory | STAR | Berea Guide | TGS | FLEX |
-|---|---|---|---|---|---|
-| source format | dc-runtime print HTML (read for facts only) | engine HTML | engine HTML + `data-field` | React `.dc.html` | React `.dc.html` (page-frame `div`s) |
-| page profile (approved) | A4 (816 × 1154 canvas, × 0.9725) | Letter | Letter | Letter | Letter |
-| chrome family | editorial page (DocPage design) | engine chrome | engine chrome | editorial page (DocPage) | editorial page (DocPage) |
-| migration path | data-driven template | template-engine | template-engine | React / dc-runtime | React / dc-runtime |
-| pages | 4 | 38 | 33 | 23 | 28 |
-| typed coverage | 100 % (47 structured entries) | 526 / 578 (91.0 %), tree | 524 / 587 (89.3 %), tree | 85 / 146 (58.2 %), top level | 114 / 190 (60.0 %), top level |
-| verbatim coverage | 0 | 52 | 63 | 61 | 76 |
-| bidi strategy | LTR, English only | compile-time `autoIsolate` (equals the engine's JS output) | compile-time `autoIsolate` (71 `<bdi>`) | source `dir` / `<bdi>` verbatim (118 `<bdi>`, 13 element RTL) | source `dir` / `<bdi>` verbatim (135 `<bdi>`, 0 element RTL) |
-| fonts (custom, no fallback) | DejaVu Sans 400 / 700 | Noto Naskh Arabic 29,209 + DejaVu Sans 9,183 glyphs | Noto Naskh Arabic 25,191 + DejaVu Sans 10,300 | Noto Naskh Arabic 30,170 + DejaVu Sans 5,108 | Noto Naskh Arabic 33,871 + DejaVu Sans 5,221 |
-| visual parity (72 / 150 / 300 dpi) | 0 px | 0 px, except p38 at 72 dpi (0.0078 % > 32; KNOWN_ISSUES #22) | 0 px | 0 px | ≤ 2 pages per dpi of glyph float noise, ≤ 0.001 % (0 at the 100 dpi gate; #31) |
-| text / fonts / images / paths | identical | identical | identical | identical | identical |
-| A4 status | approved format (reference) | 38 pp review build, no parity claimed | 33 pp review build, no parity claimed | 23 pp review build, no parity claimed | 28 pp review build, no parity claimed |
-| QA status (draft profile) | 0 issues | 0 / 0 (Letter / A4) | 0 / 0 | 0 / 0 | 0 / 0 |
+| | Directory | STAR | Berea Guide | TGS | FLEX | Berea Brief |
+|---|---|---|---|---|---|---|
+| source format | dc-runtime print HTML (read for facts only) | engine HTML | engine HTML + `data-field` | React `.dc.html` | React `.dc.html` (page-frame `div`s) | engine HTML + `data-field`, no `<style>`, unlabelled pages |
+| page profile (approved) | A4 (816 × 1154 canvas, × 0.9725) | Letter | Letter | Letter | Letter | Letter (approved HTML; no PDF) |
+| chrome family | editorial page (DocPage design) | engine chrome | engine chrome | editorial page (DocPage) | editorial page (DocPage) | engine chrome |
+| migration path | data-driven template | template-engine | template-engine | React / dc-runtime | React / dc-runtime | template-engine (+ opt-in card / stat / banner) |
+| pages | 4 | 38 | 33 | 23 | 28 | 27 |
+| typed coverage | 100 % (47 structured entries) | 526 / 578 (91.0 %), tree | 524 / 587 (89.3 %), tree | 85 / 146 (58.2 %), top level | 114 / 190 (60.0 %), top level | 300 / 353 (85.0 %), tree |
+| verbatim coverage | 0 | 52 | 63 | 61 | 76 | 53 |
+| bidi strategy | LTR, English only | compile-time `autoIsolate` (equals the engine's JS output) | compile-time `autoIsolate` (71 `<bdi>`) | source `dir` / `<bdi>` verbatim (118 `<bdi>`, 13 element RTL) | source `dir` / `<bdi>` verbatim (135 `<bdi>`, 0 element RTL) | compile-time `autoIsolate` (177 `<bdi>`, equal to the engine runtime) |
+| fonts (custom, no fallback) | DejaVu Sans 400 / 700 | Noto Naskh Arabic 29,209 + DejaVu Sans 9,183 glyphs | Noto Naskh Arabic 25,191 + DejaVu Sans 10,300 | Noto Naskh Arabic 30,170 + DejaVu Sans 5,108 | Noto Naskh Arabic 33,871 + DejaVu Sans 5,221 | Noto Naskh Arabic 26,951 + DejaVu Sans 5,746 |
+| visual parity (72 / 150 / 300 dpi) | 0 px | 0 px, except p38 at 72 dpi (0.0078 % > 32; KNOWN_ISSUES #22) | 0 px | 0 px | ≤ 2 pages per dpi of glyph float noise, ≤ 0.001 % (0 at the 100 dpi gate; #31) | not applicable (no PDF): engine-runtime DOM / geometry equivalent, 0.00 px on 3,226 elements |
+| text / fonts / images / paths | identical | identical | identical | identical | identical | text, styles, images equal to the engine runtime |
+| A4 status | approved format (reference) | 38 pp review build, no parity claimed | 33 pp review build, no parity claimed | 23 pp review build, no parity claimed | 28 pp review build, no parity claimed | 27 pp review build, no parity claimed |
+| QA status (draft profile) | 0 issues | 0 / 0 (Letter / A4) | 0 / 0 | 0 / 0 | 0 / 0 | 1 / 1: card density on p19 (17 class / 18 geometry) |
 
 - Typed coverage is not comparable across the two paths. The engine path counts every node of a block tree
   (containers included). The React path counts top-level blocks only, and a top-level one-off composition stays

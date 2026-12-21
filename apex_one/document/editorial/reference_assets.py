@@ -30,6 +30,9 @@ PINNED = {
         "4cad45923be413d9327d68c1d465770dcd697568f8a842d3e5793f57068f68f0",
     "documents/berea-2027/Berea College Fall 2027 Guide.html":
         "a04f5a2adbae92ec7ff31f2cbe1243a2b94116540887eec68139ea7568e76998",
+    # approved without a PDF: structural reference (the HTML is authoritative; no pixel parity is claimed)
+    "documents/berea-2027/Berea 2027 Brief.html":
+        "e021da128870e7c70133f0b235f7cb6e6826dd1d33d5c57b00d4c79b9b4292e3",
     # dc-runtime (React DocPage) sources: read statically by scripts/migrate_react_reference.py, never executed
     "TGS 2027-28 Spotlight.dc.html": "31e1a0ed4a3f4cef4dcad757b647f160915db7f3358e33e6aff4f53322219ef8",
     "FLEX Global 2027-28.dc.html": "0a166b02ae1f2a25209c80215bfff7af89c32b4e2666cce1d47f2a11b91468b6",

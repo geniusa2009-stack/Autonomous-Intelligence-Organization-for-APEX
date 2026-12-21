@@ -147,10 +147,20 @@ header, footer peaks with the robot dome, and page number. Only differences from
 
 ### 3.4 Berea 2027 Brief (`04-berea-brief`)
 
-- **Pages:** 27 (HTML).
-- **Page families:** the same spotlight flow, condensed: cover, quick facts, eligibility, application, test result, money, personal costs, deposit, work program, essay, essay pattern, example, financial recommendation, interview, admitted students, pattern, majors, campus life, visa, mistakes, personal deadline, action plan, final checklist, in the end, closing.
-- **Character:** card-dense. It uses `card` 81 times (`--navy` 19, `--muted` 16, `--roomy` 13, `--struck` 11), plus `stat` 17, `timeline` 10 steps, `compare` 12 and `route` 12.
-- **PDF vs HTML:** **no approved PDF.** The render is clean (27 pages, no overflow, no network). It stays a structural reference until a PDF is supplied.
+Verified from the pinned source on 2026-12-21; full audit in `BEREA_BRIEF_REPRODUCTION.md`.
+
+- **Source:** a template-engine document. It loads `apex-document.css` and `apex-document.js`; the manifest's
+  `plain-html` label is left unchanged.
+- **Pages:** 27 `section.page`: cover, 25 content, closing. Pages have no `data-label` and no `dir`: the engine adds
+  them.
+- **Bindings:** 9 `data-field`; no `runningHeader` (the header falls back to `programName`).
+- **Styles:** no document `<style>`; every class is in the engine stylesheet.
+- **Cards and components:** 81 `.card` (`--navy` 19, `--muted` 16, `--roomy` 13, `--struck` 11, `--silver` 2), plus
+  `stat` 17, `chip` 31, `compare` 12, `timeline` (10 steps), `process` (6), `route` 3, `mistake` 7.
+- **Blocks:** 203 top-level page-body blocks.
+- **Bidi:** 0 source `<bdi>`; runtime `autoIsolate` yields 177.
+- **PDF vs HTML:** **no approved PDF.** Reproduced structurally: equivalent to the engine runtime in DOM and geometry
+  (0.00 px). No pixel parity is claimed.
 
 ### 3.5 TGS 2027-28 Spotlight (`05-tgs-spotlight`)
 

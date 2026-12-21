@@ -188,6 +188,44 @@ white would flag approved designs. A future implementation needs all of the foll
 3. Owner acceptance that the profile has no contrast rule until the five requirements above exist.
 4. Wiring `evaluate` into the editorial release path (step 2 below), after 1–3.
 
+## Berea Brief round (2026-12-21): eleven outputs, and the 16-card limit fails on an approved design
+
+| output | issues | cards by class / by geometry (max) | gradients | radii | low contrast (> 20 chars) |
+|---|---|---|---|---|---|
+| nine earlier outputs (Directory, STAR, Berea, TGS, FLEX) | 0 each | unchanged (see the FLEX round) | — | — | 0 |
+| Berea Brief Letter | **1** (card density, p19) | 17 / 18 | 7 | 4 px, 50 % | 30 (0) |
+| Berea Brief A4 | **1** (card density, p19) | 17 / 18 | 7 | 4 px, 50 % | 30 (0) |
+
+**Density across the Brief (rule = max of the two counts):** min 1, median 8, max 18. Pages at or near the limit:
+11 (16), 18 (15), 14 (14). Over the limit: page 19 (17 by class, 18 by geometry).
+
+**Classification of page 19 (MAJORS):**
+- 15 one-line `.card` tiles in a 3-column grid: one tag list. Counted one by one, it measures list length, not
+  clutter.
+- A banner and a keep-in-mind: genuine callouts.
+- A section bar: a heading, counted by the geometry heuristic because of its navy fill. Section bars, chips and
+  route stops are also counted on pages 11 and 18.
+
+**Conclusion: the 16-card limit is not general.** The class-based count alone (17) breaks it on an approved design,
+and the geometry count also includes headings and tags.
+- The limit is **not raised** and the profile stays draft. The approved Brief is reported with one issue, recorded
+  as a known false positive of the rule.
+- **What a general rule would need:**
+  - count a grid of homogeneous tiles as one structure;
+  - exclude headings (section bars) and inline tags (chips);
+  - measure visual density (boxed area or box count per content area) rather than the raw element count.
+  - Design it only with the engine component demo's evidence as well.
+
+**Other stress checks:**
+- **Small labels:** 8 px is the page number and 9.5 px the running-header brand (engine chrome, also in STAR /
+  Berea). No running text is below 14 px on Letter or A4.
+- **Gradients:** 7, all engine tokens.
+- **Spacing and radii:** 4 px and 50 % only; no shadows.
+- **Contrast candidates:** 30 short elements below 3:1, none longer than 20 characters.
+
+**Activation:** further away, not closer. A rule now fails an approved design. Card density needs a redesign, and the
+engine component demo is still unevaluated. The verdict stays KEEP DRAFT.
+
 ## To activate (owner decision)
 1. Approve these rules and thresholds.
 2. Wire `evaluate` into the editorial render path's release candidate, as a blocker for critical issues.

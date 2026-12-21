@@ -120,7 +120,7 @@ the screen render has none.
 
 ## 17. Berea 2027 Brief has no approved PDF
 **Status:** open (owner input). It is a structural reference only until `references/04-berea-brief/reference.pdf`
-exists.
+exists. Since 2026-12-21 it is reproduced structurally (`BEREA_BRIEF_REPRODUCTION.md`).
 
 ## 18. Legacy brand QA rejects every approved reference
 **Evidence:** `config/apex_brand.yaml` forbids gradients (critical) and more than 2 card-like boxes per page. The
@@ -211,9 +211,33 @@ TGS copies live inside the cover composition (`EDITORIAL_ARCHITECTURE.md`). Revi
 at top level with identical declarations.
 
 ## 35. The editorial QA profile has not been run on two approved references
-**Evidence:** `07-template-engine` (component demo, approved PDF) and `04-berea-brief` (approved, no PDF) have no
-reproduction yet, so the draft profile has never evaluated them.
-**Status:** open. This blocks activating the profile (verdict KEEP DRAFT).
+**Evidence:** `07-template-engine` (component demo, approved PDF) has no reproduction yet, so the draft profile has
+never evaluated it. `04-berea-brief` was evaluated on 2026-12-21 (Letter and A4; see #36).
+**Status:** half cleared. The component demo still blocks activating the profile (verdict KEEP DRAFT).
+
+## 36. The 16-card limit fails on an approved design (Berea Brief page 19)
+**Evidence:** the approved Brief page 19 (MAJORS) counts 17 by class and 18 by geometry. That is 15 one-line major
+tiles in one 3-column grid, a banner, a keep-in-mind, and a section bar that the geometry count includes. The draft
+profile reports `editorial.card_density` on that page, on Letter and A4 (`EDITORIAL_QA_PROFILE.md`).
+**Status:** open (rule redesign + owner decision). The threshold was NOT raised. The rule is not general: it counts
+list items and headings as cards.
+
+## 37. The geometry card count includes headings, chips and route stops
+**Evidence:** Brief pages 11, 18 and 19: navy section bars, 32 px chips and route stops are counted as card-like
+boxes (pages 11: 8 by class / 16 by geometry; 18: 9 / 15).
+**Status:** open. It is part of the #36 redesign: exclude headings and inline tags, and count a homogeneous tile
+grid as one structure.
+
+## 38. Berea Brief: no pixel baseline, 53 verbatim blocks, no approved A4
+**Evidence:** there is no approved PDF (#17/#27), so the Brief is gated by engine-runtime DOM and geometry
+equivalence (27/27 pages, 0.00 px), not pixels. 300 of 353 blocks are typed (85.0 %). The 53 verbatim blocks are
+the keep-in-mind variants and the one-off compositions. The A4 build (27 pages) has no reference.
+**Status:** open (owner input: a PDF export; human review of A4).
+
+## 39. The HTML reference-mode marker was missed in template-engine output (fixed)
+**Evidence:** `modes.html_mode()` matched only `name` before `content`. BeautifulSoup writes `content` first, so
+STAR, Berea Guide and Brief HTML were not detected. The PDF stamp and `render_mode.json` still blocked release.
+**Status:** fixed 2026-12-21: detection is independent of attribute order, with a test. No output changes.
 
 ## Owner-listed categories — what is known
 

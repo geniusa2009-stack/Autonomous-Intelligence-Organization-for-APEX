@@ -36,6 +36,12 @@ DOCUMENTS = {
                           "family": "skills-guide", "reference": "references/02-star-guide/"},
     "berea_guide": {"member": "documents/berea-2027/Berea College Fall 2027 Guide.html", "id": "berea-fall-2027-guide",
                     "family": "opportunity-spotlight", "reference": "references/03-berea-guide/"},
+    # approved without a PDF (references/04-berea-brief/NO_PDF.md): the HTML is the authority; structural reproduction
+    # `components`: engine components typed for this document only. Applying them to STAR / Berea Guide would retype
+    # 1 and 3 of their committed blocks (equivalent output, different content files), so they stay opt-in.
+    "berea_brief": {"member": "documents/berea-2027/Berea 2027 Brief.html", "id": "berea-2027-brief",
+                    "family": "opportunity-spotlight", "reference": "references/04-berea-brief/",
+                    "components": ("card", "stat", "banner")},
 }
 
 
@@ -387,13 +393,53 @@ def rec_closing_panel(el):
         return {"type": "closing_panel", "blocks": [to_block(k) for k in kids(el)], "layout": lay(root=el.get("style"))}
 
 
+def rec_card(el):
+    c = cls(el)
+    if el.name != "div" or not c or c[0] != "card" or "card" in c[1:]:
+        return None
+    k = kids(el)
+    if k and _no_loose_text(el) and not all(x.name in INLINE for x in k):
+        return {"type": "card", "classes": c[1:] or None, "blocks": [to_block(x) for x in k],
+                "layout": lay(root=el.get("style"))}
+    return {"type": "card", "classes": c[1:] or None, "html": inner(el), "layout": lay(root=el.get("style"))}
+
+
+def rec_stat(el):
+    c = cls(el)
+    if el.name != "div" or not c or c[0] != "stat":
+        return None
+    v, lab = kids(el)
+    if cls(v) != ["stat__value"] or not cls(lab) or cls(lab)[0] != "stat__label":
+        return None
+    return {"type": "stat", "classes": c[1:] or None, "value": inner(v), "label": inner(lab),
+            "label_classes": cls(lab)[1:] or None, "layout": lay(root=el.get("style"), value=v.get("style"),
+                                                                 label=lab.get("style"))}
+
+
+def rec_banner(el):
+    c = cls(el)
+    k = kids(el)
+    if el.name != "div" or not c or c[0] != "banner" or not k or not _no_loose_text(el) \
+            or not all(x.name == "span" for x in k):
+        return None
+    return {"type": "banner", "classes": c[1:] or None,
+            "items": [{"html": inner(x), **({"classes": cls(x)} if cls(x) else {}),
+                       **({"style": x["style"]} if x.get("style") else {})} for x in k],
+            "layout": lay(root=el.get("style"))}
+
+
 RECOGNIZERS = [rec_comparison, rec_facts, rec_mistakes, rec_route, rec_closing_panel, rec_star_tile, rec_rule, rec_question_row, rec_sequence, rec_chapter_kicker, rec_kicker, rec_title, rec_section_bar, rec_chips, rec_question_rows, rec_checklist,
                rec_example, rec_keep_in_mind, rec_apex_take, rec_comparison_strip, rec_worksheet, rec_story_bank,
                rec_important, rec_panel, rec_text, rec_container]
 
 
+# Opt-in engine components (DOCUMENTS[name]["components"]), tried before the shared recognizers.
+OPT_IN = {"card": rec_card, "stat": rec_stat, "banner": rec_banner}
+_active: list = RECOGNIZERS          # set per document by migrate()
+
+
 def to_block(el: Tag) -> dict:
-    for rec in RECOGNIZERS:
+    for rec in _active:
         try:
             b = rec(el)
         except (ValueError, TypeError, AttributeError, KeyError):
@@ -427,15 +473,20 @@ def write_engine_css() -> None:
 
 
 def migrate(name: str) -> dict:
+    global _active
     spec = DOCUMENTS[name]
+    _active = [OPT_IN[c] for c in spec.get("components", ())] + RECOGNIZERS
     member = spec["member"]
     src = ra.read_member(member).decode("utf-8")
     soup = BeautifulSoup(src, "html.parser")
     write_engine_css()
-    stylesheet = f"{name}.css"
-    (PKG / "styles" / stylesheet).write_text(
-        f"/* {spec['family']} document styles: verbatim from the approved reference\n"
-        f"   ({member}, sha256 {ra.PINNED[member]}). */" + soup.find("style").string, encoding="utf-8")
+    # A document's own <style> block is optional (the Berea Brief has none: it uses the engine stylesheet only).
+    style = soup.find("style")
+    stylesheet = f"{name}.css" if style is not None else None
+    if style is not None:
+        (PKG / "styles" / stylesheet).write_text(
+            f"/* {spec['family']} document styles: verbatim from the approved reference\n"
+            f"   ({member}, sha256 {ra.PINNED[member]}). */" + style.string, encoding="utf-8")
 
     cfg = engine_config(soup.find("script", src=False).string)
     # structured binding data for data-field elements; the markup keeps its empty bound elements (bound at compile)
@@ -456,7 +507,9 @@ def migrate(name: str) -> dict:
                 continue
             if isinstance(el, Tag):
                 blocks.append(to_block(el))
-        page = {"label": sec.get("data-label"), "variant": variant, "blocks": blocks}
+        # data-label is optional: without one the engine (and engine_chrome) labels the page "Page N" at build time
+        page = {"label": sec["data-label"]} if sec.get("data-label") else {}
+        page.update({"variant": variant, "blocks": blocks})
         for attr in ("dir", "data-signature", "data-watermark"):
             if sec.get(attr):
                 page[attr.replace("data-", "")] = sec[attr]

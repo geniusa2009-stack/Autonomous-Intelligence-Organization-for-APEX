@@ -75,10 +75,14 @@ def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PagePro
         body = "".join(render_block(b) for b in p["blocks"])
         extra = "".join(f' {attr}="{escape(p[key])}"' for key, attr in (("dir", "dir"), ("signature", "data-signature"),
                                                                        ("watermark", "data-watermark")) if p.get(key))
-        sections.append(f'<section class="page {p["variant"]}" data-label="{escape(p["label"])}"{extra}>'
+        # an unlabelled source page stays unlabelled here; the chrome then labels it "Page N", as the engine does
+        label = f' data-label="{escape(p["label"])}"' if p.get("label") else ""
+        sections.append(f'<section class="page {p["variant"]}"{label}{extra}>'
                         f'<div class="page-body" data-ed-body>{body}</div></section>')
+    # the document's own stylesheet is optional (null when the source uses the engine stylesheet only)
+    own_css = (STYLES_DIR / meta["stylesheet"]).read_text(encoding="utf-8") if meta.get("stylesheet") else ""
     css = (guide_font_faces() + "\n" + (STYLES_DIR / "engine.css").read_text(encoding="utf-8") + "\n" +
-           (STYLES_DIR / meta["stylesheet"]).read_text(encoding="utf-8") + profile_css(profile))
+           own_css + profile_css(profile))
     html = (f'<!DOCTYPE html><html lang="{escape(meta.get("lang", "ar"))}"><head><meta charset="utf-8">'
             f'{html_marker(mode)}<meta name="apex-page-profile" content="{profile.id}">'
             f'<meta name="apex-scaling" content="zoom"><title>{escape(meta["title"])}</title>'

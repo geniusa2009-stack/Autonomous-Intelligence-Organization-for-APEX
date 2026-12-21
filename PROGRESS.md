@@ -225,3 +225,21 @@ Test status: `.venv/bin/python -m pytest` → 395 passed, 4 failed, 1 skipped of
 | QA activation | KEEP DRAFT | two approved references not yet evaluated (KNOWN_ISSUES #35) |
 
 Test status: editorial tests only (`tests/test_editorial*.py`): 147 passed, 0 failed (the new architecture test file then 4 passed). The full suite was not re-run this session; the last full result stays the FLEX-phase record in CURRENT_STATE.json.
+
+## Session 13: Berea 2027 Brief, structural reproduction and QA stress test (2026-12-21)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Source audit (verified from the pinned source) | DONE | REFERENCE_AUDIT.md §3.4; BEREA_BRIEF_REPRODUCTION.md |
+| Template-engine path reused, extended narrowly | DONE | optional stylesheet and label; opt-in card/stat/banner; STAR and Berea YAML re-migrate byte-identical |
+| Brief Letter reproduction (27 pages) | VERIFIED (structural) | engine-runtime equivalence: DOM 27/27, 3,226 elements and 1,030 text runs at 0.00 px, styles and images equal; no pixel parity claimed (no PDF) |
+| data-field bindings | VERIFIED | 9 bindings, exact values and positions; missing / unknown / empty / out-of-range fail |
+| Typed coverage | 300 / 353 (85.0 %) | 53 verbatim |
+| Fonts, bidi, network | VERIFIED | 2 custom faces, no fallback; 177 `<bdi>` equal to the engine; 0 requests |
+| Card density | MEASURED: 16 fails | p19: 17 by class, 18 by geometry (KNOWN_ISSUES #36, #37); limit not raised |
+| Brief A4 | DONE (human review pending) | 27 pages, no overflow, chrome intact, no running text < 14 px |
+| QA profile on 11 outputs | KEEP DRAFT | 0 issues on the 9 earlier outputs; 1 on Brief Letter and A4 (p19) |
+| Reference-mode marker | FIXED | `html_mode` independent of attribute order (KNOWN_ISSUES #39) |
+| Regressions | VERIFIED | 8 recompiled HTML builds byte-identical; legacy A4 hashes equal |
+
+Test status: editorial tests (`tests/test_editorial*.py`): 171 passed, 0 failed. Full suite `.venv/bin/python -m pytest` → 425 passed, 4 failed, 1 skipped of 430 collected (inside the Claude Code sandbox; the same 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).

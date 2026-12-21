@@ -15,7 +15,10 @@ from pathlib import Path
 
 MODE_META = "apex-render-mode"
 PDF_KEYWORD_PREFIX = "apex-render-mode="
-_META_RE = re.compile(r'<meta\s+name="apex-render-mode"\s+content="([a-z]+)"', re.I)
+# any attribute order: HTML that passed through BeautifulSoup (the template-engine path) is written with `content`
+# before `name`; the earlier name-first pattern missed it (found 2026-12-21, Berea Brief phase)
+_META_TAG = re.compile(r"<meta\b[^>]*>", re.I)
+_ATTR = re.compile(r'([a-z-]+)\s*=\s*"([^"]*)"', re.I)
 
 
 class RenderMode(str, Enum):
@@ -32,8 +35,11 @@ def html_marker(mode: RenderMode) -> str:
 
 
 def html_mode(html_text: str) -> str | None:
-    m = _META_RE.search(html_text)
-    return m.group(1).lower() if m else None
+    for tag in _META_TAG.findall(html_text):
+        attrs = {k.lower(): v for k, v in _ATTR.findall(tag)}
+        if attrs.get("name", "").lower() == MODE_META and attrs.get("content"):
+            return attrs["content"].lower()
+    return None
 
 
 def pdf_mode(pdf_path: Path) -> str | None:

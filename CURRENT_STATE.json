@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "395 passed, 4 failed, 1 skipped of 400 collected (local macOS session 2026-12-21, FLEX phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox). Failures: 3 server-reliability tests blocked by the sandbox environment (os.killpg PermissionError, the fake server disconnecting after it, and /proc/meminfo absent on macOS; KNOWN_ISSUES #12) and the test-count consistency check (this record is not 400 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
+  "last_test_result": "425 passed, 4 failed, 1 skipped of 430 collected (local macOS session 2026-12-21, Berea Brief phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox). Failures: 3 server-reliability tests blocked by the sandbox environment (os.killpg PermissionError, the fake server disconnecting after it, and /proc/meminfo absent on macOS; KNOWN_ISSUES #12) and the test-count consistency check (this record is not 430 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,

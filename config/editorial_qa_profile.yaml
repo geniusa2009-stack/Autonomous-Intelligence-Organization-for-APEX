@@ -38,6 +38,10 @@ rules:
              Added 2026-12-21: TGS and FLEX are inline-styled with no classes, so the class count was 0 there.
              Approved maxima by geometry: STAR 10, Berea 8, TGS 15, FLEX 16 (page 19, at the limit). The
              threshold was not changed for FLEX."
+    generality: "NOT GENERAL (2026-12-21): the approved Berea 2027 Brief page 19 counts 17 by class and 18 by
+                 geometry (15 one-line major tiles in one grid, a banner, a keep-in-mind, and a section bar that the
+                 geometry count includes). The threshold was not raised; the rule needs a redesign (count a tile grid
+                 as one structure, exclude headings and chips) before the profile can be activated."
   page_integrity:
     severity: critical
     rule: "one footer and one robot per page, inside the page; no overflow beyond the page body except into

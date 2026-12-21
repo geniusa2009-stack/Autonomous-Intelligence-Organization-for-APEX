@@ -406,6 +406,19 @@ approved outputs; the threshold of 16 is unchanged, and FLEX page 19 sits at it.
 geometry counts. The limit is not raised for headroom. Contrast stays a candidate rule with five documented
 requirements. **Current status:** draft and inactive; the activation verdict is KEEP DRAFT (`EDITORIAL_QA_PROFILE.md`).
 
+## Berea 2027 Brief: structural reproduction (2026-12-21)
+
+- **Authority:** without an approved PDF, the approved HTML run by its own engine is the authority. The gate is
+  engine-runtime DOM and geometry equivalence in the same Chromium (`engine_snapshot.py`). No pixel parity is
+  claimed and no pixel baseline is written.
+- **Same template-engine path, extended narrowly:**
+  - an optional document stylesheet;
+  - optional page labels;
+  - `card` / `stat` / `banner` components, opt-in per document so STAR and the Berea Guide do not change.
+  - No third migration architecture.
+- **The 16-card limit:** it is not raised. The approved Brief page 19 breaks it (17 by class, 18 by geometry), so
+  the rule is recorded as not general and the profile stays KEEP DRAFT until it is redesigned.
+
 ---
 
 ## Owner proposals: status after the local session
