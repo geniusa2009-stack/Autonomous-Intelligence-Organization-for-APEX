@@ -20,6 +20,8 @@ from apex_one.document.editorial.engine_chrome import EngineChromeConfig, apply_
 from apex_one.document.editorial.fields import bind_fields
 from apex_one.document.editorial.guide_blocks import render_block
 from apex_one.document.editorial.modes import RenderMode, html_marker
+from apex_one.document.editorial.pdf_safe import pdf_safe_silver
+from apex_one.document.editorial.text_layout import text_layout_for
 from apex_one.document.editorial.tokens import EditorialTokens
 from apex_one.document.page_profiles import PageProfile
 
@@ -28,7 +30,6 @@ CONTENT_DIR = PKG / "content"
 STYLES_DIR = PKG / "styles"
 PAGE_VARIANTS = ("cover-page", "content-page", "full-visual-page")
 # The approved design project every reference reproduction was migrated from (content YAML `source.archive`).
-APPROVED_ARCHIVE = "references/00-claude-design-project/project.zip"
 # Reference typography for template-engine guides: the engine's own family names, loaded from the pinned files.
 GUIDE_FONT_FACES = (("DejaVu Sans", "400", "latin-400"), ("DejaVu Sans", "700", "latin-700"),
                     ("Noto Naskh Arabic", "400 700", "arabic"))
@@ -69,15 +70,6 @@ def profile_css(profile: PageProfile) -> str:
             f"@page{{size:{profile.css_page_size};margin:0}}\n@media print{{@page{{size:{profile.css_page_size};margin:0}}}}\n")
 
 
-def text_layout_for(doc: dict[str, Any]) -> TextLayout:
-    """APPROVED_ENGINE only for a reproduction of an approved reference: content migrated verbatim from the approved
-    design project, which records the archive, the approved source's sha256 and its reference folder. Every other
-    document (real opportunities, new templates) compiles in the COHERENT text layout (bidi.py)."""
-    src = doc.get("source") or {}
-    approved = src.get("archive") == APPROVED_ARCHIVE and src.get("sha256") and src.get("reference")
-    return TextLayout.APPROVED_ENGINE if approved else TextLayout.COHERENT
-
-
 def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PageProfile, *, mode: RenderMode,
                   logo_src: str, text_layout: TextLayout | None = None) -> str:
     meta = doc["document"]
@@ -106,7 +98,8 @@ def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PagePro
     apply_engine_chrome(soup, cfg, tokens, ra.robot_svg if mode == RenderMode.REFERENCE else _no_robot)
     rows = row_container_selectors(css) if layout == TextLayout.COHERENT else ()
     html, _ = isolate_rtl_bodies(str(soup), layout=layout, row_selectors=rows)
-    return html
+    # gradient-filled text prints as boxes in Apple's PDFKit: new documents use solid silver (pdf_safe.py)
+    return pdf_safe_silver(html) if layout == TextLayout.COHERENT else html
 
 
 def _no_robot(uid: str) -> str:

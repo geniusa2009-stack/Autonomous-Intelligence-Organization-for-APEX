@@ -33,7 +33,6 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from enum import Enum
 from functools import lru_cache
 from html import escape
 
@@ -41,6 +40,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from soupsieve import SelectorSyntaxError
 
 from apex_one.document.editorial.semantic_tokens import token_source
+from apex_one.document.editorial.text_layout import TextLayout
 
 
 @lru_cache(maxsize=1)
@@ -78,12 +78,6 @@ SEMANTIC_TOKEN = re.compile(token_source(latin=_L, currency=_SC))
 TRAILING = re.compile(r"[.,:]+$")
 SKIP_TAGS = {"bdi", "code", "script", "style", "svg"}
 SKIP_CLASSES = {"ltr", "inline-en", "money", "date", "number", "latin"}
-
-
-class TextLayout(str, Enum):
-    """How mixed-script text inside flex / grid rows is compiled (module docstring)."""
-    APPROVED_ENGINE = "approved-engine"   # the approved engine's output, exactly: reproductions of approved references
-    COHERENT = "coherent"                 # one inline-text item per row: every other document (the default)
 
 
 def _skipped(node: Tag | None) -> bool:

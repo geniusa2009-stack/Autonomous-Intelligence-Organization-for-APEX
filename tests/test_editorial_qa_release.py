@@ -129,7 +129,8 @@ def test_committed_reference_candidate_is_the_approved_reproduction(tmp_path):
     build_candidate(CONTENT / "engine_demo.yaml", tmp_path)
     assert R.sha256_file(tmp_path / "final.html") == DEMO_HTML_SHA
     assert json.loads((tmp_path / R.CANDIDATE_NAME).read_text(encoding="utf-8"))["text_layout"] == "approved-engine"
-    assert [(f["page"], f["measured"]["signal"], f["measured"]["text"]) for f in _report(tmp_path)["findings"]] == [
+    assert [(f["page"], f["measured"]["signal"], f["measured"]["text"]) for f in _report(tmp_path)["findings"]
+            if f["rule"] == "text_integrity"] == [
         ("page-02", "token_order", "15px")]
 
 
@@ -138,8 +139,10 @@ def test_docpage_candidate_runs_the_same_flow(tmp_path):
     rep = _report(tmp_path)
     assert rep["candidate"]["family"] == "docpage" and rep["candidate"]["page_count"] == 23
     # the approved TGS source has split rows and reversed values of its own; text_integrity reports exactly those
-    assert {f["rule"] for f in rep["findings"]} == {"text_integrity"}
-    assert rep["summary"]["counts"] == {"critical": 0, "major": 11, "minor": 4, "informational": 0}
+    # renderer_compatibility: the approved gradient text in Apple PDFKit (macOS only), a known finding of the source
+    assert {f["rule"] for f in rep["findings"]} - {"renderer_compatibility"} == {"text_integrity"}
+    own = [f["severity"] for f in rep["findings"] if f["rule"] == "text_integrity"]
+    assert (own.count("major"), own.count("minor"), len(own)) == (11, 4, 15)
     assert dec["editorial_qa"]["evidence"] == "VALID" and dec["editorial_qa"]["blocking"] is False
 
 
@@ -203,7 +206,7 @@ def test_report_from_one_candidate_is_not_evidence_for_another(clean, critical, 
     shutil.copy(clean[0] / R.REPORT_NAME, d / R.REPORT_NAME)        # the clean PASS report on the critical bytes
     ev = R.verify_evidence(d)
     assert ev["status"] == "STALE" and {r.split(" ")[0] for r in ev["reasons"]} == {"content.yaml", "final.html",
-                                                                                   "final.pdf"}
+                                                                                   "final.pdf", f"qa/{R.COMPAT_NAME}"}
 
 
 def test_malformed_report_is_stale_not_a_crash(clean, tmp_path):
@@ -312,17 +315,22 @@ def test_release_check_cli_reports_the_candidate_separately(clean):
 
 def test_report_json_schema(clean):
     rep = _report(clean[0])
-    assert rep["schema"] == R.SCHEMA and rep["schema_version"] == 1
+    assert rep["schema"] == R.SCHEMA and rep["schema_version"] == 2
     assert set(rep) == {"schema", "schema_version", "qa", "candidate", "renderer", "measurements", "findings",
-                        "summary", "disposition", "binding"}
+                        "summary", "disposition", "binding", "renderer_compatibility"}
     assert set(rep["qa"]["profile"]) == {"path", "sha256", "schema_version", "status"}
     assert len(rep["qa"]["profile"]["sha256"]) == 64 and rep["qa"]["mode"] in {m.value for m in R.QAMode}
     assert set(rep["candidate"]) == {"document_id", "family", "revision", "render_mode", "page_profile", "page_count",
                                      "content_sha256", "compiled_html_sha256", "pdf_sha256"}
     assert rep["candidate"]["page_profile"] == "LETTER" and rep["candidate"]["page_count"] == 10
     assert rep["renderer"]["chromium_revision"].isdigit() and "/" not in json.dumps(rep["renderer"])
-    assert [r["rule"] for r in rep["qa"]["rules_evaluated"]] == list(R.EVALUATED_RULES)
-    assert all({"rule", "severity", "threshold"} == set(r) for r in rep["qa"]["rules_evaluated"])
+    pdfkit = rep["renderer_compatibility"]["pdfkit_checked"]                       # Apple PDFKit exists on macOS only
+    rules = {r["rule"]: r for r in rep["qa"]["rules_evaluated"]}
+    assert list(rules) == [r for r in R.EVALUATED_RULES if pdfkit or r != "renderer_compatibility"]
+    assert pdfkit or "renderer_compatibility" in rep["qa"]["rules_not_evaluated"]
+    if pdfkit:
+        assert rules["renderer_compatibility"].pop("operating_mode") == "REPORT_ONLY"
+    assert all({"rule", "severity", "threshold"} == set(r) for r in rules.values())
     m = rep["measurements"]
     assert set(m) == {"page_count", "pages", "semantic_density_max", "fonts_observed", "fonts_allowed", "geometry",
                       "network", "text_integrity"}
@@ -397,6 +405,8 @@ def test_profile_rules_are_unchanged_by_the_integration():
     assert r.pop("text_integrity")["signals"] == {
         "word_order": "critical", "run_order": "critical", "token_order": "major", "detached_punctuation": "major", "bracket_pair": "major",
         "split_row": {"columns": "major", "single_line": "minor"}}
+    # added 2026-12-22: the finished PDF in other PDF engines; never blocking, whatever the profile's mode
+    assert r.pop("renderer_compatibility")["operating_mode"] == "REPORT_ONLY"
     assert {k: v["severity"] for k, v in r.items()} == {
         "colors": "critical", "gradients": "critical", "corner_radius": "major", "box_shadow": "major",
         "body_text": "critical", "card_density": "minor", "page_integrity": "critical", "raster": "critical"}

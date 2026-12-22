@@ -22,6 +22,8 @@ from apex_one.document.editorial import reference_assets as ra
 from apex_one.document.editorial.components import PageAssets, editorial_css, editorial_page
 from apex_one.document.editorial.docpage_blocks import render_block
 from apex_one.document.editorial.modes import RenderMode, html_marker
+from apex_one.document.editorial.pdf_safe import pdf_safe_silver
+from apex_one.document.editorial.text_layout import TextLayout, text_layout_for
 from apex_one.document.editorial.tokens import EditorialTokens
 from apex_one.document.page_profiles import PageProfile
 
@@ -91,7 +93,7 @@ def docpage_css(tokens: EditorialTokens, profile: PageProfile, font_faces: str) 
 
 
 def compose_docpage(doc: dict[str, Any], tokens: EditorialTokens, profile: PageProfile, assets: PageAssets, *,
-                    mode: RenderMode, font_faces: str | None = None) -> str:
+                    mode: RenderMode, font_faces: str | None = None, text_layout: TextLayout | None = None) -> str:
     meta = doc["document"]
     total = len(doc["pages"])
     sections = []
@@ -104,7 +106,9 @@ def compose_docpage(doc: dict[str, Any], tokens: EditorialTokens, profile: PageP
                                        signature=p.get("signature", meta.get("signature", "dome"))))
     css = docpage_css(tokens, profile, font_faces if font_faces is not None else docpage_font_faces())
     lang = f' lang="{escape(meta["lang"])}"' if meta.get("lang") else ""   # the approved TGS source sets none
-    return (f'<!DOCTYPE html><html{lang}><head><meta charset="utf-8">{html_marker(mode)}'
+    html = (f'<!DOCTYPE html><html{lang}><head><meta charset="utf-8">{html_marker(mode)}'
             f'<meta name="apex-page-profile" content="{profile.id}"><meta name="apex-scaling" content="zoom">'
             f'<title>{escape(meta["title"])}</title><style>{css}</style></head>'
             f'<body>{"".join(sections)}</body></html>')
+    # DocPage content isolates its own runs, so COHERENT changes only the silver text here (pdf_safe.py)
+    return pdf_safe_silver(html) if (text_layout or text_layout_for(doc)) == TextLayout.COHERENT else html

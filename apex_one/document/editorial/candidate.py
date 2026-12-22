@@ -24,8 +24,8 @@ from typing import Any
 
 import yaml
 
-from apex_one.document.editorial.bidi import TextLayout
 from apex_one.document.editorial.modes import ProductionBrandUnavailable, RenderMode, render_mode_problems
+from apex_one.document.editorial.text_layout import TextLayout
 from apex_one.document.page_profiles import get_profile
 from apex_one.qa.editorial import report as R
 
@@ -95,7 +95,8 @@ def candidate_text_layout(raw: bytes, doc: dict[str, Any]) -> TextLayout:
     """COHERENT for every new document. Only the committed content of an approved reference, byte for byte, keeps the
     approved engine's layout: a new document started from a copy of one still carries its `source` block, so the
     block alone proves nothing here."""
-    from apex_one.document.editorial.guide_document import CONTENT_DIR, text_layout_for
+    from apex_one.document.editorial.guide_document import CONTENT_DIR
+    from apex_one.document.editorial.text_layout import text_layout_for
 
     committed = any(raw == p.read_bytes() for p in CONTENT_DIR.glob("*.yaml"))
     return text_layout_for(doc) if committed else TextLayout.COHERENT
@@ -109,6 +110,7 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     is recorded in candidate.json and the decision is BLOCKED. REPORT_ONLY QA findings never stop it."""
     from apex_one.document.editorial.fields import FieldBindingError, validate_fields
     from apex_one.document.editorial.render import build_docpage_html, build_guide_html, render_html_to_pdf
+    from apex_one.qa.editorial.renderer_compat import build_compat_report
 
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in (R.REPORT_NAME, R.SUMMARY_NAME, "final.html", "final.pdf", "release_check.json"):
@@ -143,11 +145,13 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     else:
         done["field_binding"] = "not applicable (DocPage content has no data-fields)"
     try:
+        layout = candidate_text_layout(raw, doc)
+        cand["silver_text"] = "solid (PDF-safe)" if layout == TextLayout.COHERENT else "approved gradient"
         if family == "docpage":
-            html_tmp = build_docpage_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc)
+            html_tmp = build_docpage_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc,
+                                          text_layout=layout)
             cand["text_layout"] = "not applicable (DocPage content isolates its own runs)"
         else:
-            layout = candidate_text_layout(raw, doc)
             html_tmp = build_guide_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc,
                                         text_layout=layout)
             cand["text_layout"] = layout.value
@@ -169,6 +173,7 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     cand["page_count"] = len(res.style_audit)
     done["render"] = "ok"
     (out_dir / "qa").mkdir(exist_ok=True)
+    (out_dir / "qa" / R.COMPAT_NAME).unlink(missing_ok=True)
     _write_json(out_dir / "qa" / "geometry.json", res.geometry)
     _write_json(out_dir / "qa" / "style_audit.json", res.style_audit)
     _write_json(out_dir / "qa" / "rendered_fonts.json", res.rendered_fonts)
@@ -181,10 +186,13 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
                                          "page_count", "content_sha256", "compiled_html_sha256", "pdf_sha256")}
         renderer = {"engine": "chromium", "chromium_revision": R.chromium_revision(),
                     "playwright": pkg_version("playwright"), "python": platform.python_version(), "method": "zoom"}
+        # the finished PDF in other PDF engines (PDFKit, MuPDF) against Chromium's own picture of the same HTML
+        compat = build_compat_report(html, out_dir / "final.pdf", profile.viewport_px)
+        _write_json(out_dir / "qa" / R.COMPAT_NAME, compat)
         rep = R.build_report(mode=mode, profile=prof, profile_sha256=prof_sha, candidate=identity,
                              style_audit=res.style_audit, geometry=res.geometry, rendered_fonts=res.rendered_fonts,
                              allowed_fonts=_allowed_fonts(family), blocked_requests=res.blocked_requests,
-                             renderer=renderer, text_integrity=res.text_integrity)
+                             renderer=renderer, text_integrity=res.text_integrity, renderer_compatibility=compat)
         R.write_report(rep, out_dir)
         cand["qa_report_sha256"] = R.sha256_file(out_dir / R.REPORT_NAME)
         done["editorial_qa"] = f"{rep['summary']['result']} ({rep['disposition']['release_effect']})"

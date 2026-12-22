@@ -43,7 +43,8 @@ def _hexes(css_value: str) -> list[str]:
 
 def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
              allowed_fonts: set[str], *, profile: dict[str, Any] | None = None,
-             text_integrity: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+             text_integrity: list[dict[str, Any]] | None = None,
+             renderer_compatibility: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """Every rule violation as a structured finding: rule, check, severity, page, measured value, threshold and the
     message. `evaluate()` is the same list as QAIssue objects (unchanged messages). `text_integrity` (the renderer's
     text_integrity.js audit) is evaluated when given; without it the rule is not evaluated (and the report says so)."""
@@ -110,6 +111,24 @@ def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
             f"fallback/undeclared fonts {foreign}")
     if text_integrity is not None and "text_integrity" in rules:
         out.extend(text_integrity_findings(text_integrity, rules["text_integrity"]))
+    if renderer_compatibility is not None and "renderer_compatibility" in rules:
+        out.extend(renderer_compat_findings(renderer_compatibility, rules["renderer_compatibility"]))
+    return out
+
+
+def renderer_compat_findings(report: dict[str, Any], rule: dict[str, Any]) -> list[dict[str, Any]]:
+    """`renderer_compatibility` findings: one per defect (seen in one or several PDF engines), its severity from the
+    rule's per-signal table."""
+    from apex_one.qa.editorial.renderer_compat import merged_findings
+
+    out = []
+    for f in merged_findings(report):
+        where = f"{f['text']!r}" if f.get("text") else f"region {f['box']}" if f["box"] else f.get("detail", "")
+        out.append({"rule": "renderer_compatibility", "check": f"editorial.renderer_compatibility.{f['kind']}",
+                    "severity": rule["signals"][f["kind"]], "page": f"page-{f['page']:02d}" if f["page"] else None,
+                    "measured": {k: v for k, v in f.items() if k not in ("page", "severity")},
+                    "threshold": rule["thresholds"][f["kind"]],
+                    "message": f"{f['kind'].replace('_', ' ')} in {' and '.join(f['renderers'])}: {where}"})
     return out
 
 

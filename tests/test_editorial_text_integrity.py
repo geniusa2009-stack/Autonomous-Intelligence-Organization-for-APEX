@@ -16,9 +16,9 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 from apex_one.document.editorial.bidi import (LATIN_LETTER, ROW_TEXT_CLASS, TextLayout, coalesce_row_text,
                                               isolate_text, row_container_selectors)
-from apex_one.document.editorial.guide_document import (APPROVED_ARCHIVE, STYLES_DIR, compose_guide, load_guide,
-                                                        text_layout_for)
+from apex_one.document.editorial.guide_document import STYLES_DIR, compose_guide, load_guide
 from apex_one.document.editorial.modes import RenderMode
+from apex_one.document.editorial.text_layout import APPROVED_ARCHIVE, text_layout_for
 from apex_one.document.editorial.tokens import load_tokens
 from apex_one.document.page_profiles import get_profile
 from tests.conftest import requires_browser
@@ -223,11 +223,12 @@ def test_only_committed_reference_content_keeps_the_approved_layout_as_a_candida
 
 
 def test_references_differ_in_coherent_only_by_row_wrapping_and_tokens(monkeypatch):
-    """With semantic tokens off, COHERENT would only WRAP the approved Berea 2027 Brief's split rows (its own source
+    """With semantic tokens and the PDF-safe silver off (tests/test_editorial_renderer_compat.py), COHERENT would only WRAP the approved Berea 2027 Brief's split rows (its own source
     defect); everything else compiles to the approved output. The reproductions themselves stay approved."""
-    from apex_one.document.editorial import bidi
+    from apex_one.document.editorial import bidi, guide_document
 
     monkeypatch.setattr(bidi, "_token_spans", lambda text: [])
+    monkeypatch.setattr(guide_document, "pdf_safe_silver", lambda html: html)
     for name in GUIDE_REFERENCES:
         doc = load_guide(name)
         approved = str(_compose(doc))

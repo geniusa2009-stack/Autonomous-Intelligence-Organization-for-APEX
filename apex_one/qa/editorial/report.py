@@ -5,7 +5,8 @@ Modes (config/editorial_qa_profile.yaml `operating_mode`):
 - OFF: QA is not executed; no evidence is required.
 - REPORT_ONLY (the default): QA runs completely and its findings are recorded with their real result (a FAIL stays a
   FAIL), but findings never prevent candidate generation, approval or export.
-- BLOCKING: findings of a `blocking_severities` severity block the release. Not enabled.
+- BLOCKING: findings of a `blocking_severities` severity block the release. Not enabled. A rule whose own
+  `operating_mode` is REPORT_ONLY (renderer_compatibility) never blocks, not even then.
 
 Evidence integrity is separate from findings: in every mode except OFF, a candidate whose QA report is missing or no
 longer matches its bytes, content, profile or mode has no QA evidence, and that is a release problem."""
@@ -20,15 +21,16 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA = "apex.editorial_qa_report"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2                    # 2: `renderer_compatibility` section and its evidence file
 REPORT_NAME = "editorial_qa_report.json"
 SUMMARY_NAME = "editorial_qa_summary.md"
 CANDIDATE_NAME = "candidate.json"
 CANDIDATE_KIND = "apex.editorial_candidate"
+COMPAT_NAME = "renderer_compatibility.json"      # full cross-renderer report, in the candidate's qa/ folder
 SEVERITIES = ("critical", "major", "minor", "informational")
 RESULT_OF = {"critical": "FAIL", "major": "FAIL", "minor": "WARN", "informational": "INFO"}
 EVALUATED_RULES = ("colors", "gradients", "corner_radius", "box_shadow", "body_text", "card_density",
-                   "page_integrity", "fonts", "text_integrity")
+                   "page_integrity", "fonts", "text_integrity", "renderer_compatibility")
 # declared in the profile but not measured by evaluate(): reported as such, never silently counted as passing
 NOT_EVALUATED = {"raster": "declared; no measurement in evaluate() (the renderer prints vector HTML; not enforced)",
                  "contrast": "candidate rule only: NOT ENFORCED (needs alpha compositing, the rendered background, "
@@ -98,24 +100,33 @@ def chromium_revision() -> str:
 def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, candidate: dict[str, Any],
                  style_audit: list[dict[str, Any]], geometry: dict[str, Any], rendered_fonts: dict[str, Any],
                  allowed_fonts: set[str], blocked_requests: list[str], renderer: dict[str, Any],
-                 text_integrity: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                 text_integrity: list[dict[str, Any]] | None = None,
+                 renderer_compatibility: dict[str, Any] | None = None) -> dict[str, Any]:
     from apex_one.qa.editorial import findings as rule_findings
 
     blocking_sev = set(profile.get("blocking_severities", ["critical"]))
     found = rule_findings(style_audit, geometry, rendered_fonts, allowed_fonts, profile=profile,
-                          text_integrity=text_integrity)
+                          text_integrity=text_integrity, renderer_compatibility=renderer_compatibility)
+    report_only = {r for r, v in profile["rules"].items() if v.get("operating_mode") == QAMode.REPORT_ONLY.value}
+    compat = _compat_section(renderer_compatibility)
     # a rule is reported as evaluated only when its measurement exists (never silently counted as passing)
-    evaluated = [r for r in EVALUATED_RULES if r != "text_integrity" or
-                 (text_integrity is not None and "text_integrity" in profile["rules"])]
+    measured = {"text_integrity": text_integrity is not None and "text_integrity" in profile["rules"],
+                "renderer_compatibility": bool(compat and compat["pdfkit_checked"]) and
+                "renderer_compatibility" in profile["rules"]}
+    evaluated = [r for r in EVALUATED_RULES if measured.get(r, True)]
     not_evaluated = dict(NOT_EVALUATED)
     if "text_integrity" not in evaluated:
         not_evaluated["text_integrity"] = "not measured for this candidate (no text_integrity.js audit)"
+    if "renderer_compatibility" not in evaluated:
+        not_evaluated["renderer_compatibility"] = (
+            "not measured for this candidate" if not compat else "PDFKit was not available: "
+            + "; ".join(c["reason"] for c in compat["comparisons"] if c["status"] != "CHECKED"))
     found.sort(key=lambda f: (SEVERITIES.index(f["severity"]), f["page"] or "", f["rule"], json.dumps(f["measured"],
                                                                                                          sort_keys=True)))
     for i, f in enumerate(found, 1):
         f["id"] = f"F{i:03d}"
         f["result"] = RESULT_OF[f["severity"]]
-        f["would_block_in_blocking_mode"] = f["severity"] in blocking_sev
+        f["would_block_in_blocking_mode"] = f["severity"] in blocking_sev and f["rule"] not in report_only
     counts = {s: sum(1 for f in found if f["severity"] == s) for s in SEVERITIES}
     result = "FAIL" if any(f["result"] == "FAIL" for f in found) else "WARN" if found else "PASS"
     blocking_findings = [f["id"] for f in found if f["would_block_in_blocking_mode"]]
@@ -140,7 +151,9 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
                "severity_model": profile.get("severity_model", {}), "blocking_severities": sorted(blocking_sev),
                "rules_evaluated": [{"rule": r, "severity": (profile["rules"]["page_integrity"]["severity"]
                                                             if r == "fonts" else profile["rules"][r]["severity"]),
-                                    "threshold": _threshold(profile, r)} for r in evaluated],
+                                    "threshold": _threshold(profile, r),
+                                    **({"operating_mode": "REPORT_ONLY"} if r in report_only else {})}
+                                   for r in evaluated],
                "rules_not_evaluated": not_evaluated,
                "contrast": {"status": "candidate_only", "enforced": False}},
         "candidate": candidate,
@@ -162,6 +175,7 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
                                                               if i["signal"] == sig)
                                                      for sig in ("word_order", "run_order", "token_order",
                                                                  "detached_punctuation", "bracket_pair", "split_row")}})},
+        "renderer_compatibility": compat,
         "findings": found,
         "summary": {"counts": counts, "result": result},
         "disposition": {"mode": mode.value, "qa_result": result, "blocks_release": blocks, "release_effect": effect,
@@ -170,6 +184,29 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
     report["binding"] = {"algorithm": "sha256 over the canonical JSON of the report without this field",
                          "digest": _digest(report)}
     return report
+
+
+def _compat_section(rep: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The renderer-compatibility result inside the QA report: a summary per comparison renderer, and the digest of
+    the full per-page report (qa/renderer_compatibility.json) that the evidence check recomputes."""
+    if rep is None:
+        return None
+    rows = []
+    for c in rep["comparisons"]:
+        if c["status"] != "CHECKED":
+            rows.append({k: c[k] for k in ("renderer", "status", "reason")})
+            continue
+        rows.append({"renderer": c["renderer"], "status": c["status"], "pages_checked": c["pages_checked"],
+                     "differing_pages": c["differing_pages"], "serious_findings": len(c["serious_findings"]),
+                     "tolerated_differences": {
+                         "pages": len(c["tolerated_pages"]),
+                         "small_regions": sum(p.get("small_regions_tolerated", 0) for p in c["pages"]),
+                         "max_pixels_differing_pct": max((p.get("pixels_differing_pct", 0) for p in c["pages"]),
+                                                         default=0)}})
+    return {"baseline_renderer": rep["baseline"], "comparisons": rows, "pdf_soft_masks": rep["pdf_soft_masks"],
+            "pdfkit_checked": any(c["renderer"]["name"] == "pdfkit" and c["status"] == "CHECKED"
+                                  for c in rep["comparisons"]),
+            "report": f"qa/{COMPAT_NAME}", "report_digest": rep["digest"]}
 
 
 def _threshold(profile: dict[str, Any], rule: str) -> Any:
@@ -184,7 +221,8 @@ def _threshold(profile: dict[str, Any], rule: str) -> Any:
                              "count": r["card_density"].get("count", "class_or_geometry")},
             "page_integrity": {"footers": 1, "robots": 1, "overflow": 0},
             "fonts": "declared faces only, custom (no system fallback)",
-            "text_integrity": {"signals": r["text_integrity"]["signals"] if "text_integrity" in r else None}}[rule]
+            "text_integrity": {"signals": r["text_integrity"]["signals"] if "text_integrity" in r else None},
+            "renderer_compatibility": {"tolerances": r.get("renderer_compatibility", {}).get("tolerances")}}[rule]
 
 
 def write_report(report: dict[str, Any], out_dir: Path) -> tuple[Path, Path]:
@@ -211,7 +249,8 @@ def summary_markdown(report: dict[str, Any]) -> str:
              f"{next(r['threshold']['max_per_page'] for r in q['rules_evaluated'] if r['rule'] == 'card_density')})",
              f"- Fonts: {', '.join(m['fonts_observed']) or 'none'} · overflow pages: "
              f"{m['geometry']['overflow_pages'] or 'none'} · network requests blocked: "
-             f"{m['network']['blocked_requests']}", "",
+             f"{m['network']['blocked_requests']}",
+             *_compat_lines(report.get("renderer_compatibility")), "",
              "## Findings", ""]
     if report["findings"]:
         lines += ["| id | result | severity | rule | page | measured | threshold | would block in BLOCKING |",
@@ -225,6 +264,38 @@ def summary_markdown(report: dict[str, Any]) -> str:
         lines.append("None: every evaluated rule PASSES.")
     lines += ["", "## Not enforced", ""] + [f"- {k}: {v}" for k, v in sorted(q["rules_not_evaluated"].items())]
     return "\n".join(lines) + "\n"
+
+
+def _compat_lines(c: dict[str, Any] | None) -> list[str]:
+    if not c:
+        return []
+    out = []
+    for r in c["comparisons"]:
+        name = " ".join(r["renderer"][k] for k in ("name", "version", "platform") if k in r["renderer"])
+        out.append(f"- PDF in {name}: " + (f"{r['serious_findings']} serious finding(s) on pages "
+                                           f"{r['differing_pages'] or 'none'} of {r['pages_checked']}"
+                                           if r["status"] == "CHECKED" else f"{r['status']} ({r['reason']})"))
+    return out
+
+
+def _compat_reasons(candidate_dir: Path, rep: dict[str, Any]) -> list[str]:
+    """The full renderer-compatibility report is evidence too: missing, altered or replaced makes the QA stale."""
+    from apex_one.qa.editorial.renderer_compat import digest
+
+    want = rep.get("renderer_compatibility")
+    p = candidate_dir / "qa" / COMPAT_NAME
+    if not want:
+        return ["no renderer_compatibility evidence in the report"]
+    if not p.exists():
+        return [f"qa/{COMPAT_NAME} is missing"]
+    try:
+        full = json.loads(p.read_text(encoding="utf-8"))
+        now = digest(full)
+    except (ValueError, AttributeError) as e:
+        return [f"qa/{COMPAT_NAME} is malformed ({type(e).__name__})"]
+    if now != want["report_digest"] or full.get("digest") != now:
+        return [f"qa/{COMPAT_NAME} changed after QA ({want['report_digest'][:12]} -> {now[:12]})"]
+    return []
 
 
 def verify_evidence(candidate_dir: Path, *, mode: QAMode | None = None,
@@ -259,6 +330,7 @@ def verify_evidence(candidate_dir: Path, *, mode: QAMode | None = None,
         now = sha256_file(candidate_dir / name)
         if now != c.get(key):
             reasons.append(f"{name} changed after QA ({str(c.get(key))[:12]} -> {str(now)[:12]})")
+    reasons += _compat_reasons(candidate_dir, rep)
     return {"status": "STALE" if reasons else "VALID", "mode": mode.value, "reasons": reasons,
             "counts": rep["summary"]["counts"], "result": rep["summary"]["result"],
             "blocks_release": rep["disposition"]["blocks_release"], "profile_sha256": rep["qa"]["profile"]["sha256"]}

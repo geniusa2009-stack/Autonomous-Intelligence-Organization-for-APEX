@@ -63,7 +63,8 @@ Severities are defined centrally in `severity_model`. Each rule names one.
 | severity | meaning | rules | would block in BLOCKING |
 |---|---|---|---|
 | critical | release safety | colors, gradients, body_text (< 14 px running text), page_integrity (footer/robot/overflow), fonts, text_integrity `word_order` / `run_order` | **yes** (`blocking_severities: [critical]`) |
-| major | visible design-system violation | corner_radius, box_shadow, text_integrity `token_order` / `detached_punctuation` / `bracket_pair` / `split_row` in columns | no |
+| critical, report only | text or graphics lost in another PDF engine | renderer_compatibility `text_obscured` / `text_missing` / `text_clipped` / `missing_graphic` | no: the rule itself is `operating_mode: REPORT_ONLY` |
+| major | visible design-system violation | corner_radius, box_shadow, text_integrity `token_order` / `detached_punctuation` / `bracket_pair` / `split_row` in columns, renderer_compatibility `unexpected_fill` / `divergence` | no |
 | minor | heuristic signal with known limits | card_density (semantic, limit 16), text_integrity `split_row` on one line | no |
 | informational | measurement only | none yet | no |
 
@@ -71,7 +72,7 @@ Each finding carries `would_block_in_blocking_mode`. Results: critical and major
 WARN, informational is INFO. In REPORT_ONLY a FAIL stays FAIL; only the *disposition* reads
 `NON-BLOCKING — REPORT ONLY`.
 
-## 4. The report (`editorial_qa_report.json`, schema `apex.editorial_qa_report` v1)
+## 4. The report (`editorial_qa_report.json`, schema `apex.editorial_qa_report` v2)
 
 | section | contents |
 |---|---|
@@ -79,6 +80,7 @@ WARN, informational is INFO. In REPORT_ONLY a FAIL stays FAIL; only the *disposi
 | `candidate` | document id, family, revision (`revision` field or the content hash prefix), render mode, page profile, page count, `content_sha256`, `compiled_html_sha256`, `pdf_sha256` |
 | `renderer` | engine, Chromium revision (number only, never a path), Playwright, Python, scaling method |
 | `measurements` | per page: semantic density + the class / geometry legacy counts + the `density` breakdown, small running text, footers, robots, overflow; fonts observed vs allowed; geometry summary; network (blocked requests) |
+| `renderer_compatibility` | baseline renderer, one row per comparison renderer (version, pages checked, differing pages, serious findings, tolerated differences), soft masks in the PDF, digest of `qa/renderer_compatibility.json` (section 11) |
 | `findings` | id, rule, check, severity, page, **measured**, **threshold**, message, result, would_block_in_blocking_mode |
 | `summary` | counts per severity, result PASS / WARN / FAIL |
 | `disposition` | mode, QA result, blocks_release, release_effect, blocking findings (BLOCKING only) |
@@ -111,6 +113,7 @@ NOT_REQUIRED (OFF). Evidence is STALE if any of these changed after QA:
 - `content.yaml`, `final.html` or `final.pdf`, compared with the hashes in the report;
 - the QA profile bytes, including a comment-only edit, which counts as a new profile;
 - the operating mode;
+- `qa/renderer_compatibility.json`: missing, edited, or not the file whose digest the report holds;
 - the report itself (binding digest).
 
 A report copied from another candidate fails on all three file hashes. STALE or MISSING evidence is a release
@@ -242,3 +245,62 @@ reproductions keep them, because they must match the approved PDFs. None is crit
 **One grammar.** The compiler and the audit use the same token pattern (`semantic_tokens.py`), so they agree about what
 a token is. A value outside that grammar is neither isolated nor reported (limits: KNOWN_ISSUES #46). DocPage content is
 audited, but not repaired: it isolates its own runs.
+
+## 11. Renderer compatibility (2026-12-22)
+
+The second independent run (Phillips Exeter, 18 pages) passed every automated rule, but Apple Preview showed solid
+silver boxes over the cover year, two amounts and the closing line. Every raster QA had looked at came from Chromium
+or MuPDF, which draw these PDFs correctly.
+
+**Root cause.** For `background-clip:text`, Chromium writes the gradient as a full rectangle painted twice through
+alpha soft masks (`/SMask /S /Alpha`): once through an opaque mask inverted by `/TR {1 exch sub}`, which should
+paint nothing, and once through a mask that holds the glyphs. The selectable text is a third, invisible copy. PDFKit
+evaluates a soft mask only over the page's width and height counted in the mask's own units. Chromium prints under a
+0.24 scale, so on a Letter page the mask ends 147 pt right of and 190 pt below the corner of the element. Past that
+point the mask reads as 0: the inverted pass paints a solid box, and the glyph pass paints nothing. This was
+reproduced with single-operator patches and minimal PDFs. Removing the inverted pass alone would hide the box and lose
+the text, so the PDF is not patched.
+
+A second PDFKit defect: a gradient over a background colour with rounded corners is written as a form group, and
+PDFKit misplaces the gradient inside it. The silver chip loses its dark band; the text stays readable.
+
+**Fix, new documents only** (`apex_one/document/editorial/pdf_safe.py`). It uses the existing `COHERENT` /
+`APPROVED_ENGINE` boundary (`text_layout.py`, shared by both compilers), for guides and DocPages. Gradient text becomes solid palette silver (`#dfe2e6` on navy,
+`#8b929d` on white), so the PDF has no soft mask, and the text is drawn once, visibly. A background colour hidden under
+an opaque gradient is dropped. Approved reproductions keep their bytes. `candidate.json` records `silver_text`.
+
+**The rule** (`apex_one/qa/editorial/renderer_compat.py`). It compares Chromium's picture of `final.html` with
+`final.pdf` rendered by PDFKit (called programmatically, macOS only) and by MuPDF as a control, at 144 dpi. Without
+PDFKit the rule is listed in `rules_not_evaluated`, never as passed.
+
+| finding | fires when | severity |
+|---|---|---|
+| `text_obscured` | at least 35 % of the background beside the glyphs of a line-height window is covered | critical |
+| `text_missing` / `text_clipped` | at least 85 % of a fragment's ink, or 35 % of one window's ink, is gone | critical |
+| `missing_graphic` | a drawn region is plain page in the PDF | critical |
+| `unexpected_fill` | a plain region is filled in the PDF | major |
+| `divergence` | both show something, materially different; or the page size differs | major |
+
+Text is judged window by window, so one covered word counts even when the page barely changes. Elsewhere a pixel is
+explained if it is within 40 grey levels of the other raster's 5 x 5 neighbourhood, and a finding needs 6 connected
+12 px cells. Glyph anti-aliasing, sub-pixel shifts, faint shadows, gradient interpolation and hairlines stay below
+that, and are only counted as tolerated differences. The report holds no path and no timestamp; its digest covers
+everything else, including the renderer versions, so another macOS or MuPDF version gives another digest.
+
+**Evidence.** Exeter before: pages 1, 6, 14, 18; after: none. AFS before: 1, 7, 14; after: none. MuPDF: none in any
+run. 12 negative and 7 legitimate controls run in both engines (`tests/test_editorial_renderer_compat.py`).
+
+**Known legacy findings (PDFKit, Letter).** The approved references keep gradient text and are not rewritten:
+
+| reference | pages |
+|---|---|
+| STAR | 1, 15, 19, 21, 27, 38 |
+| Berea Guide | 1, 2, 4, 9, 11, 13, 15, 18, 19, 21, 26, 27, 33 |
+| Berea Brief | 1, 2, 7, 9, 10, 12, 20, 23, 26, 27 |
+| TGS | 1, 12, 13, 23 |
+| FLEX | 1, 4, 14, 22, 24, 28 |
+| Engine demo | 1, 8, 10 |
+| Directory (A4) | none |
+
+**Limits.** Grey rasters do not see a pure hue change of equal lightness. Text with too little contrast to measure is
+counted as `unjudged`, not as passed. Only PDFKit and MuPDF are compared, not Acrobat, Chrome's viewer or a printer.

@@ -28,6 +28,7 @@ The legacy rules reject every approved editorial reference:
 | card density | minor | at most 16 card-like boxes per page (measured maximum 10) |
 | page integrity | critical | exactly one footer and one robot per page; nothing outside the page body except into clipping containers; only declared faces actually rendered glyphs (Chromium font audit) |
 | raster | critical | no full-page raster images |
+| renderer compatibility | critical / major, REPORT_ONLY by itself | the PDF shows the same page in PDFKit and MuPDF as in Chromium (added 2026-12-22; EDITORIAL_QA_RELEASE.md, 11) |
 
 ## Measured results
 - STAR Letter: 0 issues.

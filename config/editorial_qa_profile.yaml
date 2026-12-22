@@ -111,6 +111,32 @@ rules:
                                   26, 27, 27), Berea 2027 Brief 1 (page 1), engine demo 1 (page 2). No critical
                                   anywhere. Reproductions keep the approved output
                                   (APPROVED_ENGINE text layout); every other guide document compiles COHERENT"
+  renderer_compatibility:
+    severity: critical               # the rule's highest signal severity; each signal has its own below
+    operating_mode: REPORT_ONLY      # this rule never blocks, even if the profile's operating_mode were BLOCKING
+    added: "2026-12-22: Apple PDFKit (Preview) covered silver gradient text with solid boxes in the Exeter and AFS
+            candidates and in approved references while every other rule passed"
+    rule: "the finished PDF shows, in another PDF engine, the page Chromium shows for the compiled HTML
+           (apex_one/qa/editorial/renderer_compat.py). Compared: Apple PDFKit (macOS, called programmatically) and
+           MuPDF as a control. Without PDFKit the rule is reported as not evaluated"
+    signals:
+      text_obscured: critical        # the background beside the glyphs is covered
+      text_missing: critical         # the whole fragment has lost its ink
+      text_clipped: critical         # part of the fragment has lost its ink
+      missing_graphic: critical      # something drawn in the design is plain page in the PDF
+      unexpected_fill: major         # plain page in the design is filled in the PDF
+      divergence: major              # both show something, but materially different
+    tolerances: "144 dpi grey rasters. Text: windows one line height wide; damaged when 35 % of the ink or of the
+                 background beside it is gone within 2 px. Elsewhere: a pixel is explained within +/- 40 grey levels
+                 of the other raster's 5 x 5 neighbourhood; a finding needs 6 connected 12 px cells at least half
+                 unexplained. Anti-aliasing, sub-pixel shifts, gradient interpolation and hairlines stay below"
+    thresholds:
+      text_obscured: "at least 35 % of the background around the text of a line-height window is covered"
+      text_missing: "at least 85 % of the fragment's ink is gone"
+      text_clipped: "at least 35 % of the ink of a line-height window is gone"
+      missing_graphic: "6 connected 12 px cells (144 dpi) differ, and the PDF shows only the surrounding page"
+      unexpected_fill: "6 connected 12 px cells (144 dpi) differ where the design shows only the surrounding page"
+      divergence: "6 connected 12 px cells (144 dpi) differ, or the page size differs"
 
 candidate_rules:                    # evidence gathered, NOT enforced by evaluate()
   contrast:

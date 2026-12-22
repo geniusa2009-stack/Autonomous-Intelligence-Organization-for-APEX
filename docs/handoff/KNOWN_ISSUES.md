@@ -116,7 +116,7 @@ metric-identical first.
 **Evidence:** `background-clip:text` is exported as a soft mask over a full-width rectangle. MuPDF draws faint edges;
 the screen render has none.
 **Current behavior:** present in the approved PDFs. Coded output with the same CSS reproduces the same structure.
-**Status:** recorded; not a design element.
+**Status:** recorded; not a design element. In Apple PDFKit the same structure is a solid box over the text: #47.
 
 ## 17. Berea 2027 Brief has no approved PDF
 **Status:** open (owner input). It is a structural reference only until `references/04-berea-brief/reference.pdf`
@@ -303,6 +303,14 @@ documents. COHERENT text layout now isolates semantic tokens (`semantic_tokens.p
   goes for DocPage content, which isolates its own runs.
 - A text node with no Arabic is isolated only when one value is its whole content. A longer Latin phrase that opens
   with a digit needs `<span class="inline-en">`.
+
+## 47. Gradient text is covered by solid boxes in Apple PDFKit (fixed for new documents)
+Found in the Exeter candidate (2026-12-22), and present in AFS and in six approved references: Preview and other
+PDFKit viewers draw a silver box over large gradient text and cut the glyphs. Cause, fix and the affected pages:
+EDITORIAL_QA_RELEASE.md, 11. The earlier AFS review missed it because it used only Chromium and MuPDF rasters.
+**Status:** fixed for candidates and new documents (solid silver). The approved references keep it to match their
+approved bytes; correcting them is an owner decision. The `renderer_compatibility` rule runs only where PDFKit exists
+(macOS), and never blocks.
 
 ## Owner-listed categories — what is known
 

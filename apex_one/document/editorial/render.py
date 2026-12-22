@@ -203,7 +203,7 @@ def render_reference_guide(name: str, out_dir: Path, *, profile_id: str = "LETTE
 
 
 def build_docpage_html(name: str, out_dir: Path, *, profile: PageProfile, mode: RenderMode,
-                       doc: dict[str, Any] | None = None) -> Path:
+                       doc: dict[str, Any] | None = None, text_layout: Any = None) -> Path:
     """A `DocPage` (React-source) document as static offline HTML: no React, Babel, runtime script or network."""
     from apex_one.document.editorial.docpage_document import DOCPAGE_FONT_KEYS, compose_docpage, load_docpage
 
@@ -214,7 +214,8 @@ def build_docpage_html(name: str, out_dir: Path, *, profile: PageProfile, mode: 
     (out_dir / "assets" / "reference-logo.png").write_bytes(ra.logo_png())
     ra.install_fonts(out_dir / "fonts", DOCPAGE_FONT_KEYS)
     assets = PageAssets(logo_src="assets/reference-logo.png", robot_svg_for=ra.robot_svg)
-    html = compose_docpage(doc or load_docpage(name), load_tokens(), profile, assets, mode=mode)
+    html = compose_docpage(doc or load_docpage(name), load_tokens(), profile, assets, mode=mode,
+                           text_layout=text_layout)
     path = out_dir / f"{name}.html"
     path.write_text(html, encoding="utf-8")
     return path

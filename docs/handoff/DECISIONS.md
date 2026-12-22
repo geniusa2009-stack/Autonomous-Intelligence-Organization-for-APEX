@@ -472,6 +472,17 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
   reordered. Approved reproductions are untouched, and QA reports the values their sources draw in reverse.
 - **Approved layout for a candidate needs the exact committed file.** A copied `source` block is not enough.
 
+## PDFs that look the same in every viewer (2026-12-22)
+
+- **Fix the output, not the PDF.** Gradient text cannot be printed without soft masks, so new documents use solid
+  palette silver. Rejected: patching the PDF operators (the text would stay inside a mask), rasterised text, and a new
+  colour.
+- **Same boundary as the text fixes.** `COHERENT` documents get the safe silver; approved reproductions stay byte for
+  byte, and QA reports their PDFKit defects as known findings.
+- **QA looks at the finished PDF in another engine.** Findings are about text and regions, not a page-wide pixel
+  percentage, because a covered heading is a small share of a page.
+- **The rule reports only.** It has its own `operating_mode: REPORT_ONLY`, so enabling BLOCKING would not enable it.
+
 ## Owner proposals: status after the local session
 
 - **React + TypeScript:** rejected for now (see the stack decision above).

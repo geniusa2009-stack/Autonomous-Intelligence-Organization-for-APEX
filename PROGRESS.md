@@ -303,3 +303,19 @@ Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 
 | Known remainder | OPEN | reversed values and split rows in approved sources (KNOWN_ISSUES #45, #46) |
 
 Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 497 passed, 0 failed. Full suite `python -m pytest` → 752 passed, 3 failed, 1 skipped of 756 collected (inside the Claude Code sandbox; 2 environment-blocked server-reliability tests and the stale test-count check; not green).
+
+---
+
+## Session 18: the same PDF in every viewer (2026-12-22)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Silver boxes over gradient text in Apple PDFKit | FIXED for new documents | `pdf_safe.py`: solid palette silver, 0 soft masks; Exeter pages 1, 6, 14, 18 and AFS pages 1, 7, 14 are clean |
+| Silver chip without its dark band in PDFKit | FIXED for new documents | the background colour hidden under an opaque gradient is dropped |
+| Compatibility boundary | MOVED | `text_layout.py`, shared by the guide and DocPage compilers |
+| `renderer_compatibility` QA rule | ADDED (REPORT_ONLY by itself) | Chromium against PDFKit and MuPDF; 12 negative and 7 legitimate controls in both engines; evidence goes stale if the report is missing or changed |
+| Real candidates | RERUN | Exeter and AFS content unchanged; 0 findings in every engine |
+| References | UNCHANGED | 13 builds byte- and pixel-identical to 6a81355; legacy A4 hashes equal |
+| Known remainder | OPEN | the approved references keep the PDFKit defect (KNOWN_ISSUES #47) |
+
+Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 558 passed, 0 failed. Full suite `python -m pytest` → 813 passed, 3 failed, 1 skipped of 817 collected (inside the Claude Code sandbox; 2 environment-blocked server-reliability tests and the stale test-count check; not green).
