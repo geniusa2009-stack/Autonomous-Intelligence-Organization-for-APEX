@@ -80,6 +80,7 @@ rules:
     signals:
       word_order: critical           # a Latin or Arabic word whose letters are not drawn in its script's direction
       run_order: critical            # Arabic runs of one right-to-left paragraph drawn out of logical order
+      token_order: major             # a value such as "15–17.5", "80%" or "1 September 2009" drawn out of source order
       detached_punctuation: major    # punctuation written against its word drawn far from it
       bracket_pair: major            # a bracket pair drawn apart from the content it encloses
       split_row:                     # one text row laid out as several side-by-side flex / grid items
@@ -91,17 +92,24 @@ rules:
       run_order: "logically successive Arabic letters of one right-to-left paragraph on one line advance
                   right-to-left (elements set to direction ltr inside the paragraph are the author's intent),
                   1px tolerance"
+      token_order: "the glyphs of one semantic left-to-right token (apex_one/document/editorial/semantic_tokens.py:
+                    dates with a month name, AM/PM times, ranges, percentages, currency and plus-signed amounts,
+                    digit-letter compounds) advance left-to-right on each line, 1px tolerance. Plain numbers are not
+                    tokens"
       detached_punctuation: "punctuation touching a word or number in the source is within 0.75 em of a glyph of
                              its own paragraph line"
       bracket_pair: "( ) [ ] { } « » paired in one paragraph and drawn on one line with their content enclose every
                      content glyph (1px tolerance)"
       split_row: "a flex / grid row holding bare text has ONE text item (bare text, bdi, strong, unstyled span);
                   classed or box-styled parts (number badges, bullets) are layout parts and do not count"
-    approved_reference_evidence: "measured 2026-12-21, Letter = A4: 0 findings on STAR, the Berea Guide, the engine demo
-                                  and the Directory. Rows split in the approved sources themselves are reported:
+    approved_reference_evidence: "measured 2026-12-22, Letter = A4: 0 findings on STAR, the Berea Guide and the
+                                  Directory. Rows split in the approved sources themselves are reported:
                                   Berea 2027 Brief 4 minor (pages 7, 8, 11, 11); TGS 2 major (page 12 detached
                                   full stop, page 19 row in columns) and 4 minor (pages 4, 5, 12, 14); FLEX 1 minor
-                                  (page 7). No critical anywhere. Reproductions keep the approved output
+                                  (page 7). Values the approved sources draw in reverse (token_order, all major):
+                                  TGS 9 (pages 1, 1, 2, 3, 8, 8, 11, 14, 20), FLEX 10 (pages 3, 4, 4, 4, 5, 18, 26,
+                                  26, 27, 27), Berea 2027 Brief 1 (page 1), engine demo 1 (page 2). No critical
+                                  anywhere. Reproductions keep the approved output
                                   (APPROVED_ENGINE text layout); every other guide document compiles COHERENT"
 
 candidate_rules:                    # evidence gathered, NOT enforced by evaluate()

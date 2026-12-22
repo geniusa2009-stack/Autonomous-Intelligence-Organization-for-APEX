@@ -319,10 +319,11 @@ def test_semantic_density_distinguishes_cards_structures_headings_and_chips(body
 @requires_browser
 @pytest.mark.browser
 def test_text_integrity_on_the_approved_reference(letter, a4):
-    """The approved mixed Arabic / English text of the engine demo has no text-integrity finding (Letter = A4)."""
+    """The approved engine demo draws one value in reverse ("15px" as "px15", page 2). The reproduction keeps it, and
+    QA reports exactly that: nothing else, Letter = A4."""
     from apex_one.qa.editorial import load_profile, text_integrity_findings
 
-    expected = []
+    expected = [("page-02", "token_order", "major")]
     rule = load_profile()["rules"]["text_integrity"]
     for res in (letter, a4):
         assert sum(p["chars"] for p in res.text_integrity) > 1000

@@ -467,6 +467,10 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
 - **Text integrity is measured, not pattern-matched.** The rule compares logical order with laid-out glyph boxes.
   English inside Arabic is never a finding in itself. It reports only; REPORT_ONLY, the thresholds and the profile
   status are unchanged.
+- **Semantic values stay left to right in new documents (owner decision, 2026-12-22).** A grammar of values, not a rule
+  for every digit: a number is a token only when a dash, sign, month name, AM/PM or attached letter would otherwise be
+  reordered. Approved reproductions are untouched, and QA reports the values their sources draw in reverse.
+- **Approved layout for a candidate needs the exact committed file.** A copied `source` block is not enough.
 
 ## Owner proposals: status after the local session
 

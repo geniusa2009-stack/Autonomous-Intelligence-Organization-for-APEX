@@ -285,6 +285,21 @@ Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 
 | Bracket pairs split across directions | FIXED for new documents | COHERENT runs never take half of a pair |
 | `text_integrity` QA rule | ADDED (REPORT_ONLY) | 5 signals; 26 findings on the first AFS render, 0 on the rerun; synthetic failing and legitimate controls |
 | References | UNCHANGED | 13 builds byte- and pixel-identical to 32bafe9; legacy A4 hashes equal |
-| Known remainder | OPEN | number ranges and digit-led dates (KNOWN_ISSUES #46); split rows in approved sources (#45) |
+| Known remainder | OPEN | number ranges and digit-led dates (KNOWN_ISSUES #46, fixed in Session 17); split rows in approved sources (#45) |
 
 Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 327 passed, 0 failed. Full suite `python -m pytest` → 581 passed, 4 failed, 1 skipped of 586 collected (inside the Claude Code sandbox; 3 sandbox-blocked server-reliability tests and the stale test-count check; not green).
+
+---
+
+## Session 17: semantic left-to-right tokens (2026-12-22)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Ranges, dates, times, percentages, amounts drawn in reverse | FIXED for new documents | `semantic_tokens.py`, isolated whole in the COHERENT text layout |
+| Plain numbers | NOT ISOLATED | negative tests, plus a render that measures 11 plain numbers in correct order |
+| `token_order` QA signal | ADDED (REPORT_ONLY, major) | the previous AFS render gives 4 findings, the rerun of the same YAML 0 |
+| References | UNCHANGED | 13 builds byte- and pixel-identical to 1c3d622; legacy A4 hashes equal |
+| Report provenance record | CORRECTED | `text_integrity.js` was missing from REPORT_REGENERATION_PENDING.json since 1c3d622 |
+| Known remainder | OPEN | reversed values and split rows in approved sources (KNOWN_ISSUES #45, #46) |
+
+Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 497 passed, 0 failed. Full suite `python -m pytest` → 752 passed, 3 failed, 1 skipped of 756 collected (inside the Claude Code sandbox; 2 environment-blocked server-reliability tests and the stale test-count check; not green).

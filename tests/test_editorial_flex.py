@@ -354,11 +354,22 @@ def test_editorial_qa_profile_stays_draft_with_unchanged_density_and_candidate_c
 @requires_browser
 @pytest.mark.browser
 def test_text_integrity_on_the_approved_reference(letter, a4):
-    """The approved FLEX source itself has flex rows whose text is split into several items (visible as wide gaps in
-    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    """The approved FLEX source itself has a flex row whose text is split into several items (a wide gap) and values
+    drawn in reverse ("%80", "8–6"). The reproduction keeps them, and QA reports exactly
+    those: nothing else, Letter = A4."""
     from apex_one.qa.editorial import load_profile, text_integrity_findings
 
-    expected = [("page-07", "split_row", "minor")]
+    expected = [("page-03", "token_order", "major"),
+                ("page-04", "token_order", "major"),
+                ("page-04", "token_order", "major"),
+                ("page-04", "token_order", "major"),
+                ("page-05", "token_order", "major"),
+                ("page-07", "split_row", "minor"),
+                ("page-18", "token_order", "major"),
+                ("page-26", "token_order", "major"),
+                ("page-26", "token_order", "major"),
+                ("page-27", "token_order", "major"),
+                ("page-27", "token_order", "major")]
     rule = load_profile()["rules"]["text_integrity"]
     for res in (letter, a4):
         assert sum(p["chars"] for p in res.text_integrity) > 1000

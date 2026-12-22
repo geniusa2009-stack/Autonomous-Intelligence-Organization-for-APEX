@@ -302,11 +302,13 @@ def test_reference_marker_is_detected_in_any_attribute_order(meta, tmp_path):
 @requires_browser
 @pytest.mark.browser
 def test_text_integrity_on_the_approved_reference(letter, a4):
-    """The approved the Berea Brief source itself has flex rows whose text is split into several items (visible as wide gaps in
-    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    """The approved Berea Brief source itself has flex rows whose text is split into several items (visible as wide
+    gaps) and one percentage drawn "%100" (page 1). The reproduction keeps them, and QA reports exactly
+    those: nothing else, Letter = A4."""
     from apex_one.qa.editorial import load_profile, text_integrity_findings
 
-    expected = [("page-07", "split_row", "minor"),
+    expected = [("page-01", "token_order", "major"),
+                ("page-07", "split_row", "minor"),
                 ("page-08", "split_row", "minor"),
                 ("page-11", "split_row", "minor"),
                 ("page-11", "split_row", "minor")]

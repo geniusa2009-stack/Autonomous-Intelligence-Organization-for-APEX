@@ -157,10 +157,11 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
                         "requests": sorted(set(blocked_requests))[:20]},
             "text_integrity": (None if text_integrity is None else
                                {"characters_measured": sum(p["chars"] for p in text_integrity),
+                                "semantic_tokens_measured": sum(p.get("tokens", 0) for p in text_integrity),
                                 "issues_by_signal": {sig: sum(1 for p in text_integrity for i in p["issues"]
                                                               if i["signal"] == sig)
-                                                     for sig in ("word_order", "run_order", "detached_punctuation",
-                                                                 "bracket_pair", "split_row")}})},
+                                                     for sig in ("word_order", "run_order", "token_order",
+                                                                 "detached_punctuation", "bracket_pair", "split_row")}})},
         "findings": found,
         "summary": {"counts": counts, "result": result},
         "disposition": {"mode": mode.value, "qa_result": result, "blocks_release": blocks, "release_effect": effect,

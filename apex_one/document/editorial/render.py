@@ -17,6 +17,7 @@ from apex_one.document.editorial import reference_assets as ra
 from apex_one.document.editorial.components import SCALING_METHODS, PageAssets
 from apex_one.document.editorial.directory import DirectoryContent, compose_directory, load_directory
 from apex_one.document.editorial.modes import ProductionBrandUnavailable, RenderMode, stamp_pdf
+from apex_one.document.editorial.semantic_tokens import js_token_source
 from apex_one.document.editorial.tokens import load_tokens
 
 GEOMETRY_JS = (Path(__file__).parent / "geometry.js").read_text(encoding="utf-8")
@@ -129,7 +130,7 @@ def render_html_to_pdf(html_path: Path, pdf_path: Path, profile: PageProfile, *,
             res.geometry = page.evaluate(GEOMETRY_JS)
             res.rendered_fonts = _rendered_fonts(page)
             res.style_audit = page.evaluate(STYLE_AUDIT_JS)
-            res.text_integrity = page.evaluate(TEXT_INTEGRITY_JS)
+            res.text_integrity = page.evaluate(TEXT_INTEGRITY_JS, js_token_source())
             page.pdf(path=str(pdf_path), format=profile.playwright_format, print_background=True,
                      prefer_css_page_size=True, margin={"top": "0", "bottom": "0", "left": "0", "right": "0"},
                      tagged=True)   # the approved reference PDFs are tagged (StructTreeRoot): same structure

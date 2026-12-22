@@ -91,6 +91,16 @@ def _write_json(p: Path, obj: Any) -> None:
     p.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")   # stage order kept
 
 
+def candidate_text_layout(raw: bytes, doc: dict[str, Any]) -> TextLayout:
+    """COHERENT for every new document. Only the committed content of an approved reference, byte for byte, keeps the
+    approved engine's layout: a new document started from a copy of one still carries its `source` block, so the
+    block alone proves nothing here."""
+    from apex_one.document.editorial.guide_document import CONTENT_DIR, text_layout_for
+
+    committed = any(raw == p.read_bytes() for p in CONTENT_DIR.glob("*.yaml"))
+    return text_layout_for(doc) if committed else TextLayout.COHERENT
+
+
 def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
                     render_mode: RenderMode = RenderMode.REFERENCE, qa_mode: R.QAMode | None = None,
                     qa_profile: Path | str | None = None) -> dict[str, Any]:
@@ -136,10 +146,11 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
         if family == "docpage":
             html_tmp = build_docpage_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc)
             cand["text_layout"] = "not applicable (DocPage content isolates its own runs)"
-        else:   # a release candidate is never an approved-reference reproduction: mixed-script rows stay coherent
+        else:
+            layout = candidate_text_layout(raw, doc)
             html_tmp = build_guide_html(doc_id, out_dir, profile=profile, mode=render_mode, doc=doc,
-                                        text_layout=TextLayout.COHERENT)
-            cand["text_layout"] = TextLayout.COHERENT.value
+                                        text_layout=layout)
+            cand["text_layout"] = layout.value
     except FieldBindingError as e:
         return fail("field_binding", str(e))
     except ProductionBrandUnavailable as e:

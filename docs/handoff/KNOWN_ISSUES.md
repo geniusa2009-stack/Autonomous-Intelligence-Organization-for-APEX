@@ -291,12 +291,18 @@ bracket pair. Fixed in `bidi.py`; the `text_integrity` QA rule now detects the c
 split rows of their own (4, 6 and 1 findings, none critical). Their reproductions keep them to match the approved
 PDFs; correcting them is an owner decision.
 
-## 46. Number ranges and digit-led dates in Arabic text follow the bidi algorithm
+## 46. Number ranges and digit-led dates in Arabic text were drawn in reverse (fixed for new documents)
 "15–17.5 سنة" is drawn "17.5–15", and "1 September 2009" is drawn "September 2009 1", because the engine isolates only
-runs that start with a Latin letter. Read right to left the order is correct, but it is inconsistent with the same
-values set in left-to-right spans. `text_integrity` does not report it. Content can wrap the value in
-`<span class="inline-en">`.
-**Status:** open. Isolating them automatically is a typographic policy for the owner to decide.
+runs that start with a Latin letter. The owner decided (2026-12-22) that such values stay left to right in new
+documents. COHERENT text layout now isolates semantic tokens (`semantic_tokens.py`), and the `text_integrity` signal
+`token_order` reports any that are drawn out of order.
+**Status:** fixed for candidates and new guide documents. Limits:
+- The approved TGS, FLEX, Berea Brief and engine demo sources draw 9, 10, 1 and 1 such values in reverse. Their
+  reproductions keep them to match the approved PDFs; correcting them is an owner decision.
+- A value split over several inline elements in the source is detected by QA but not merged by the compiler. The same
+  goes for DocPage content, which isolates its own runs.
+- A text node with no Arabic is isolated only when one value is its whole content. A longer Latin phrase that opens
+  with a digit needs `<span class="inline-en">`.
 
 ## Owner-listed categories — what is known
 

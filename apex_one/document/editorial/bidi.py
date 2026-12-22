@@ -22,7 +22,8 @@ Mixed-script rows (`coalesce_row_text`): a flex or grid container lays every chi
 of bare text becomes an anonymous item. Once a Latin run inside such a row is wrapped in `<bdi>`, one sentence becomes
 several side-by-side items (columns, detached punctuation). In the COHERENT text layout the row's inline text is
 wrapped in ONE `<span class="ed-row-text">`, so it stays one item and wraps as text; isolation still applies inside it.
-COHERENT runs also never take half of a bracket pair (`isolate_text(balanced_brackets=True)`). Reproductions of
+COHERENT runs also never take half of a bracket pair, and semantic left-to-right tokens (`semantic_tokens.py`:
+"15–17.5", "1 September 2009", "80%", "$1,000") are isolated whole (`isolate_text(coherent=True)`). Reproductions of
 approved references keep the approved engine's output (APPROVED_ENGINE): the approved Berea Brief itself contains
 such rows, and its reproduction must stay byte-identical.
 
@@ -39,13 +40,16 @@ from html import escape
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from soupsieve import SelectorSyntaxError
 
+from apex_one.document.editorial.semantic_tokens import token_source
+
 
 @lru_cache(maxsize=1)
-def script_classes() -> tuple[str, str]:
-    """Regex character-class bodies (no brackets) for Latin-script letters and for combining marks, derived from the
+def script_classes() -> tuple[str, str, str]:
+    """Regex character-class bodies (no brackets) for Latin letters, combining marks and currency signs, from the
     Unicode database of this Python: a letter (category L*) whose character name has the word LATIN, and a mark
     (category M*) whose name starts with COMBINING (the script-neutral diacritics written with Latin: U+0300-036F,
-    1AB0-1AFF, 1DC0-1DFF, 20D0-20FF, FE20-FE2F). Arabic marks are named ARABIC ... and are never included."""
+    1AB0-1AFF, 1DC0-1DFF, 20D0-20FF, FE20-FE2F). Arabic marks are named ARABIC ... and are never included. Currency
+    signs are category Sc."""
     def ranges(pred) -> str:
         out: list[tuple[int, int]] = []
         start = prev = -1
@@ -63,13 +67,14 @@ def script_classes() -> tuple[str, str]:
 
     latin = ranges(lambda c: unicodedata.category(c)[0] == "L" and "LATIN" in unicodedata.name(c, "").split())
     marks = ranges(lambda c: unicodedata.category(c)[0] == "M" and unicodedata.name(c, "").startswith("COMBINING"))
-    return latin, marks
+    return latin, marks, ranges(lambda c: unicodedata.category(c) == "Sc")
 
 
-_L, _M = script_classes()
+_L, _M, _SC = script_classes()
 ARABIC = re.compile(r"[؀-ۿ]")
 LATIN_LETTER = re.compile(f"[{_L}]")
 LATIN_RUN = re.compile(f"[{_L}$][{_L}{_M}0-9$%&@'’+\\-–/.:,]*(?:[ \u00a0]+[{_L}{_M}0-9$%&@'’+\\-–/.:,()]+)*")
+SEMANTIC_TOKEN = re.compile(token_source(latin=_L, currency=_SC))
 TRAILING = re.compile(r"[.,:]+$")
 SKIP_TAGS = {"bdi", "code", "script", "style", "svg"}
 SKIP_CLASSES = {"ltr", "inline-en", "money", "date", "number", "latin"}
@@ -102,21 +107,59 @@ def _first_unpaired_bracket(run: str) -> int | None:
     return opened[0] if opened else None
 
 
-def isolate_text(text: str, *, balanced_brackets: bool = False) -> list[tuple[str, bool]]:
-    """Split one text node into (segment, is_latin_run) pieces exactly as the engine does. Pure function.
+def _token_spans(text: str) -> list[tuple[int, int]]:
+    """Semantic tokens of one text node that need isolating. A node without Arabic counts only when one token is all
+    its content (`<strong>15–17.5</strong>` inside an Arabic sentence): a longer Latin phrase already orders itself,
+    and isolating its tokens one by one would reorder the phrase."""
+    spans = [m.span() for m in SEMANTIC_TOKEN.finditer(text)]
+    if spans and not ARABIC.search(text):
+        a, b = spans[0]
+        if len(spans) > 1 or any(c.isalnum() for c in text[:a] + text[b:]):
+            return []
+    return spans
 
-    `balanced_brackets` (COHERENT text layout): a run never takes half of a bracket pair. The engine lets continuation
-    words contain parentheses, so "(Excessive Baggage Fees)." isolated "Excessive Baggage Fees)" and left "(" on the
+
+def _isolate_with_tokens(text: str, tokens: list[tuple[int, int]]) -> list[tuple[str, bool]]:
+    """Latin runs and semantic tokens as LTR pieces; a token and a run that overlap or touch are one piece
+    ("1" + "September 2009", "3" + "D")."""
+    spans, pos = [], 0
+    for seg, is_latin in isolate_text(text, coherent=True, _tokens=False):
+        if is_latin:
+            spans.append((pos, pos + len(seg)))
+        pos += len(seg)
+    merged: list[list[int]] = []
+    for a, b in sorted(spans + tokens):
+        if merged and a <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    out: list[tuple[str, bool]] = []
+    last = 0
+    for a, b in merged:
+        out += [(text[last:a], False), (text[a:b], True)]
+        last = b
+    out.append((text[last:], False))
+    return out
+
+
+def isolate_text(text: str, *, coherent: bool = False, _tokens: bool = True) -> list[tuple[str, bool]]:
+    """Split one text node into (segment, is_ltr_run) pieces exactly as the engine does. Pure function.
+
+    `coherent` (COHERENT text layout) adds two things. Semantic tokens (semantic_tokens.py) are isolated whole, also
+    in text with no Latin letter. And a run never takes half of a bracket pair. The engine lets continuation words
+    contain parentheses, so "(Excessive Baggage Fees)." isolated "Excessive Baggage Fees)" and left "(" on the
     Arabic side: the two halves resolved in different directions and were drawn as "Fees))". The run now ends before
     its first unpaired bracket, which stays on the Arabic side with its partner; the rest of the text is scanned
     again. Paired brackets inside a run ("Ciudad de México (CDMX)") stay in it."""
+    if coherent and _tokens and (tokens := _token_spans(text)):
+        return _isolate_with_tokens(text, tokens)
     if not (ARABIC.search(text) and LATIN_LETTER.search(text)):
         return [(text, False)]
     out: list[tuple[str, bool]] = []
     last = pos = 0
     while (m := LATIN_RUN.search(text, pos)) is not None:
         start, end = m.span()
-        if balanced_brackets and (cut := _first_unpaired_bracket(text[start:end])) is not None:
+        if coherent and (cut := _first_unpaired_bracket(text[start:end])) is not None:
             end = start + len(text[start:start + cut].rstrip(" \u00a0"))
         run = text[start:end]
         core = TRAILING.sub("", run)
@@ -129,8 +172,10 @@ def isolate_text(text: str, *, balanced_brackets: bool = False) -> list[tuple[st
     return out
 
 
-def auto_isolate(root: Tag, *, balanced_brackets: bool = False) -> int:
-    """Wrap Latin runs inside Arabic text nodes under `root` in <bdi>. Returns the number of runs isolated."""
+def auto_isolate(root: Tag, *, coherent: bool = False) -> int:
+    """Wrap Latin runs inside Arabic text nodes under `root` in <bdi>. Returns the number of runs isolated. `coherent`:
+    see `isolate_text`; a run that does not open with a Latin letter ("15–17.5") states its direction, because
+    <bdi> would otherwise take it from the first strong letter."""
     soup = root
     while soup.parent is not None:
         soup = soup.parent
@@ -140,13 +185,13 @@ def auto_isolate(root: Tag, *, balanced_brackets: bool = False) -> int:
             continue                                   # comments, CDATA, doctype: never touched
         if _skipped(node.parent):
             continue
-        parts = isolate_text(str(node), balanced_brackets=balanced_brackets)
+        parts = isolate_text(str(node), coherent=coherent)
         if len(parts) == 1:
             continue
         new_nodes = []
         for seg, is_latin in parts:
             if is_latin:
-                b = soup.new_tag("bdi")
+                b = soup.new_tag("bdi", attrs={"dir": "ltr"} if coherent and not LATIN_LETTER.match(seg) else {})
                 b.string = seg
                 new_nodes.append(b)
                 count += 1
@@ -170,11 +215,12 @@ def isolate_rtl_bodies(html_text: str, body_selector: str = '.page[dir="rtl"] .p
                        layout: TextLayout = TextLayout.APPROVED_ENGINE,
                        row_selectors: tuple[str, ...] = ()) -> tuple[str, int]:
     """Apply `auto_isolate` to every RTL page body of a whole document. APPROVED_ENGINE: the approved engine's output,
-    byte for byte. COHERENT: runs keep bracket pairs whole, and every page body's flex / grid rows (`row_selectors`,
-    see `row_container_selectors`) keep their inline text as one item (`coalesce_row_text`)."""
+    byte for byte. COHERENT: runs keep bracket pairs and semantic tokens whole, and every page body's
+    flex / grid rows (`row_selectors`, see `row_container_selectors`) keep their inline text as one item
+    (`coalesce_row_text`)."""
     coherent = layout == TextLayout.COHERENT
     soup = BeautifulSoup(html_text, "html.parser")
-    n = sum(auto_isolate(b, balanced_brackets=coherent) for b in soup.select(body_selector))
+    n = sum(auto_isolate(b, coherent=coherent) for b in soup.select(body_selector))
     if coherent:
         for b in soup.select(".page .page-body"):
             coalesce_row_text(b, row_selectors)

@@ -61,14 +61,14 @@ def test_isolate_text_keeps_accented_latin_words_whole(text, runs):
 
 @pytest.mark.parametrize("text,engine,coherent", [
     ("رسوم الشنط (Excessive Baggage Fees).", ["Excessive Baggage Fees)"], ["Excessive Baggage Fees"]),
-    ("منحة من AFS Programs (بنسبة 100%) قبل", ["AFS Programs ("], ["AFS Programs"]),
+    ("منحة من AFS Programs (بنسبة 100%) قبل", ["AFS Programs ("], ["AFS Programs", "100%"]),
     ("منحة (AFS Programs) بنسبة", ["AFS Programs)"], ["AFS Programs"]),
     ("في Ciudad de México (CDMX) كده", ["Ciudad de México (CDMX)"], ["Ciudad de México (CDMX)"]),   # paired: kept
     ("اسأل (AFS Egypt) و Brazil (Rio) هنا", ["AFS Egypt)", "Brazil (Rio)"], ["AFS Egypt", "Brazil (Rio)"]),
 ])
 def test_coherent_runs_never_take_half_of_a_bracket_pair(text, engine, coherent):
     assert [s for s, latin in isolate_text(text) if latin] == engine                  # approved engine: unchanged
-    segs = isolate_text(text, balanced_brackets=True)
+    segs = isolate_text(text, coherent=True)
     assert [s for s, latin in segs if latin] == coherent
     assert "".join(s for s, _ in segs) == text
 
@@ -76,6 +76,54 @@ def test_coherent_runs_never_take_half_of_a_bracket_pair(text, engine, coherent)
 def test_arabic_with_marks_and_digits_is_never_isolated():
     for text in ("مُدَرِّسٌ في القاهرة", "الموعد ١٠ يناير ٢٠٢٧", "نسبة ٥٠٪ فقط"):
         assert isolate_text(text) == [(text, False)]
+
+
+# ------------------------------------------------------------------------- semantic left-to-right tokens (COHERENT)
+
+TOKENS = ["15–17.5", "3-4", "2027–2028", "2027–28", "2026 – 2027", "1 September 2009", "19–25 June", "September 1, 2009",
+          "10:30 AM", "9–11 am", "18:00 GMT", "80%", "12.5 %", "70–80%", "80%+", "$1,000", "€250", "250 €", "3,000 EGP",
+          "$1,000–$2,000", "2027-02-12", "1,000+", "3D", "10th"]
+
+
+@pytest.mark.parametrize("token", TOKENS)
+@pytest.mark.parametrize("before,after", [("السن ", " سنة"), ("", " بعد النص"), ("قبل النص ", ""), ("الـ", "، وبعدين"),
+                                          ("كلام (", ") كمان"), ("آخر ", ".")])
+def test_semantic_token_is_one_isolated_run(token, before, after):
+    text = before + token + after
+    segs = isolate_text(text, coherent=True)
+    assert [s for s, ltr in segs if ltr] == [token]
+    assert "".join(s for s, _ in segs) == text                      # exact source text, exact surrounding order
+
+
+@pytest.mark.parametrize("text", [
+    "عندنا 12 دولة", "في 2027 بس", "حوالي 1,000 طالب", "معدل 3.5 من 4", "يوم 10/01/2027 الصبح", "الساعة 10:30 الصبح",
+    "دعم 24/7 طول السنة", "من 13 مارس لـ13 يونيو 2027", "من ١٥–١٧ سنة", "نسبة ٨٠٪ منهم", "عام 2026 – 12 دولة شاركت",
+    "عندي 4 - 5 حاجات", "كلام من غير أرقام"])
+def test_normal_numbers_in_arabic_are_not_isolated(text):
+    assert isolate_text(text, coherent=True) == [(text, False)]
+
+
+@pytest.mark.parametrize("text,runs", [
+    ("تاريخ ميلادي بين 1 September 2009 و1 April 2012.", ["1 September 2009", "1 April 2012"]),   # AFS page 13
+    ("الـ4 Forms مرفوعين", ["Forms"]),                              # a count and a word: not one value
+    ("برنامج AFS 2027–2028 في 12 دولة", ["AFS 2027–2028"]),         # a token inside a Latin run stays in it
+    ("طباعة 3D وشبكة 5G", ["3D", "5G"]),                            # the engine drew "D3"
+])
+def test_tokens_and_latin_runs_compose(text, runs):
+    assert [s for s, ltr in isolate_text(text, coherent=True) if ltr] == runs
+
+
+def test_tokens_in_text_without_arabic():
+    """A value alone in its element is isolated; a longer phrase already orders itself and must not be cut up."""
+    assert isolate_text("15–17.5", coherent=True) == [("", False), ("15–17.5", True), ("", False)]
+    for text in ("1 September 2009 → 1 April 2012", "Open until 1 September 2009", "12", "2027"):
+        assert isolate_text(text, coherent=True) == [(text, False)]
+
+
+def test_the_approved_engine_never_sees_semantic_tokens():
+    for token in ("15–17.5", "2027–2028", "80%", "$1,000", "€250"):
+        assert isolate_text(f"نص {token} نص") == [(f"نص {token} نص", False)]
+    assert [s for s, ltr in isolate_text("يوم 1 September 2009") if ltr] == ["September 2009"]
 
 
 # --------------------------------------------------------------------------------------- COHERENT text layout (DOM)
@@ -128,7 +176,7 @@ def test_coherent_rows_keep_one_text_item_with_isolation_inside():
     assert text.get_text() == "السفر إلى São Paulo, Brazil لمدة 4 أسابيع."   # punctuation stays in the row text
     extra = soup.select_one(".extras__item")
     assert [b.get_text() for b in extra.select(f"span.{ROW_TEXT_CLASS} bdi")] == [
-        "AFS Intercultural Programs", "January 2027", "$1,500"]
+        "AFS Intercultural Programs", "100%", "10 January 2027", "$1,500"]
     bullet = soup.select('div[style^="display:flex"]')[-1]
     assert [c.name for c in bullet.children if isinstance(c, Tag)] == ["span", "span"]
     assert bullet.find("span").get("style", "").startswith("flex:none")   # a box-styled bullet is a layout part
@@ -156,9 +204,30 @@ def test_text_layout_comes_from_approved_provenance_only():
     assert text_layout_for({}) == TextLayout.COHERENT
 
 
-def test_references_compile_identically_in_coherent_except_the_approved_brief_rows():
-    """Only the approved Berea 2027 Brief has mixed rows in a CLASS-defined flex container (its own source defect);
-    COHERENT would only WRAP them (the unwrapped output is the approved output). The reproduction stays approved."""
+def test_token_runs_state_their_direction():
+    soup = _compose(_doc('<p>السن 15–17.5 سنة</p><p>شوف Program جديد</p>'))
+    assert [str(b) for b in soup.select(".page-body bdi")] == ['<bdi dir="ltr">15–17.5</bdi>', "<bdi>Program</bdi>"]
+
+
+def test_only_committed_reference_content_keeps_the_approved_layout_as_a_candidate():
+    """A new document is often started from a copy of a reference YAML and inherits its `source` block: it is still a
+    new document."""
+    from apex_one.document.editorial.candidate import candidate_text_layout
+    from apex_one.document.editorial.guide_document import CONTENT_DIR
+
+    for name in GUIDE_REFERENCES:
+        raw = (CONTENT_DIR / f"{name}.yaml").read_bytes()
+        assert candidate_text_layout(raw, load_guide(name)) == TextLayout.APPROVED_ENGINE, name
+        assert candidate_text_layout(raw + b"\n# edited copy\n", load_guide(name)) == TextLayout.COHERENT, name
+    assert candidate_text_layout(b"id: new", _doc("")) == TextLayout.COHERENT
+
+
+def test_references_differ_in_coherent_only_by_row_wrapping_and_tokens(monkeypatch):
+    """With semantic tokens off, COHERENT would only WRAP the approved Berea 2027 Brief's split rows (its own source
+    defect); everything else compiles to the approved output. The reproductions themselves stay approved."""
+    from apex_one.document.editorial import bidi
+
+    monkeypatch.setattr(bidi, "_token_spans", lambda text: [])
     for name in GUIDE_REFERENCES:
         doc = load_guide(name)
         approved = str(_compose(doc))
@@ -166,6 +235,9 @@ def test_references_compile_identically_in_coherent_except_the_approved_brief_ro
         wrapped = coherent.select(f"span.{ROW_TEXT_CLASS}")
         for s in wrapped:
             s.unwrap()
+        for b in coherent.select("bdi[dir=ltr]"):
+            if b.get_text().startswith("$"):                        # "$2,000 a year": the run states its direction
+                del b["dir"]
         assert str(coherent) == approved, name
         assert ROW_TEXT_CLASS not in approved
         assert len(wrapped) == (4 if name == "berea_brief" else 0), (name, len(wrapped))   # p7, p8, 2 x p11
@@ -210,6 +282,9 @@ NEGATIVE = {
     "detached_punct": '<p class="body">انتهى البرنامج<span style="margin-inline-start:48px">.</span> وبعدين</p>',
     # 3b. a bracket pair split across directions: the exact markup the engine rule produced for the AFS candidate
     "split_brackets": '<p class="body">رسوم الوزن الزيادة في الشنط (<bdi>Excessive Baggage Fees)</bdi>.</p>',
+    # 3c. semantic tokens as the approved engine leaves them: the AFS age range and birth dates
+    "reversed_range": '<p class="body">السن 15–17.5 سنة وقت بداية البرنامج</p>',
+    "split_date": '<p class="body">تاريخ ميلادي بين 1 September 2009 وبعدين</p>',
     # 4. horizontally split list-row fragments (columns)
     "split_row": '<div class="body" style="display:flex;gap:14px;width:300px">السفر إلى <bdi>São Paulo, Brazil</bdi>'
                  ' لمدة أربعة أسابيع في صيف 2027 مع برنامج <bdi>AFS Global STEM Academies</bdi> الممول بالكامل</div>',
@@ -217,6 +292,7 @@ NEGATIVE = {
 EXPECTED = {"reversed_word": ("word_order", "critical"), "afs_split_word": ("word_order", "critical"),
             "reordered_runs": ("run_order", "critical"), "reversed_row": ("run_order", "critical"),
             "detached_punct": ("detached_punctuation", "major"), "split_brackets": ("bracket_pair", "major"),
+            "reversed_range": ("token_order", "major"), "split_date": ("token_order", "major"),
             "split_row": ("split_row", "major")}
 
 LEGIT = ('<p class="body">السفر إلى São Paulo, Brazil في يوليو 2027 (لمدة 4 أسابيع) بتكلفة $1,500 أو 25% من المنحة. '
@@ -262,6 +338,47 @@ def test_text_integrity_catches_each_negative_control(case, tmp_path):
     assert all(f["page"] == "page-01" and f["rule"] == "text_integrity" for f in hits)
     if case in ("reversed_word", "afs_split_word"):
         assert hits[0]["measured"]["text"] == "São" and hits[0]["measured"]["drawn"] != "São"
+    if signal == "token_order":
+        assert (hits[0]["measured"]["text"], hits[0]["measured"]["drawn"]) in {
+            ("15–17.5", "17.5–15"), ("1 September 2009", "September 2009 1")}
+
+
+TOKEN_PAGE = "".join(f'<p class="body">قبل {t} بعد، و(<strong>{t}</strong>) كمان.</p>' for t in TOKENS)
+PLAIN_PAGE = ('<p class="body">عندنا 12 دولة في 2027، وحوالي 1,000 طالب بمعدل 3.5 من 4 يوم 10/01/2027 الساعة 10:30، '
+              'ودعم 24/7 من 13 مارس لـ13 يونيو 2027.</p>')
+
+
+@requires_browser
+@pytest.mark.browser
+def test_semantic_tokens_are_drawn_in_source_order_in_coherent_only(tmp_path):
+    whole = _render(tmp_path / "c", TOKEN_PAGE, TextLayout.COHERENT)
+    assert _text_findings(whole) == []
+    assert whole.text_integrity[0]["tokens"] == 2 * len(TOKENS)     # every token was found and measured
+    engine = _text_findings(_render(tmp_path / "a", TOKEN_PAGE, TextLayout.APPROVED_ENGINE))
+    reversed_ = {f["measured"]["text"] for f in engine if f["measured"]["signal"] == "token_order"}
+    assert {"15–17.5", "2027–2028", "1 September 2009", "10:30 AM", "80%", "$1,000"} <= reversed_
+
+
+@requires_browser
+@pytest.mark.browser
+def test_plain_numbers_need_no_isolation(tmp_path):
+    """The reason they are not tokens: un-isolated, Chromium already draws them left-to-right inside Arabic."""
+    from playwright.sync_api import sync_playwright
+
+    from apex_one.compute.hardware import find_chromium
+    from apex_one.document.editorial.render import TEXT_INTEGRITY_JS
+
+    res = _render(tmp_path, PLAIN_PAGE, TextLayout.COHERENT)
+    assert "<bdi" not in res.html_path.read_text(encoding="utf-8").split("<body", 1)[1]
+    assert _text_findings(res) == [] and res.text_integrity[0]["tokens"] == 0
+    with sync_playwright() as p:
+        exe = find_chromium()
+        b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
+        pg = b.new_page()
+        pg.goto(res.html_path.resolve().as_uri())
+        audit = pg.evaluate(TEXT_INTEGRITY_JS, "[0-9]+(?:[.,:/][0-9]+)*")   # measure every number as if it were a token
+        b.close()
+    assert audit[0]["tokens"] == 11 and audit[0]["issues"] == []
 
 
 @requires_browser
@@ -277,7 +394,7 @@ def test_legitimate_mixed_script_text_has_no_text_integrity_finding(tmp_path):
 def test_the_same_rows_split_in_the_approved_engine_layout_and_stay_whole_in_coherent(tmp_path):
     """The AFS defect class, end to end: the approved engine's rows are split (reported); COHERENT rows are whole."""
     approved = _text_findings(_render(tmp_path / "a", ROWS, TextLayout.APPROVED_ENGINE))
-    assert {f["measured"]["signal"] for f in approved} == {"split_row", "detached_punctuation"}
+    assert {f["measured"]["signal"] for f in approved} == {"split_row", "detached_punctuation", "token_order"}
     assert sum(f["measured"]["signal"] == "split_row" for f in approved) == 5   # 2 covered, 2 extras, the bullet row
     assert _text_findings(_render(tmp_path / "c", ROWS, TextLayout.COHERENT)) == []
 
@@ -299,6 +416,7 @@ def test_text_integrity_findings_map_signals_to_profile_severities():
     audit = [{"index": 3, "chars": 10, "issues": [
         {"signal": "word_order", "script": "Latin", "text": "São", "drawn": "ãSo", "context": "x"},
         {"signal": "run_order", "text": "ab", "direction": "ltr", "context": "x"},
+        {"signal": "token_order", "text": "15–17", "drawn": "17–15", "context": "x"},
         {"signal": "detached_punctuation", "text": ".", "gap_px": 40, "font_px": 15, "context": "x"},
         {"signal": "bracket_pair", "text": "(Fees)", "outside": 4, "context": "x"},
         {"signal": "split_row", "fragments": 3, "columns": True, "display": "flex", "cls": "", "context": "x"},
@@ -307,6 +425,7 @@ def test_text_integrity_findings_map_signals_to_profile_severities():
                                                                      text_integrity=audit)]
     assert got == [("editorial.text_integrity.word_order", "critical", "page-03"),
                    ("editorial.text_integrity.run_order", "critical", "page-03"),
+                   ("editorial.text_integrity.token_order", "major", "page-03"),
                    ("editorial.text_integrity.detached_punctuation", "major", "page-03"),
                    ("editorial.text_integrity.bracket_pair", "major", "page-03"),
                    ("editorial.text_integrity.split_row", "major", "page-03"),

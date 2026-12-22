@@ -1,4 +1,4 @@
-() => {
+(tokenSource) => {
   // Text-integrity audit (editorial QA, rule `text_integrity`): compares the LOGICAL text (DOM order) with what
   // Chromium actually laid out (glyph boxes from Range.getClientRects), page body by page body. Read-only: it never
   // touches the DOM, so the printed PDF is unaffected. Deterministic for one render. Four signals:
@@ -9,6 +9,9 @@
   //                         logically successive Arabic letters on one line drawn left-to-right. Arabic letters sit
   //                         at the paragraph's base level, so the Unicode Bidi Algorithm always draws them in
   //                         logical order right-to-left; a violation means Arabic runs are visually reordered.
+  //   token_order           a semantic left-to-right token (semantic_tokens.py: "15–17.5", "1 September 2009", "80%",
+  //                         "$1,000"; the pattern is passed in as `tokenSource`) whose glyphs on one line are not
+  //                         drawn left-to-right in source order ("17.5–15"). Plain numbers are not tokens.
   //   detached_punctuation  punctuation written against a word or number (no space between) drawn more than
   //                         `gapEm` em away from every glyph of its own paragraph line AND from its neighbour word.
   //   bracket_pair          a bracket pair of one paragraph, both halves on one line, that does not enclose its own
@@ -66,7 +69,7 @@
       let i = 0;
       for (const ch of n.data) {
         const len = ch.length;
-        if (RE_WS.test(ch)) { chars.push({ws: true}); i += len; continue; }
+        if (RE_WS.test(ch)) { chars.push({ws: true, ch: ' ', node: n, root}); i += len; continue; }
         range.setStart(n, i); range.setEnd(n, i + len); i += len;
         const r = [...range.getClientRects()].find(q => q.width > 0 || q.height > 0);
         if (!r) continue;
@@ -75,6 +78,7 @@
       }
     }
     const issues = [];
+    let tokens = 0;
     const push = o => { if (issues.length < MAX) issues.push(o); };
 
     // ---- word_order: words of one script, logically contiguous inside one paragraph
@@ -129,6 +133,38 @@
                 direction: cs(root).direction, context: short(root.textContent)});
           break;
         }
+      }
+    }
+
+    // ---- token_order: tokens are found in the paragraph's logical text, across inline text pieces (<bdi>, <strong>,
+    // plain <span>) but never across a classed or box-styled element such as a number badge
+    const inlineOnly = c => {
+      for (let e = c.node.parentElement; e && e !== c.root; e = e.parentElement) if (!isTextPiece(e)) return false;
+      return true;
+    };
+    // items of a flex / grid row are separate boxes: a value never runs from one into the next (see split_row)
+    const itemOf = c => { let n = c.node; while (n.parentNode && n.parentNode !== c.root) n = n.parentNode; return n; };
+    const joined = (a, b) => a.node === b.node ||
+      (inlineOnly(a) && inlineOnly(b) && !(isRow(a.root) && itemOf(a) !== itemOf(b)));
+    const texts = new Map();
+    for (const c of tokenSource ? chars : []) {
+      if (!c.root) continue;
+      let t = texts.get(c.root);
+      if (!t) texts.set(c.root, t = {s: '', at: [], prev: null});
+      if (t.prev && !joined(t.prev, c)) { t.s += '\u0000'; t.at.push(null); }
+      t.prev = c;
+      if (c.ws && t.s.endsWith(' ')) continue;                      // collapsed white space
+      t.s += c.ch;
+      for (let k = 0; k < c.ch.length; k++) t.at.push(c);
+    }
+    for (const [root, t] of texts) {
+      for (const m of t.s.matchAll(new RegExp(tokenSource, 'gu'))) {
+        const g = t.at.slice(m.index, m.index + m[0].length).filter(c => c && !c.ws && c.kind !== 'M');
+        tokens += 1;
+        if (!g.some((c, k) => k && sameLine(g[k - 1], c) && c.x0 < g[k - 1].x0 - TOL)) continue;
+        const drawn = [...g].sort((a, b) => sameLine(a, b) ? a.cx - b.cx : a.cy - b.cy)
+          .map((c, k, l) => (k && hGap(l[k - 1], c) > 0.15 * c.fs ? ' ' : '') + c.ch).join('');
+        push({signal: 'token_order', text: m[0], drawn, context: short(root.textContent)});
       }
     }
 
@@ -204,7 +240,7 @@
       push({signal: 'split_row', fragments: bare.length + pieces.length, columns,
             display: cs(el).display, cls: String(el.className).slice(0, 40), context: short(el.textContent)});
     }
-    out.push({index: pi + 1, chars: chars.filter(c => !c.ws).length, issues});
+    out.push({index: pi + 1, chars: chars.filter(c => !c.ws).length, tokens, issues});
   });
   return out;
 }

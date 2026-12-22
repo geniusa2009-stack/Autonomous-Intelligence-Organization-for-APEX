@@ -339,16 +339,26 @@ def test_tgs_reference_output_is_stamped_and_production_is_refused(letter, tmp_p
 @requires_browser
 @pytest.mark.browser
 def test_text_integrity_on_the_approved_reference(letter, a4):
-    """The approved TGS source itself has flex rows whose text is split into several items (visible as wide gaps in
-    the approved render). The reproduction keeps them, and QA reports exactly those: nothing else, Letter = A4."""
+    """The approved TGS source itself has flex rows whose text is split into several items (visible as wide gaps) and
+    values drawn in reverse ("28–2027", "%90", "94,050$"). The reproduction keeps them, and QA reports exactly
+    those: nothing else, Letter = A4."""
     from apex_one.qa.editorial import load_profile, text_integrity_findings
 
-    expected = [("page-04", "split_row", "minor"),
+    expected = [("page-01", "token_order", "major"),
+                ("page-01", "token_order", "major"),
+                ("page-02", "token_order", "major"),
+                ("page-03", "token_order", "major"),
+                ("page-04", "split_row", "minor"),
                 ("page-05", "split_row", "minor"),
+                ("page-08", "token_order", "major"),
+                ("page-08", "token_order", "major"),
+                ("page-11", "token_order", "major"),
                 ("page-12", "detached_punctuation", "major"),
                 ("page-12", "split_row", "minor"),
                 ("page-14", "split_row", "minor"),
-                ("page-19", "split_row", "major")]
+                ("page-14", "token_order", "major"),
+                ("page-19", "split_row", "major"),
+                ("page-20", "token_order", "major")]
     rule = load_profile()["rules"]["text_integrity"]
     for res in (letter, a4):
         assert sum(p["chars"] for p in res.text_integrity) > 1000

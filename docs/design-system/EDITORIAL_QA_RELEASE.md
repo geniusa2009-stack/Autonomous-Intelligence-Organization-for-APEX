@@ -63,7 +63,7 @@ Severities are defined centrally in `severity_model`. Each rule names one.
 | severity | meaning | rules | would block in BLOCKING |
 |---|---|---|---|
 | critical | release safety | colors, gradients, body_text (< 14 px running text), page_integrity (footer/robot/overflow), fonts, text_integrity `word_order` / `run_order` | **yes** (`blocking_severities: [critical]`) |
-| major | visible design-system violation | corner_radius, box_shadow, text_integrity `detached_punctuation` / `bracket_pair` / `split_row` in columns | no |
+| major | visible design-system violation | corner_radius, box_shadow, text_integrity `token_order` / `detached_punctuation` / `bracket_pair` / `split_row` in columns | no |
 | minor | heuristic signal with known limits | card_density (semantic, limit 16), text_integrity `split_row` on one line | no |
 | informational | measurement only | none yet | no |
 
@@ -211,7 +211,12 @@ corrupted: "São Paulo" was drawn as "PauloãS o", and mixed Arabic / English ro
 - Guide documents compile in one of two text layouts. `COHERENT` keeps the running text of a flex / grid row in one
   `<span class="ed-row-text">` and never isolates half of a bracket pair. `APPROVED_ENGINE` is the approved engine's
   output, and applies only to content whose `source` records the approved archive, sha256 and reference folder.
-  Release candidates always compile `COHERENT`; `candidate.json` records it as `text_layout`.
+  A release candidate compiles `COHERENT` unless its content file is, byte for byte, the committed content of an
+  approved reference. An edited copy of a reference is a new document. `candidate.json` records `text_layout`.
+- `COHERENT` isolates semantic left-to-right tokens whole (`semantic_tokens.py`, 2026-12-22): dates with an English
+  month name, AM/PM and zoned times, ranges, percentages, currency and plus-signed amounts, and digit-letter compounds
+  (`3D`). Plain numbers (`2027`, `1,000`, `10:30`, `24/7`, `10/01/2027`), a number before an Arabic word (`13 مارس`)
+  and Arabic-Indic digits are not tokens: they already keep their order.
 
 **The `text_integrity` rule** compares logical text with the glyph boxes Chromium laid out
 (`text_integrity.js`, read-only, stored as `qa/text_integrity.json`):
@@ -220,6 +225,7 @@ corrupted: "São Paulo" was drawn as "PauloãS o", and mixed Arabic / English ro
 |---|---|---|
 | `word_order` | the letters of one Latin or Arabic word are not drawn in its script's direction | critical |
 | `run_order` | Arabic runs of one right-to-left paragraph are drawn out of logical order | critical |
+| `token_order` | the glyphs of one semantic token are not drawn left to right in source order ("17.5–15") | major |
 | `detached_punctuation` | punctuation is more than 0.75 em from the run it is written against | major |
 | `bracket_pair` | a bracket pair does not enclose its own content | major |
 | `split_row` | one row's text is laid out as several flex / grid items | major in columns, minor on one line |
@@ -228,11 +234,11 @@ corrupted: "São Paulo" was drawn as "PauloãS o", and mixed Arabic / English ro
 re-render of the same YAML. Each signal has a synthetic failing fixture, and a page of legitimate mixed text reports
 nothing (`tests/test_editorial_text_integrity.py`).
 
-**Approved references.** STAR, the Berea Guide, the engine demo and the Directory have 0 findings. Rows split in the
-approved sources themselves are reported: Berea Brief 4 minor, TGS 2 major and 4 minor, FLEX 1 minor. The
+**Approved references.** STAR, the Berea Guide and the Directory have 0 findings. Defects in the approved sources
+themselves are reported. Split rows: Berea Brief 4 minor, TGS 2 major and 4 minor, FLEX 1 minor. Values drawn in
+reverse (`token_order`, major): TGS 9, FLEX 10, Berea Brief 1, engine demo 1. The
 reproductions keep them, because they must match the approved PDFs. None is critical.
 
-**What the rule does not cover.** Number ranges and digit-led dates inside Arabic text ("15–17.5",
-"1 September 2009") follow the bidi algorithm, so they can be drawn right to left. That is valid layout, so there is
-no finding, but it can read awkwardly (KNOWN_ISSUES). DocPage content is audited, but not repaired: it isolates its
-own runs.
+**One grammar.** The compiler and the audit use the same token pattern (`semantic_tokens.py`), so they agree about what
+a token is. A value outside that grammar is neither isolated nor reported (limits: KNOWN_ISSUES #46). DocPage content is
+audited, but not repaired: it isolates its own runs.

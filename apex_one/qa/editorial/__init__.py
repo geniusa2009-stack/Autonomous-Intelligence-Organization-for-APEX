@@ -116,6 +116,7 @@ def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
 TEXT_SIGNAL_MESSAGES = {
     "word_order": lambda i: f"{i['script']} word {i['text']!r} is drawn as {i['drawn']!r} (letters out of order)",
     "run_order": lambda i: f"right-to-left runs drawn out of logical order around {i['text']!r}",
+    "token_order": lambda i: f"left-to-right value {i['text']!r} is drawn as {i['drawn']!r}",
     "detached_punctuation": lambda i: f"punctuation {i['text']!r} drawn {i['gap_px']}px from its text "
                                       f"(font {i['font_px']:g}px)",
     "bracket_pair": lambda i: f"brackets drawn apart from their content {i['text']!r} "

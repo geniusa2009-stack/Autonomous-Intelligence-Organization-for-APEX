@@ -19,7 +19,7 @@ from apex_one.qa.editorial import report as R
 from apex_one.settings import REPO_ROOT
 
 CONTENT = REPO_ROOT / "apex_one" / "document" / "editorial" / "content"
-DEMO = CONTENT / "engine_demo.yaml"
+DEMO = CONTENT / "engine_demo.yaml"      # the _new_document fixture swaps in a NEW document with this content
 DEMO_HTML_SHA = "70fe03d6c8863ca09f1fb486950a3eae67e242187080f7fcfa873b85d1bec7e4"   # the Engine Demo build (50edf25)
 DEMO_SEMANTIC = [4, 2, 5, 3, 2, 2, 5, 3, 2, 1]
 GATES_NO = {g: "NO" for g in ("BRAND_ASSETS_VALIDATED", "AUTHORIZED_APPROVER_CONFIGURED", "REAL_OPPORTUNITY_VALIDATED")}
@@ -45,6 +45,18 @@ def _profile_variant(tmp: Path, edit) -> Path:
     p = tmp / "profile.yaml"
     p.write_text(yaml.safe_dump(prof, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return p
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _new_document(tmp_path_factory):
+    """These tests are about new candidates. The committed reference file, byte for byte, would keep the approved
+    engine's text layout; a copy with one more comment line is a new document (COHERENT)."""
+    global DEMO
+    committed = DEMO
+    DEMO = tmp_path_factory.mktemp("content") / "new-document.yaml"
+    DEMO.write_bytes(committed.read_bytes() + b"\n# a new document started from the engine demo\n")
+    yield
+    DEMO = committed
 
 
 @pytest.fixture(scope="module")
@@ -104,20 +116,30 @@ def test_clean_candidate_passes_with_valid_evidence_and_unchanged_bytes(clean):
     d, dec = clean
     rep = _report(d)
     assert rep["findings"] == [] and rep["summary"]["result"] == "PASS"
-    assert rep["candidate"]["compiled_html_sha256"] == DEMO_HTML_SHA == R.sha256_file(d / "final.html")
+    assert rep["candidate"]["compiled_html_sha256"] == R.sha256_file(d / "final.html")
     assert rep["candidate"]["content_sha256"] == R.sha256_file(DEMO)
     assert dec["editorial_qa"]["evidence"] == "VALID" and dec["editorial_qa"]["problems"] == []
     assert list(dec["candidate"]["stages"]) == ["content_validation", "field_binding", "compile", "render",
                                                 "analysis", "editorial_qa", "release_evidence", "release_decision"]
 
 
+def test_committed_reference_candidate_is_the_approved_reproduction(tmp_path):
+    """The approved content file itself still compiles to the approved bytes; QA reports the one value its source draws
+    in reverse. The same content as a new document (every other test here) is COHERENT and has no finding."""
+    build_candidate(CONTENT / "engine_demo.yaml", tmp_path)
+    assert R.sha256_file(tmp_path / "final.html") == DEMO_HTML_SHA
+    assert json.loads((tmp_path / R.CANDIDATE_NAME).read_text(encoding="utf-8"))["text_layout"] == "approved-engine"
+    assert [(f["page"], f["measured"]["signal"], f["measured"]["text"]) for f in _report(tmp_path)["findings"]] == [
+        ("page-02", "token_order", "15px")]
+
+
 def test_docpage_candidate_runs_the_same_flow(tmp_path):
     dec = build_candidate(CONTENT / "tgs_spotlight.yaml", tmp_path)
     rep = _report(tmp_path)
     assert rep["candidate"]["family"] == "docpage" and rep["candidate"]["page_count"] == 23
-    # the approved TGS source has split text rows of its own; text_integrity reports exactly those, nothing else fires
+    # the approved TGS source has split rows and reversed values of its own; text_integrity reports exactly those
     assert {f["rule"] for f in rep["findings"]} == {"text_integrity"}
-    assert rep["summary"]["counts"] == {"critical": 0, "major": 2, "minor": 4, "informational": 0}
+    assert rep["summary"]["counts"] == {"critical": 0, "major": 11, "minor": 4, "informational": 0}
     assert dec["editorial_qa"]["evidence"] == "VALID" and dec["editorial_qa"]["blocking"] is False
 
 
@@ -305,8 +327,9 @@ def test_report_json_schema(clean):
     assert set(m) == {"page_count", "pages", "semantic_density_max", "fonts_observed", "fonts_allowed", "geometry",
                       "network", "text_integrity"}
     assert m["text_integrity"]["characters_measured"] > 1000
-    assert m["text_integrity"]["issues_by_signal"] == {"word_order": 0, "run_order": 0, "detached_punctuation": 0,
-                                                       "bracket_pair": 0, "split_row": 0}
+    assert m["text_integrity"]["semantic_tokens_measured"] == 6
+    assert m["text_integrity"]["issues_by_signal"] == {"word_order": 0, "run_order": 0, "token_order": 0,
+                                                       "detached_punctuation": 0, "bracket_pair": 0, "split_row": 0}
     assert m["network"]["blocked_requests"] == 0 and m["geometry"]["overflow_pages"] == []
     assert set(rep["disposition"]) == {"mode", "qa_result", "blocks_release", "release_effect", "blocking_findings"}
     assert set(rep["summary"]["counts"]) == set(R.SEVERITIES)
@@ -372,7 +395,7 @@ def test_profile_rules_are_unchanged_by_the_integration():
     r = dict(prof["rules"])
     # added 2026-12-21 after the first independent run; every earlier rule keeps its severity and threshold
     assert r.pop("text_integrity")["signals"] == {
-        "word_order": "critical", "run_order": "critical", "detached_punctuation": "major", "bracket_pair": "major",
+        "word_order": "critical", "run_order": "critical", "token_order": "major", "detached_punctuation": "major", "bracket_pair": "major",
         "split_row": {"columns": "major", "single_line": "minor"}}
     assert {k: v["severity"] for k, v in r.items()} == {
         "colors": "critical", "gradients": "critical", "corner_radius": "major", "box_shadow": "major",

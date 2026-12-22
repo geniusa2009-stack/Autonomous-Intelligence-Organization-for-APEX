@@ -15,7 +15,7 @@
     "PRODUCTION_READY": "NO"
   },
   "test_command": ".venv/bin/python -m pytest",
-  "last_test_result": "581 passed, 4 failed, 1 skipped of 586 collected (local macOS session 2026-12-22, mixed-script text integrity phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox, run as five parallel pytest processes). Failures: 3 server-reliability tests blocked by the sandbox environment (test_fault_injection_drill_classifies_every_fault_without_false_zeros, test_measured_memory_lifecycle_of_own_fake_server, test_memory_that_does_not_come_back_is_flagged: os.killpg PermissionError and /proc/meminfo absent on macOS; KNOWN_ISSUES #12) and the test-count consistency check (this record is not 586 passed, KNOWN_ISSUES #13). Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
+  "last_test_result": "752 passed, 3 failed, 1 skipped of 756 collected (local macOS session 2026-12-22, semantic left-to-right token phase, Playwright 1.65.2 / Chromium 1255, inside the Claude Code sandbox, run as five parallel pytest processes). Failures: 2 server-reliability tests blocked by the environment (test_measured_memory_lifecycle_of_own_fake_server, test_memory_that_does_not_come_back_is_flagged: ResourceBlocked, /proc/meminfo absent on macOS; KNOWN_ISSUES #12) and the test-count consistency check (this record is not 756 passed, KNOWN_ISSUES #13). test_fault_injection_drill_classifies_every_fault_without_false_zeros passed in this run and is intermittent in the sandbox. Skipped: WeasyPrint fallback (no Pango/GObject). NOT green; an unrestricted full run is pending.",
   "golden_ultra": {
     "targets": {
       "reader_comprehension": 98.889,
