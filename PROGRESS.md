@@ -319,3 +319,17 @@ Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 
 | Known remainder | OPEN | the approved references keep the PDFKit defect (KNOWN_ISSUES #47) |
 
 Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 558 passed, 0 failed. Full suite `python -m pytest` → 813 passed, 3 failed, 1 skipped of 817 collected (inside the Claude Code sandbox; 2 environment-blocked server-reliability tests and the stale test-count check; not green).
+
+---
+
+## Session 19: no silently cut content (2026-12-26)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Overfull pages squeezed boxes and hid their last lines | FIXED for new documents | `COHERENT_CSS` in `guide_document.py`: page blocks keep their height, so the page overflows and QA reports it |
+| Hidden text in QA | ADDED to `page_integrity` (REPORT_ONLY) | `hiddenText` in `geometry.js`; `tests/test_editorial_hidden_content.py` (15 tests); QA profile unchanged |
+| Real candidates | RERUN | the first Culver Batten pass now fails on pages 6 and 16; the final Culver and Exeter pages are pixel-identical; AFS page 5 was re-spaced to fit |
+| References | UNCHANGED | files and builds as before; no hidden text in the six template-engine references (159 pages) |
+| Known remainder | OPEN | only text is measured, and cuts of 2 px or less are tolerated (KNOWN_ISSUES #48) |
+
+Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed, after one test was updated for the new rule and its file rerun. Full suite `python -m pytest` → 827 passed, 4 failed, 1 skipped of 832 collected (inside the Claude Code sandbox; 3 environment-blocked server-reliability tests and the stale test-count check; not green).

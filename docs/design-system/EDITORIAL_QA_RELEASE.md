@@ -304,3 +304,10 @@ run. 12 negative and 7 legitimate controls run in both engines (`tests/test_edit
 
 **Limits.** Grey rasters do not see a pure hue change of equal lightness. Text with too little contrast to measure is
 counted as `unjudged`, not as passed. Only PDFKit and MuPDF are compared, not Acrobat, Chrome's viewer or a printer.
+
+## 12. Hidden text (2026-12-26)
+
+`page_integrity` also fails when text is cut off by a box that clips it. `geometry.js` compares every text line in the
+page body with each clipping ancestor and records the worst cut per box as `hiddenText` (box class, px, start of the
+text). Cuts of 2 px or less, `aria-hidden` text and shapes without text are ignored. The report lists the pages under
+`measurements.geometry.hidden_text_pages`. Tests: `tests/test_editorial_hidden_content.py`. Background: KNOWN_ISSUES 48.

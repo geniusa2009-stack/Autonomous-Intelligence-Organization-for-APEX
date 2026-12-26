@@ -165,6 +165,7 @@ def build_report(*, mode: QAMode, profile: dict[str, Any], profile_sha256: str, 
             "fonts_observed": {k: rendered_fonts[k] for k in sorted(rendered_fonts)},
             "fonts_allowed": sorted(allowed_fonts),
             "geometry": {"overflow_pages": [p["page"] for p in pages if p["overflowing"]],
+                         "hidden_text_pages": [sh["index"] for sh in sheets if sh.get("hiddenText")],
                          "chrome_ok_pages": sum(1 for p in pages if p["footers"] == 1 and p["robots"] == 1)},
             "network": {"blocked_requests": len(blocked_requests), "offline": True,
                         "requests": sorted(set(blocked_requests))[:20]},
@@ -219,7 +220,7 @@ def _threshold(profile: dict[str, Any], rule: str) -> Any:
             "body_text": {"min_px": r["body_text"]["min_px"]},
             "card_density": {"max_per_page": r["card_density"]["max_cards_per_page"],
                              "count": r["card_density"].get("count", "class_or_geometry")},
-            "page_integrity": {"footers": 1, "robots": 1, "overflow": 0},
+            "page_integrity": {"footers": 1, "robots": 1, "overflow": 0, "hidden_text": 0},
             "fonts": "declared faces only, custom (no system fallback)",
             "text_integrity": {"signals": r["text_integrity"]["signals"] if "text_integrity" in r else None},
             "renderer_compatibility": {"tolerances": r.get("renderer_compatibility", {}).get("tolerances")}}[rule]
@@ -248,7 +249,8 @@ def summary_markdown(report: dict[str, Any]) -> str:
              f"- Density (semantic units): max {m['semantic_density_max']} per page (limit "
              f"{next(r['threshold']['max_per_page'] for r in q['rules_evaluated'] if r['rule'] == 'card_density')})",
              f"- Fonts: {', '.join(m['fonts_observed']) or 'none'} · overflow pages: "
-             f"{m['geometry']['overflow_pages'] or 'none'} · network requests blocked: "
+             f"{m['geometry']['overflow_pages'] or 'none'} · hidden text pages: "
+             f"{m['geometry']['hidden_text_pages'] or 'none'} · network requests blocked: "
              f"{m['network']['blocked_requests']}",
              *_compat_lines(report.get("renderer_compatibility")), "",
              "## Findings", ""]

@@ -33,6 +33,9 @@ PAGE_VARIANTS = ("cover-page", "content-page", "full-visual-page")
 # Reference typography for template-engine guides: the engine's own family names, loaded from the pinned files.
 GUIDE_FONT_FACES = (("DejaVu Sans", "400", "latin-400"), ("DejaVu Sans", "700", "latin-700"),
                     ("Noto Naskh Arabic", "400 700", "arabic"))
+# Added to new (COHERENT) documents only. A box with `overflow:hidden` has no automatic minimum height in the flex column
+# of a page body, so an overfull page squeezed it and hid its last lines. Unsqueezed, the page overflows and QA sees it.
+COHERENT_CSS = "\n/* page blocks keep their full height */\n.page-body>*{flex-shrink:0}\n"
 
 
 @lru_cache(maxsize=4)
@@ -86,7 +89,7 @@ def compose_guide(doc: dict[str, Any], tokens: EditorialTokens, profile: PagePro
     # the document's own stylesheet is optional (null when the source uses the engine stylesheet only)
     own_css = (STYLES_DIR / meta["stylesheet"]).read_text(encoding="utf-8") if meta.get("stylesheet") else ""
     css = (guide_font_faces() + "\n" + (STYLES_DIR / "engine.css").read_text(encoding="utf-8") + "\n" +
-           own_css + profile_css(profile))
+           own_css + profile_css(profile) + (COHERENT_CSS if layout == TextLayout.COHERENT else ""))
     html = (f'<!DOCTYPE html><html lang="{escape(meta.get("lang", "ar"))}"><head><meta charset="utf-8">'
             f'{html_marker(mode)}<meta name="apex-page-profile" content="{profile.id}">'
             f'<meta name="apex-scaling" content="zoom"><title>{escape(meta["title"])}</title>'

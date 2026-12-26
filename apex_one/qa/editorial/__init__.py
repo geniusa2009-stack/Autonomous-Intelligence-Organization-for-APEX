@@ -105,6 +105,9 @@ def findings(style_audit: list[dict[str, Any]], geometry: dict[str, Any], render
         if sh["overflowing"]:
             add("page_integrity", "editorial.page_integrity", sev, pid, len(sh["overflowing"]), 0,
                 f"content outside the page body: {sh['overflowing'][:2]}")
+        for h in sh.get("hiddenText", []):
+            add("page_integrity", "editorial.page_integrity", sev, pid, {"hidden_text_px": h["px"], "box": h["box"]},
+                {"hidden_text_px": 0}, f"text cut off inside .{h['box']} by {h['px']} px: {h['text']!r}")
     foreign = sorted(f for f, rec in rendered_fonts.items() if f not in allowed_fonts or not rec.get("custom"))
     if foreign:
         add("fonts", "editorial.fonts", sev, None, foreign, sorted(allowed_fonts),

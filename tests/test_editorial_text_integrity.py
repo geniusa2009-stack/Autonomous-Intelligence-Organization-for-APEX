@@ -229,6 +229,7 @@ def test_references_differ_in_coherent_only_by_row_wrapping_and_tokens(monkeypat
 
     monkeypatch.setattr(bidi, "_token_spans", lambda text: [])
     monkeypatch.setattr(guide_document, "pdf_safe_silver", lambda html: html)
+    monkeypatch.setattr(guide_document, "COHERENT_CSS", "")          # tests/test_editorial_hidden_content.py
     for name in GUIDE_REFERENCES:
         doc = load_guide(name)
         approved = str(_compose(doc))

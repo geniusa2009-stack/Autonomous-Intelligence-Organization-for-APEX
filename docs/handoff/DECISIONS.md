@@ -483,6 +483,12 @@ requirements. **Current status:** draft and inactive; the activation verdict is 
   percentage, because a covered heading is a small share of a page.
 - **The rule reports only.** It has its own `operating_mode: REPORT_ONLY`, so enabling BLOCKING would not enable it.
 
+## Page blocks are never squeezed (2026-12-26)
+- An overfull page must fail QA, not hide content. New (COHERENT) documents get `.page-body>*{flex-shrink:0}`; approved
+  references are compiled as before, byte for byte. The remedy for an overfull page is less content or another page.
+- Hidden text is reported under the existing `page_integrity` rule, so the QA profile and its hash are unchanged.
+  Editorial QA stays REPORT_ONLY.
+
 ## Owner proposals: status after the local session
 
 - **React + TypeScript:** rejected for now (see the stack decision above).

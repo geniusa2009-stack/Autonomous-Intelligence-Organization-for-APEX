@@ -31,6 +31,27 @@
         overflowing.push({cls: String(el.className || el.tagName).slice(0, 60), b: r.b - bodyR.b, r: r.r - bodyR.r,
                           x: bodyR.x - r.x});
     }
+    // text cut off inside the body: glyph lines that pass the edge of a box that clips them (px of the worst cut).
+    // `overflowing` cannot see it, because it measures only what can paint. Shapes and aria-hidden text are decoration.
+    const cut = new Map();
+    const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+      const host = t.parentElement;
+      if (!t.data.trim() || host.closest('[aria-hidden="true"]') || getComputedStyle(host).visibility !== 'visible') continue;
+      const range = document.createRange();
+      range.selectNodeContents(t);
+      const lines = [...range.getClientRects()].filter(q => q.width > 0 && q.height > 0);
+      for (let a = host; a && a !== body; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.display === 'inline' || (cs.overflowX === 'visible' && cs.overflowY === 'visible')) continue;
+        const c = a.getBoundingClientRect();
+        const px = Math.max(0, ...lines.map(q => Math.max(q.bottom - c.bottom, c.top - q.top, q.right - c.right, c.left - q.left)));
+        if (px > 2 && px > ((cut.get(a) || {}).px || 0))
+          cut.set(a, {box: String(a.className || a.tagName).slice(0, 60), px: Math.round(px * 10) / 10,
+                      text: t.data.trim().slice(0, 80)});
+      }
+    }
+    const hiddenText = [...cut.values()];
     const clipped = [];
     for (const el of page.querySelectorAll('.dir-entry__name, .dir-entry__expansion, .dir-heading__title, .ed-rh-program')) {
       if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) clipped.push(el.textContent);
@@ -51,7 +72,7 @@
         name: nameEl(e).textContent, ...R(e)})),
       range: (() => { const r = page.querySelector('[data-ed-range]');
         return r ? {first: +r.dataset.first, last: +r.dataset.last, total: +r.dataset.total, text: r.innerText} : null; })(),
-      overflowing, clipped,
+      overflowing, clipped, hiddenText,
     });
   }
   // every footer/robot in the whole document, so a fragment outside any page is caught too

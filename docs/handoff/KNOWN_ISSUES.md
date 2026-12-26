@@ -312,6 +312,18 @@ EDITORIAL_QA_RELEASE.md, 11. The earlier AFS review missed it because it used on
 approved bytes; correcting them is an owner decision. The `renderer_compatibility` rule runs only where PDFKit exists
 (macOS), and never blocks.
 
+## 48. Overfull pages silently cut text inside their boxes (fixed for new documents)
+Found by the Culver Batten candidate (first pass, page 6: a row cut by 8.6 px while QA said PASS). `.facts`, `.checklist`,
+`.important` and other boxes with `overflow:hidden` have no automatic minimum height in the page body's flex column, so
+an overfull page squeezed them and hid their last lines. The page never overflowed, and `geometry.js` measured only what
+could paint. Every renderer agreed, because Chromium's own layout was cut.
+**Status:** fixed for candidates and new guide documents (`COHERENT_CSS` in `guide_document.py`: page blocks keep their
+height, so the page overflows and `page_integrity` reports it). In every document, text cut by a clipping box is now a
+`page_integrity` finding of its own (`hiddenText`). The approved references have none and keep their bytes. Limits:
+- Only text is measured. A cut image or shape is not reported.
+- A cut of 2 px or less is tolerated.
+- AFS page 5 had been squeezed by 14 px without losing text. Its candidate was re-spaced to fit.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |
