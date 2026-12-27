@@ -318,3 +318,70 @@ def test_guide_document_shape_is_the_one_the_compiler_validates():
 
     src = _one({"type": "prose", "text": "كلام"})
     validate_guide(guide_doc(src, _pages(src), gap=8))
+
+
+def test_transparent_letters_do_not_vanish_when_their_gradient_is_replaced():
+    """The gradient sits in the class, `color:transparent` on the element: with the first gone the second hides the text."""
+    from apex_one.document.editorial.pdf_safe import pdf_safe_silver
+
+    page = '<div class="silver-text" style="font-size:28px;color: transparent">Action</div><i style="border-color:transparent">x</i>'
+    assert pdf_safe_silver(page) == page.replace(";color: transparent", "")
+
+
+def test_ink_tolerates_a_rounded_position_but_not_a_missing_letter():
+    import numpy as np
+
+    from apex_one.document.composition.completeness import MIN_INK, ink_match
+
+    page = np.full((60, 200), 255.0)
+    for x in range(20, 160, 9):
+        page[20:40, x:x + 4] = 0
+    moved, holed = np.roll(page, 1, axis=1), page.copy()
+    holed[20:40, 80:95] = 255
+    line = [[10, 9, 82, 21]]
+    assert ink_match((page, moved), line) >= MIN_INK > ink_match((page, holed), line)
+
+
+def test_two_sessions_never_share_a_work_folder(tmp_path):
+    from apex_one.compute.local.host import HostBusy
+    from apex_one.document.composition.measure import Session
+
+    with Session(tmp_path / "w"):
+        with pytest.raises(HostBusy):
+            Session(tmp_path / "w", slot_s=0)
+    Session(tmp_path / "w", slot_s=0).close()
+
+
+def test_no_character_of_the_source_is_rewritten():
+    from apex_one.document.composition.completeness import _compare
+    from apex_one.document.composition.model import normalize
+
+    text = "STEM… 25 m² ½ ™ ﷺ"
+    assert normalize(text) == text
+    doc = {"schema_version": 1, "kind": "composition", "id": "exact", "document": {"title": "t", "lang": "ar", "dir": "rtl", "program_name": "p"},
+           "sections": [{"kicker": "K", "title": "T", "content": [{"type": "prose", "text": text}]}]}
+    src = load_source(doc)
+    seen = [(a.id, "", a.text.replace("…", "..."), False) for a in src.atoms]
+    assert [c["observed"] for c in _compare(src, seen, "html")["changed"]] == [text.replace("…", "...")]
+
+
+def test_a_stalled_browser_is_restarted_once_and_then_reported(tmp_path, monkeypatch):
+    from playwright.sync_api import TimeoutError as Stalled
+
+    from apex_one.document.composition.measure import Session
+
+    with Session(tmp_path) as s:
+        calls = []
+
+        def load(html, viewport, fail=1):
+            calls.append(html)
+            if len(calls) <= fail:
+                raise Stalled("stalled")
+            return "page"
+
+        monkeypatch.setattr(s, "_load", load)
+        assert s._open(tmp_path / "a", (1, 1)) == "page" and len(calls) == 2 and s.stats["restarts"] == 1
+        calls.clear()
+        monkeypatch.setattr(s, "_load", lambda h, v: load(h, v, fail=2))
+        with pytest.raises(Stalled):
+            s._open(tmp_path / "a", (1, 1))

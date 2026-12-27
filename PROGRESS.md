@@ -333,3 +333,20 @@ Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 
 | Known remainder | OPEN | only text is measured, and cuts of 2 px or less are tolerated (KNOWN_ISSUES #48) |
 
 Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed, after one test was updated for the new rule and its file rerun. Full suite `python -m pytest` → 827 passed, 4 failed, 1 skipped of 832 collected (inside the Claude Code sandbox; 3 environment-blocked server-reliability tests and the stale test-count check; not green).
+
+---
+
+## Session 20: intelligent composition engine (2026-12-27)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Structured content → paginated document, no manual pages | ADDED (`kind: composition`) | `docs/EDITORIAL_COMPOSITION.md`; `apex-one editorial compose / lift / explain` |
+| Culver, AFS, Exeter on Letter and A4 | COMPLETE, 0 editorial QA findings | `scripts/composition_validate.py`; same words as the manual pages (independent word count) |
+| Completeness, integrity, balance, bounded repair | ADDED (REPORT_ONLY) | 18 rendered negative controls (`tests/test_composition_controls.py`), stress tests on both papers |
+| Held-out comparison | engine 10/10 right on the first pass, fixed layout 6/10 | `scripts/composition_benchmark.py holdout` |
+| Learning | NO MEASURED BENEFIT, rejected by its gate, inactive | KNOWN_ISSUES #50 |
+| Transparent text in new documents | FIXED | an inline `color:transparent` hid text once its class lost the gradient (`pdf_safe.py`) |
+| References | UNCHANGED | files equal; 14 reference compiles byte-identical to 137c3d5; their pixel tests pass |
+| Known remainder | OPEN | KNOWN_ISSUES #49 (hand-made blocks too tall for Letter), #51 (balance is not a design judgement) |
+
+Test status: every test file, run in parts because of the machine's memory: 939 passed, 3 failed, 1 skipped of 943 collected (2 server-reliability tests that need more free memory and also fail on 137c3d5, and the stale test-count check; not green).

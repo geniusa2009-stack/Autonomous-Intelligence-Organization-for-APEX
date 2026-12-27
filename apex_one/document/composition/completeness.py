@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -33,7 +34,7 @@ MAX_COVERED = 0.34           # one of three sample points on a line may touch a 
 MIN_PDF_MATCH = 0.97         # letters found inside the atom's boxes
 LOST_PDF_MATCH = 0.5
 MIN_INK_CASE = 0.7           # fewer letters than this in the text layer is never settled by ink
-MIN_INK = 0.8                # lowest window correlation between PDF and browser ink
+MIN_INK = 0.9                # lowest window correlation between PDF and browser ink (intact text measured 0.92 and up)
 
 
 def _squash(t: str) -> str:
@@ -139,19 +140,34 @@ def _pdf_chars(page: Any) -> list[tuple[str, float, float]]:
 
 
 def _digits(t: str) -> str:
-    return "".join(c for c in normalize(t) if c.isdigit())
+    return "".join(c for c in unicodedata.normalize("NFKC", normalize(t)) if c.isdigit())
 
 
-def _near(chars: list[tuple[str, float, float]], used: set[int], lines: list[list[float]], k: float,
+class _Chars:
+    """The characters of a page, found by height: a page holds thousands and every line box asks for its own."""
+
+    def __init__(self, chars: list[tuple[str, float, float]]):
+        self.chars = chars
+        self.order = sorted(range(len(chars)), key=lambda i: chars[i][2])
+        self.ys = [chars[i][2] for i in self.order]
+
+    def between(self, y0: float, y1: float) -> list[tuple[int, str, float, float]]:
+        """In the order of the PDF, both ends included."""
+        return [(i, *self.chars[i]) for i in sorted(self.order[bisect_left(self.ys, y0):bisect_right(self.ys, y1)])]
+
+
+def _near(chars: _Chars, used: set[int], lines: list[list[float]], k: float,
           need: Counter[str]) -> list[tuple[float, float, str]]:
     """Arabic fonts draw some letters as a mark whose box lies just outside the line. A letter still missing is looked for
     within 5 pt of the line's ends, on the line's own height."""
     out = []
     need = Counter(need)
     for x0, y0, x1, y1 in lines if need else []:
-        for i, (c, x, y) in enumerate(chars):
+        for i, c, x, y in chars.between(y0 * k - 1, y1 * k + 1):
+            if i in used or not x0 * k - 5 <= x <= x1 * k + 5:
+                continue
             key = next(iter(_letters(c)), None)
-            if i not in used and key and need[key] > 0 and x0 * k - 5 <= x <= x1 * k + 5 and y0 * k - 1 <= y <= y1 * k + 1:
+            if key and need[key] > 0:
                 used.add(i)
                 need[key] -= 1
                 out.append((round(y / 4), x, c))
@@ -164,19 +180,21 @@ def pdf_check(pdf: Path, atoms: list[dict[str, Any]], page_w_px: float, values: 
 
     out: dict[str, dict[str, Any]] = {}
     with pymupdf.open(str(pdf)) as doc:
-        cache: dict[int, list[tuple[str, float, float]]] = {}
+        cache: dict[int, _Chars] = {}
         for n, a in enumerate(atoms):
             if a["page"] > len(doc):
                 out[str(n)] = {"match": 0.0, "values": critical_values(a["text"])}
                 continue
             pg = doc[a["page"] - 1]
-            chars = cache.setdefault(a["page"], _pdf_chars(pg))
+            if a["page"] not in cache:
+                cache[a["page"]] = _Chars(_pdf_chars(pg))
+            chars = cache[a["page"]]
             k = pg.rect.width / page_w_px
             hit: list[tuple[float, float, str]] = []
             used: set[int] = set()
             for x0, y0, x1, y1 in a["lines"]:
-                for i, (c, x, y) in enumerate(chars):
-                    if i not in used and x0 * k - 1.2 <= x <= x1 * k + 1.2 and y0 * k - 1 <= y <= y1 * k + 1:
+                for i, c, x, y in chars.between(y0 * k - 1, y1 * k + 1):
+                    if i not in used and x0 * k - 1.2 <= x <= x1 * k + 1.2:
                         used.add(i)
                         hit.append((round(y / 4), x, c))
             want, got = _letters(a["text"]), _letters("".join(c for *_, c in hit))
@@ -212,7 +230,8 @@ def ink_layer(pdf: Path, page: int, shot: Any) -> tuple[Any, Any]:
 
 def ink_match(layer: tuple[Any, Any], lines: list[list[float]], scale: float = 2.0) -> float:
     """How well the PDF's painted text matches the browser's inside an atom's line boxes: the lowest correlation of
-    any window about three letters wide, so that one letter that is not painted cannot hide in a long line."""
+    any window about three letters wide, so that one letter that is not painted cannot hide in a long line. The two
+    painters round glyph positions differently, so a window may sit one pixel (half a CSS pixel) off in either direction."""
     import numpy as np
 
     a, b = layer
@@ -221,12 +240,23 @@ def ink_match(layer: tuple[Any, Any], lines: list[list[float]], scale: float = 2
         x0, y0, x1, y1 = (max(int(v * scale), 0) for v in (x0, y0, x1 + 1, y1 + 1))
         step = max(int((y1 - y0) * 0.9), 8)
         for x in range(x0, max(x1 - step // 2, x0 + 1), step // 2):
-            p, q = a[y0:y1, x:min(x + step, x1)], b[y0:y1, x:min(x + step, x1)]
-            if p.size < 20 or (p.std() < 6 and q.std() < 6):
-                continue                                                 # both empty: a word space
-            if min(p.std(), q.std()) < 3:
-                return 0.0
-            worst = min(worst, float(np.corrcoef(p.ravel(), q.ravel())[0, 1]))
+            x2, best = min(x + step, x1), 0.0
+            p = a[y0:y1, x:x2]
+            if p.size < 20:
+                continue
+            for dy, dx in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                if y0 + dy < 0 or x + dx < 0:
+                    continue
+                q = b[y0 + dy:y1 + dy, x + dx:x2 + dx]
+                if q.shape != p.shape:
+                    continue
+                if p.std() < 6 and q.std() < 6:
+                    best = 1.0                                           # both empty: a word space
+                elif min(p.std(), q.std()) >= 3:
+                    best = max(best, float(np.corrcoef(p.ravel(), q.ravel())[0, 1]))
+                if best >= 0.97:
+                    break
+            worst = min(worst, best)
     return round(worst, 3)
 
 

@@ -36,8 +36,9 @@
       const host = t.parentElement;
       if (host.closest('style,script')) continue;
       const el = host.closest('[data-cid]');
-      let furn = host.closest('[data-furniture]') || host.closest(selectors.furniture);
-      if (el && furn && el.contains(furn)) furn = null;      // the author's own numeral, part of the text
+      // identified text is content wherever it stands (an author's own list number); only a declared repeat is furniture
+      let furn = host.closest('[data-furniture]') || (el ? null : host.closest(selectors.furniture));
+      if (el && furn && el.contains(furn)) furn = null;
       if (!el) {
         if (!furn) out.unidentified.push({page: no, text: t.data.trim().slice(0, 120)});
         continue;

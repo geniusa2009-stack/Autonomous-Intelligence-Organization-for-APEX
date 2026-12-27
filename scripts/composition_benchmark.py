@@ -77,7 +77,11 @@ def run(doc: dict[str, Any], s: Session, how: str, model: Any = None) -> dict[st
                 return row(engine.compose(doc, session=s, max_repairs=0))
             finally:
                 engine.State = keep
-    return row(engine.compose(doc, session=s, memory=model))
+    if how == "B" and model is not None:
+        model = None                                                     # B never sees the learned state
+    r = row(engine.compose(doc, session=s, memory=model))
+    assert how == "C" or not r["learned_choices"], "a learned state reached a run that must not have one"
+    return r
 
 
 def total(rows: list[dict[str, Any]]) -> dict[str, Any]:

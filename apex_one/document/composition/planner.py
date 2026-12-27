@@ -14,7 +14,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from apex_one.document.composition.model import Item, Source, visible_text
+from apex_one.document.composition.model import Item, Source, mark, visible_text
 from apex_one.document.editorial.guide_blocks import MARK
 
 MAX_LEARNED = 0.25
@@ -227,6 +227,8 @@ def _table(it: Item, a: int, b: int | None) -> list[Block]:
 def _records(it: Item, a: int, b: int | None) -> list[Block]:
     """A table too wide for the page, as one titled group per row. Column names repeat as furniture after the first."""
     out: list[Block] = []
+    last = len(it.data["columns"]) - 1
+    span = {0: "span-3", **({last: f"span-{4 - last % 3}"} if last % 3 else {})}      # the last value fills its row: no empty cell
     if not a and it.data.get("caption"):
         out.append({"type": "text", "tag": "div", "classes": ["label"], "html": it.data["caption"]})
     for k, r in enumerate(_slice(it.data["rows"], a, b)):
@@ -234,7 +236,7 @@ def _records(it: Item, a: int, b: int | None) -> list[Block]:
         names = [c if first else f'<span data-furniture="column">{MARK.sub(lambda m: m[3], c)}</span>'
                  for c in it.data["columns"]]
         out.append({"type": "facts", "classes": ["mt-s"] if k else [], "items": [
-            {"label": n, "value": c, **({"classes": ["span-3"]} if j == 0 else {})} for j, (n, c) in enumerate(zip(names, r))]})
+            {"label": n, "value": c, **({"classes": [span[j]]} if j in span else {})} for j, (n, c) in enumerate(zip(names, r))]})
     return out
 
 
@@ -251,7 +253,7 @@ def _callout(it: Item, a: int, b: int | None) -> list[Block]:
     d = it.data
     title = d.get("title") or d.get("statement")
     if d.get("label") and it.type == "restriction":
-        title = f'{d["label"]} · {title}'
+        title = f'{d["label"]} {mark("@separator", "·")} {title}'
     return [{"type": "keep_in_mind", "title": title, "paragraphs": [{"html": p} for p in d["paragraphs"]]}]
 
 

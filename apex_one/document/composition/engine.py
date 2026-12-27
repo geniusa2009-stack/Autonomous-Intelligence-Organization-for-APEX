@@ -165,7 +165,7 @@ def lay_out(src: Source, profile: PageProfile, session: Session, state: State, m
             lines[s.id] = continued(s.id, _unmark(t), rtl)
     whole = [unit(it, dec.get(it.id), Part(it.id)) for it in items]
     splits = [variant(it.type, dec[it.id].variant).split if it.id in dec else None for it in items]
-    res = session.measure(src, [*whole, *lines.values()], [*splits, *[None] * len(lines)], state.gap)
+    res = session.measure(src, [*whole, *lines.values()], [*splits, *[None] * len(lines)], state.gap, profile)
     got = {it.id: r for it, r in zip(items, res)}
     more = {sid: r["h"] + r["after"] for sid, r in zip(lines, res[len(items):])}
     cap = profile.content_height_px(False) - FIRST_MARGIN
@@ -184,7 +184,7 @@ def lay_out(src: Source, profile: PageProfile, session: Session, state: State, m
         if not want:
             break
         parts = [unit(of[bid], dec.get(bid), Part(bid, a, b)) for bid, a, b in want]
-        real = session.measure(src, parts, [None] * len(parts), state.gap)
+        real = session.measure(src, parts, [None] * len(parts), state.gap, profile)
         for (bid, a, b), r in zip(want, real):
             by[bid].actual[(a, b)] = r["h"]
         again = paginate(flow, cap, first_cap, continuation=more)

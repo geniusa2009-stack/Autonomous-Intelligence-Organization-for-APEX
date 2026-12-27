@@ -324,6 +324,24 @@ height, so the page overflows and `page_integrity` reports it). In every documen
 - A cut of 2 px or less is tolerated.
 - AFS page 5 had been squeezed by 14 px without losing text. Its candidate was re-spaced to fit.
 
+## 49. Hand-made blocks can be too tall for Letter
+**Evidence:** the STAR guide recomposed on Letter: two worksheets need 898 and 912 px, the page body has 853 px.
+**Current behavior:** the composition engine reports both blocks and returns `UNRESOLVED`; it never cuts or shrinks them. On A4 they fit. The same
+content also sets 12.5 px text itself, which QA reports as critical; author-made blocks are kept as they are.
+**Workaround:** use A4, or have the author divide the block. The approved STAR guide is not affected.
+**Status:** by design.
+
+## 50. Learning brings no measured benefit
+**Evidence:** `scripts/composition_benchmark.py holdout`: the learned state chose the same components as the rules in 10 of 10 held-out documents.
+**Current behavior:** the gate rejects it; no learned state is active.
+**Expected behavior:** real use and human feedback may supply cases the rules decide badly. There is no such evidence yet.
+**Status:** open (needs human feedback; none is recorded).
+
+## 51. The balance score is a defect detector, not a judgement of design
+**Evidence:** composed Culver pages that are about two thirds full score 100, because each section starts on a new page by rule.
+**Current behavior:** report only.
+**Status:** open; a person has to judge the pages.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

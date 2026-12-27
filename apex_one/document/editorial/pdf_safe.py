@@ -42,6 +42,7 @@ _TEXT_GRADIENT = re.compile(r"var\(\s*--(?:[a-z]+-)*grad-silver-(text|ink)\s*\)"
 _OPAQUE_FILL = re.compile(r"background-image\s*:\s*(?:var\(\s*--(?:[a-z]+-)*grad-(?:navy|silver)-[a-z]+\s*\)|"
                           r"linear-gradient\((?:[^()#]|#[0-9a-f]{6}\b)*\))\s*(?:;|$)", re.I)
 _HEX = re.compile(r"#([0-9a-f]{6})\b", re.I)
+_INVISIBLE = {"color:transparent", "-webkit-text-fill-color:transparent"}
 _REPLACED = {"background", "background-image", "background-clip", "-webkit-background-clip", "color",
              "-webkit-text-fill-color"}
 
@@ -85,6 +86,11 @@ def pdf_safe_silver(html: str) -> str:
     def attr(m: re.Match) -> str:
         raw = unescape(m[3] if m[3] is not None else m[4])
         safe = _safe_block(raw)
+        parts = _declarations(raw)
+        shown = [d for _, d in parts if d.replace(" ", "").lower() not in _INVISIBLE]
+        if safe == raw and len(shown) < len(parts) and not any(prop.startswith("background") for prop, _ in parts):
+            # transparent letters only show a clipped gradient, which the element's class no longer has: they would vanish
+            safe = ";".join(shown)
         return m[0] if safe == raw else f'{m[1]}"{escape(safe)}"'
 
     return _STYLE_ATTR.sub(attr, _STYLE_BLOCK.sub(style, html))

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from apex_one.compute.hardware import find_chromium
-from apex_one.compute.local.host import wait_for_room
+from apex_one.compute.local.host import render_slot, wait_for_room
 from apex_one.document.composition.pages import guide_doc
 from apex_one.document.editorial.guide_blocks import render_block
 from apex_one.document.editorial.guide_document import STYLES_DIR
@@ -57,16 +57,19 @@ def css_key() -> str:
 class Session:
     """`with Session(work) as s:` — `measure` for heights, `audit` for a whole composed document."""
 
-    def __init__(self, work: Path | None = None, cache: Path | None = None):
+    def __init__(self, work: Path | None = None, cache: Path | None = None, *, slot_s: float = 5.0):
         self._tmp = tempfile.TemporaryDirectory() if work is None else None
         self.work = Path(self._tmp.name) if self._tmp else work
         self.work.mkdir(parents=True, exist_ok=True)
+        # two sessions in one folder would overwrite each other's measuring pages and read wrong heights
+        self._slot = render_slot(self.work / ".session.lock", timeout_s=slot_s)
+        self._slot.__enter__()
         if cache:
             cache.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(str(cache) if cache else ":memory:")
+        self.db = sqlite3.connect(str(cache) if cache else ":memory:", timeout=60)
         self.db.execute("create table if not exists heights (key text primary key, value text)")
         self.env = f"{css_key()}|{chromium_revision()}"
-        self.stats = {"launches": 0, "layouts": 0, "measured": 0, "cached": 0, "audits": 0, "browser_s": 0.0}
+        self.stats = {"launches": 0, "layouts": 0, "measured": 0, "cached": 0, "audits": 0, "restarts": 0, "browser_s": 0.0}
         self._pw = self._browser = self._page = None
 
     def __enter__(self) -> Session:
@@ -86,10 +89,23 @@ class Session:
         self.release()
         self.db.commit()
         self.db.close()
+        self._slot.__exit__(None, None, None)
         if self._tmp:
             self._tmp.cleanup()
 
     def _open(self, html: Path, viewport: tuple[int, int]) -> Any:
+        """The page, loaded with its fonts. On an overloaded machine Chromium can stall on a local file: it gets one fresh
+        browser, and a second stall is an error."""
+        from playwright.sync_api import TimeoutError as Stalled
+
+        try:
+            return self._load(html, viewport)
+        except Stalled:
+            self.stats["restarts"] += 1
+            self.release()
+            return self._load(html, viewport)
+
+    def _load(self, html: Path, viewport: tuple[int, int]) -> Any:
         if self._page is None:
             from playwright.sync_api import sync_playwright
 
@@ -111,11 +127,13 @@ class Session:
         return p
 
     # ---------------------------------------------------------------- heights
-    def measure(self, src: Any, units: list[dict[str, Any]], splits: list[str | None], gap: int | None = None) -> list[dict[str, Any]]:
-        """Height, outer gaps and divisible units of each block, in design px (the same on Letter and A4: both print
-        the same 816 px canvas width)."""
+    def measure(self, src: Any, units: list[dict[str, Any]], splits: list[str | None], gap: int | None = None,
+                profile: PageProfile | None = None) -> list[dict[str, Any]]:
+        """Height, outer gaps and divisible units of each block, in design px, laid out on the paper that will be printed:
+        A4 is the same canvas at 0.973, and there line boxes round to other heights (about 1 px a block)."""
+        prof = profile or get_profile("LETTER")
         meta = src.meta
-        keys = [hashlib.sha256(json.dumps([render_block(u), s, gap, meta.get("dir", "rtl"), self.env],
+        keys = [hashlib.sha256(json.dumps([render_block(u), s, gap, meta.get("dir", "rtl"), self.env, prof.id],
                                           ensure_ascii=False).encode()).hexdigest() for u, s in zip(units, splits)]
         got: dict[str, dict[str, Any]] = {}
         for k in keys:
@@ -126,15 +144,17 @@ class Session:
         self.stats["cached"] += len(keys) - len(todo)
         if todo:
             t0 = time.perf_counter()
-            prof = get_profile("LETTER")
             doc = guide_doc(src, [{"variant": "content-page", "blocks": [PROBE, *(units[i] for i in todo), PROBE]}], gap=gap)
             html = build_guide_html("measure", self.work, profile=prof, mode=RenderMode.REFERENCE, doc=doc,
                                     text_layout=TextLayout.COHERENT)
             page = self._open(html, prof.viewport_px)
             page.add_style_tag(content=TALL_CSS)
             for i, r in zip(todo, page.evaluate(UNITS_JS, [None, *(splits[i] for i in todo), None])[1:-1]):
+                k = prof.render_scale
+                r.update(h=r["h"] / k, wide=r["wide"] / k, units=[[a / k, b / k] for a, b in r["units"]])
                 got[keys[i]] = r
                 self.db.execute("insert or replace into heights values (?,?)", (keys[i], json.dumps(r)))
+            self.db.commit()                                   # the cache may be shared: never hold its write lock while laying out
             self.stats["layouts"] += 1
             self.stats["measured"] += len(todo)
             self.stats["browser_s"] += time.perf_counter() - t0

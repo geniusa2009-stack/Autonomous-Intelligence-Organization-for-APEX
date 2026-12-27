@@ -13,7 +13,7 @@
 .page-body>.cb--closing{flex:1 1 auto;display:flex;flex-direction:column}
 .cb .section-bar{margin:12px 0 14px}
 .page-body>.cb--heading:first-child .section-bar{margin-top:0}
-.cb--continued{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--border-color);font-size:13px;color:var(--text-secondary)}
+.cb--continued{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:8px;border-bottom:1px solid var(--border-color);font-size:14px;color:var(--text-secondary)}
 .cb--continued strong{color:var(--text-title)}
 .cb .fact__value,.cb .card,.cb .checklist__text,.cb td,.cb th,.cb .mistake__title{overflow-wrap:break-word}
 .cb .checklist__text{min-width:0}
@@ -22,11 +22,11 @@
 .cb .process__title,.cb .timeline__title{overflow-wrap:break-word}
 .cb .deadline__month{font-size:30px;line-height:1.4}
 .ctable{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid var(--border-color);font-size:14px;line-height:1.6;color:var(--text-primary)}
-.ctable caption{caption-side:top;padding:0 0 8px;font-size:var(--fs-label);color:var(--text-secondary);text-align:start}
-.ctable th{padding:9px 12px;background:var(--apex-navy);color:var(--text-on-navy);font-size:13px;font-weight:700;text-align:start;vertical-align:bottom}
+.ctable caption{caption-side:top;padding:0 0 8px;font-size:14px;color:var(--text-secondary);text-align:start}
+.ctable th{padding:9px 12px;background:var(--apex-navy);color:var(--text-on-navy);font-size:14px;font-weight:700;text-align:start;vertical-align:bottom}
 .ctable td{padding:9px 12px;border-top:1px solid var(--border-color);text-align:start;vertical-align:top}
 .ctable td:first-child{font-weight:700;color:var(--text-title)}
 .cfigure{margin:0}
 .cfigure__frame{overflow:hidden;border:1px solid var(--border-color);border-radius:var(--card-radius)}
 .cfigure__frame img{display:block;width:100%;height:auto}
-.cfigure figcaption{margin-top:6px;font-size:var(--fs-label);line-height:1.6;color:var(--text-secondary)}
+.cfigure figcaption{margin-top:6px;font-size:14px;line-height:1.6;color:var(--text-secondary)}

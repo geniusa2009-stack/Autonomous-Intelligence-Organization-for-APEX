@@ -93,8 +93,9 @@ class Source:
 # ------------------------------------------------------------------ text
 
 def normalize(text: str) -> str:
-    """Comparable form of visible text: compatibility forms and bidi controls removed, whitespace collapsed."""
-    return re.sub(r"\s+", " ", _BIDI.sub("", unicodedata.normalize("NFKC", text))).strip()
+    """Visible text without bidi controls, whitespace collapsed. Characters stay as written: … is not ... and m² is not m2,
+    so a rewritten character is a change, and text lifted through here is still the author's."""
+    return re.sub(r"\s+", " ", _BIDI.sub("", unicodedata.normalize("NFC", text))).strip()
 
 
 def visible_text(fragment: str) -> str:
@@ -107,6 +108,7 @@ def visible_text(fragment: str) -> str:
 
 
 def critical_values(text: str) -> list[str]:
+    text = unicodedata.normalize("NFKC", text)
     spans = [m.span() for m in _VALUE.finditer(text)]
     spans += [m.span() for m in _NUMBER.finditer(text) if not any(a <= m.start() < b for a, b in spans)]
     return [text[a:b].strip() for a, b in sorted(spans)]

@@ -56,7 +56,9 @@ before), `page_break`, `id`.
    through every stage and ends as `data-cid` in the HTML.
 2. **Components** (`planner.py`). Hard constraints first (a fact that makes a component unreadable), then a fit score, then a declared
    order. The reason, the alternatives and what blocked them are recorded.
-3. **Measurement** (`measure.py`). Real components, real fonts, one browser page. Heights are cached by markup, stylesheet and browser build.
+3. **Measurement** (`measure.py`). Real components, real fonts, one browser page, on the paper that will be printed (A4 rounds line
+   boxes differently from Letter). Planned and drawn heights agree within 0.1 px. Heights are cached by markup, stylesheet, paper and
+   browser build. A work folder belongs to one session at a time.
 4. **Pagination** (`paginate.py`). Dynamic programming over measured heights finds the cheapest sequence of pages. Never traded away: page
    height, headings with their content, qualifications with their claim, repeated table heads. At most 4 measuring passes.
 5. **Checks** (`completeness.py`, `visual.py`, `composition_audit.js`). See below.
@@ -70,7 +72,9 @@ before), `page_break`, `id`.
 `composition/content_completeness.json` compares the source atoms with the plan, the HTML, the page as Chromium draws it and the PDF.
 `COMPLETE` needs every atom found once, unchanged, in order, visible, and every number readable in the PDF. Chromium stores some
 Arabic letter pairs in the PDF with a letter missing from the text layer. Such an atom is settled by comparing the PDF's ink with the
-browser's inside its own lines (`verified_by_ink`), never when a number is involved. Anything else is `UNVERIFIED`, never "complete".
+browser's inside its own lines (`verified_by_ink`: every window about three letters wide must correlate at 0.9 or more, within one pixel of
+position), never when a number is involved. The ink check alone does not catch every missing letter; it only settles atoms whose text layer is
+already at least 70% present. Anything else is `UNVERIFIED`, never "complete".
 
 ## Evidence
 
@@ -89,6 +93,36 @@ forecast per component, and repair success counts. A learned state starts as `sh
 state before. Learning cannot admit a component the constraints block, change code, edit text or approve anything.
 
 `apex-one editorial memory feedback <document or type:component> approve|reject --reviewer NAME` is the only way a judgement gets in.
+
+## Measured results
+
+10 documents of 5 held-out families, never used to tune anything (`benchmark/holdout.json`):
+
+| | A: one fixed component per type, greedy pages | B: this engine | C: B with the learned state |
+|---|---|---|---|
+| right on the first pass | 60% | 100% | 100% |
+| lost pieces of content | 157 | 0 | 0 |
+| mean balance score | 82 | 100 | 100 |
+| pages | 65 | 67 | 67 |
+
+**Learning has shown no benefit.** The learned state chose the same components as the rules in all 10 documents, tied with them on all 8
+gate documents, and was rejected. The rules already reach the ceiling of these measures, so there is nothing left for it to gain on them.
+No learned state is active. The height forecast is off by 6% (median) on unseen documents: usable as a hint, never as a measurement.
+
+Cost on an 8 GB Mac: composing takes 1.0 s for 7 pages and 5.3 s for 33 pages (4.2 s with a warm cache). A full Culver candidate with print, QA and
+evidence takes 32 s composed against 18 s from manual pages (two alternating runs each); peak memory is about 0.8 GB, with one browser. The path
+for manual pages is not changed.
+
+These documents are synthetic fixtures. They measure layout, not editorial quality, which only a person can judge.
+
+## Known limits
+
+- An `authored` block (hand-made markup) cannot be divided. One that is taller than the page body is `UNRESOLVED`: two STAR worksheets on Letter
+  (898 and 912 px against 853 px). They fit on A4.
+- Balance limits are heuristics and report only. A page that is two thirds full can score 100.
+- `compose` answers for completeness and geometry. Text size, colours and the other design rules are answered by the editorial QA report of the
+  same candidate; read both.
+- Only Chromium, MuPDF and Apple PDFKit are looked at. Adobe Acrobat, Chrome's own viewer and paper prints are not evaluated.
 
 ## Resources
 

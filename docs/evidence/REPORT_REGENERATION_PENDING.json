@@ -75,6 +75,7 @@
     "scripts/composition_benchmark.py",
     "scripts/composition_calibrate.py",
     "scripts/composition_try.py",
+    "scripts/composition_validate.py",
     "scripts/editorial_directory_spike.py",
     "scripts/editorial_guide_reproduction.py",
     "scripts/editorial_star_reproduction.py",
