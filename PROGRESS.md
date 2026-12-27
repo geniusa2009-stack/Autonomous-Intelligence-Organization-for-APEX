@@ -357,8 +357,8 @@ Test status: every test file, run in parts because of the machine's memory: 939 
 |---|---|---|
 | Half-empty pages in composed documents | FIXED for Culver, AFS, Exeter | emptiest content page 49% → 68%; Letter 73% or more; Culver Letter 18 → 17 pages; same words as before |
 | Balance score blind to empty pages | FIXED | an AFS page 49% full scored 100; limits checked against all 7 references, none is flagged |
-| Text ending in a colon separated from its list | FIXED | new page-break rule; gives way when both do not fit |
+| Text ending in a colon separated from its list | REDUCED | new page-break cost; still parted on AFS Letter page 7, where keeping it leaves page 6 half empty |
 | References | UNCHANGED | 14 reference compiles byte-identical; their pixel tests pass |
-| STAR on Letter | still UNRESOLVED | 39 → 42 pages around two worksheets taller than the page |
+| STAR on Letter | still UNRESOLVED | 39 → 41 pages around two worksheets taller than the page |
 
 Test status: every test file, run in parts: 946 passed, 3 failed, 1 skipped of 950 collected (the same 3 as above; not green).

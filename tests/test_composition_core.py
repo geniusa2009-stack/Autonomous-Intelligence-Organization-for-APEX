@@ -10,7 +10,6 @@ import pytest
 
 from apex_one.document.composition import completeness as C
 from apex_one.document.composition.engine import _flow as _flow_of
-from apex_one.document.composition.engine import _relax
 from apex_one.document.composition.memory import DesignMemory, Model
 from apex_one.document.composition.model import (
     ContentError,
@@ -241,21 +240,24 @@ def test_a_section_does_not_leave_half_a_page_empty_when_the_next_one_can_start_
     assert min(paginate(flow, 850, 776, cost={"sparse": 0.0}).used[1:-1]) < 0.56 * 850      # the rule is what does it
 
 
-def test_a_line_that_ends_in_a_colon_stays_with_what_it_announces():
+def test_a_line_that_ends_in_a_colon_announces_what_follows():
     src = load_source({"schema_version": 1, "kind": "composition", "id": "t", "document": {"title": "T", "program_name": "T", "lang": "en", "dir": "ltr"},
                        "sections": [{"title": "S", "content": [{"type": "prose", "text": "Plain text."}, {"type": "prose", "text": "It covers:"},
                                                                {"type": "points", "items": ["One", "Two"]}, {"type": "prose", "text": "Ends here:"}]}]})
     got = {i.id: {"h": 50.0, "before": 0.0, "after": 0.0, "units": []} for i in src.items}
-    assert [f.keep_next for f in _flow_of(src, plan(src), got, True)] == [True, False, True, False, False]
+    assert [f.announces for f in _flow_of(src, plan(src), got, True)] == [False, False, True, False, False]
 
 
-def test_a_lead_in_gives_way_before_a_page_overflows():
-    """STAR on A4: a text ending in a colon, then a worksheet almost as tall as the page, overflowed by 13 px."""
-    flow = [Flow("h", "s", 60.0, starts_section=True, keep_next=True), Flow("a", "s", 400.0, keep_next=True, announces=True),
-            Flow("b", "s", 300.0, keep_next=True, announces=True), Flow("w", "s", 800.0)]
-    assert {n["kind"] for n in _relax(flow, 850)} == {"lead_in_released"}
-    lay = paginate(flow, 850)
-    assert not lay.oversize and max(lay.used) <= 850 and lay.pages[0][0][0] == "h" and len(lay.pages[0]) > 1
+def test_a_lead_in_is_kept_unless_that_overflows_or_empties_a_page():
+    lead = {"announces": True}
+    near = _flow((400.0, {}), (300.0, {}), (60.0, lead), (300.0, {}), (300.0, {}))
+    assert [[b for b, *_ in p] for p in paginate(near, 850).pages][0] == ["b0", "b1"]        # the line moves to its list
+    near[2].announces = False
+    assert [[b for b, *_ in p] for p in paginate(near, 850).pages][0] == ["b0", "b1", "b2"]
+    star = paginate(_flow((60.0, {"keep_next": True}), (400.0, lead), (800.0, {})), 850)      # a worksheet as tall as the page
+    assert not star.oversize and len(star.pages) == 2
+    afs = paginate(_flow((330.0, {}), (400.0, lead), (640.0, {})), 850)                     # keeping it would leave a page 39% full
+    assert [[b for b, *_ in p] for p in afs.pages] == [["b0", "b1"], ["b2"]]
 
 
 def test_a_short_section_keeps_its_own_page_when_the_page_is_reasonably_full():

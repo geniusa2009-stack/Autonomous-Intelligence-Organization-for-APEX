@@ -4,12 +4,13 @@ Input is a flat list of measured flow blocks in reading order. A break may fall 
 block that can be divided (table rows, list entries, sentences). Rules that are never traded against looks:
 
 - a page never holds more than its height;
-- a heading never ends a page: it stays with the first unit of what follows; so does a line that ends in a colon, if both fit;
+- a heading never ends a page: it stays with the first unit of what follows;
 - a qualification stays on the page of the claim it limits, a caption with its table or image;
 - a divided block keeps at least `keep` units on each side when it has enough of them;
 - a table repeats its head on every page (its height is part of every part).
 
-Everything else is a cost: empty space, extra pages, breaking inside a section, dividing a block. No randomness and no
+Everything else is a cost: empty space, extra pages, breaking inside a section, dividing a block, parting a line that ends in a
+colon from what it announces. No randomness and no
 thresholds to tune at run time, so equal input gives equal pages."""
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ FIRST_MARGIN = 18.0            # `.content-page .page-body>:first-child{margin-t
 SAFETY = 1.0                   # px kept free: A4 is printed at zoom 0.9727, which rounds line boxes
 COST = {"page": 0.35, "slack": 1.0, "slack_section_end": 0.55, "slack_document_end": 0.15, "inside_section": 0.10,
         "share_page": 0.12, "split_table": 0.22, "split_list": 0.28, "split_prose": 0.34, "before_note": 0.12, "tiny_tail": 0.5,
-        "sparse": 2.0}
+        "sparse": 2.0, "lead_in": 0.2}
 ROOMY = 0.25                   # share of a page that may stay empty before it costs `sparse` for every further share
 AIR = (4, 6, 8, 10, 12, 14, 16)                     # px that a page with room left may add between its components
 AIR_FILL = 0.94                # and never beyond this share of the page
@@ -37,7 +38,7 @@ class Flow:
     gap_after: float = 0.0             # space below it when it is not the last
     keep_next: bool = False
     keep_prev: bool = False
-    announces: bool = False            # `keep_next` only because its text ends in a colon: given up when it cannot be kept
+    announces: bool = False            # its text ends in a colon: a break after it costs extra
     starts_section: bool = False
     own_page: bool = False
     break_before: bool = False         # always starts a page (first section after the cover)
@@ -156,6 +157,8 @@ def paginate(flow: list[Flow], capacity: float, first_capacity: float | None = N
                 c = C["slack"] * slack ** 2 + C["inside_section"]
                 if not b and flow[j].avoid_before:
                     c += C["before_note"]
+                if not b and flow[j - 1].announces:
+                    c += C["lead_in"]
                 if b:
                     c += C[f"split_{flow[j].kind}"]
                     if len(flow[j].units) - b == 1 or b - (start[1] if start[0] == j else 0) == 1:

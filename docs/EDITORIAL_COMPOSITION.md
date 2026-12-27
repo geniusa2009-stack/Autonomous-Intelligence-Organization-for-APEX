@@ -60,8 +60,8 @@ before), `page_break`, `id`.
    boxes differently from Letter). Planned and drawn heights agree within 0.1 px. Heights are cached by markup, stylesheet, paper and
    browser build. A work folder belongs to one session at a time.
 4. **Pagination** (`paginate.py`). Dynamic programming over measured heights finds the cheapest sequence of pages. Never traded away: page
-   height, headings with their content, a line ending in a colon with what it announces, qualifications with their claim, repeated table
-   heads. More than a quarter of a page left empty costs extra, so a section may start on the page where another ends. At most 4
+   height, headings with their content, qualifications with their claim, repeated table heads. A line ending in a colon stays with what it
+   announces unless that leaves a page about half empty. More than a quarter of a page left empty costs extra, so a section may start on the page where another ends. At most 4
    measuring passes. Space still left on a page is spread between its components: 4 to 16 px each, up to 94% of the page.
 5. **Checks** (`completeness.py`, `visual.py`, `composition_audit.js`). See below.
 6. **Repair** (`engine.py`). At most 3 attempts. A repair can change component, spacing or image size and has no access to the text. It is
@@ -122,7 +122,7 @@ These documents are synthetic fixtures. They measure layout, not editorial quali
 
 - An `authored` block (hand-made markup) cannot be divided. One that is taller than the page body is `UNRESOLVED`: two STAR worksheets on Letter
   (898 and 912 px against 853 px). They fit on A4. The pages
-  around them stay partly empty: STAR on Letter takes 42 pages (39 before engine 1.1.0).
+  around them stay partly empty: STAR on Letter takes 41 pages (39 before engine 1.1.0).
 - Balance limits are heuristics and report only. A page under 56% is a finding (the emptiest approved reference page is 57%); every page under
   70% lowers the score; from 70% on, a page counts as full. `visual_balance.json` also gives `min_fill` and `pages_under_70`. The cover is left out.
 - `compose` answers for completeness and geometry. Text size, colours and the other design rules are answered by the editorial QA report of the
