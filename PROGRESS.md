@@ -333,3 +333,20 @@ Test status: editorial tests (`tests/test_editorial*.py`, inside the full run): 
 | Known remainder | OPEN | only text is measured, and cuts of 2 px or less are tolerated (KNOWN_ISSUES #48) |
 
 Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed, after one test was updated for the new rule and its file rerun. Full suite `python -m pytest` → 827 passed, 4 failed, 1 skipped of 832 collected (inside the Claude Code sandbox; 3 environment-blocked server-reliability tests and the stale test-count check; not green).
+
+## Session 20: autolab, zero-token limit discovery (2026-12-27, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Measured weakness | CHOSEN | rule extractor takes the first date or amount in multi-value sentences (deadline 0.343, decision 0.583, fee 0.870 on protected) |
+| Limit detection | DONE | plateau, then exact R0 ceiling (deadline 0.800 overall, 0.623 multi-candidate, target 0.95), then switch; a counterfactual shortcut test |
+| Alternative algorithm | FOUND for fee | deposit veto in the cue–candidate graph; gate VERIFIED in 6 runs; not adopted (KNOWN_ISSUES #49) |
+| Deadline / decision | NOT IMPROVED | deadline passes rely on a date-order shortcut (#50); decision limited by unseen cue wording |
+| Reuse and policy learning | MEASURED | exact-check policy: 110.5 → 28.6 evaluations; warm start from other tasks and the learned diagnostic did NOT help |
+| Production code | UNCHANGED | `apex_one/lab/autolab/` only; CLI `apex-one lab autolab-*`; `docs/autolab/` |
+
+Test status: `tests/test_autolab.py` 14 passed. Full suite `python -m pytest` in the cloud container: 802 passed, 20 failed,
+24 skipped of 846 collected (not green). 19 editorial pixel-parity tests fail on this container's Chromium 1243;
+the pinned build is 1255 (KNOWN_ISSUES #26). One was confirmed failing without this session's changes. The 20th
+failure is the stale test-count check (#13). The skips are environment-dependent server tests.
+

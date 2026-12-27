@@ -950,6 +950,46 @@ def lab_approve(proposal_id: str, by: str = typer.Option(...)):
     console.print_json(json.dumps(decide(proposal_id, by, approve=True), default=str))
 
 
+@lab_app.command("autolab-run")
+def lab_autolab_run(cycles: int = typer.Option(1, help="research cycles to run (resumes an interrupted one first)"),
+                    state: str = typer.Option("", help="state directory (default var/autolab)"),
+                    budget: int = typer.Option(300, help="full-training evaluations per objective")):
+    """Idle zero-token research: detect a measured limit, synthesise, gate, update the capability library."""
+    from apex_one.lab.autolab.runner import Runner
+
+    r = Runner(state or None, budget_evals=budget)
+    out = r.run(cycles=cycles)
+    console.print_json(json.dumps({"run": out, "cycles": [{k: c[k] for k in ("cycle", "task", "paradigm", "verdict",
+                                    "budget_used_evals", "cpu_s", "llm_calls")} for c in r.lib["cycles"]],
+                                   "policy": r.lib["policy"]}, ensure_ascii=False))
+
+
+@lab_app.command("autolab-status")
+def lab_autolab_status(state: str = typer.Option("", help="state directory (default var/autolab)")):
+    """Objectives, capability library and any interrupted cycle."""
+    from apex_one.lab.autolab.runner import Runner
+
+    r = Runner(state or None)
+    console.print_json(json.dumps({"objectives": r.discover(), "interrupted_cycle": (r.state or {}).get("phase"),
+                                   "programs": [{k: p[k] for k in ("id", "task", "rep", "status", "cycle")}
+                                                for p in r.lib["programs"]],
+                                   "groups": list(r.lib["groups"]), "policy": r.lib["policy"]}, ensure_ascii=False))
+
+
+@lab_app.command("autolab-experiments")
+def lab_autolab_experiments(out: str = typer.Option("docs/autolab"), seeds: int = typer.Option(5),
+                            cycles: int = typer.Option(12), state: str = typer.Option("var/autolab-experiments")):
+    """Reproducible equal-budget experiments; writes RESULTS.json, RESULTS.md, library_snapshot.json."""
+    import time
+    from pathlib import Path
+
+    from apex_one.lab.autolab.experiments import run_all
+
+    fresh = Path(state) / time.strftime("run-%Y%m%d-%H%M%S")      # a new directory each run; nothing is deleted
+    res = run_all(Path(out), fresh, seeds=tuple(range(seeds)), cycles=cycles)
+    console.print_json(json.dumps(res["total"]))
+
+
 @lab_app.command("train-preference")
 def lab_train_preference(approved_by: str = typer.Option(..., help="Explicit human approval for training")):
     """Train a CANDIDATE local preference scorer from recorded human rankings."""

@@ -324,6 +324,25 @@ height, so the page overflows and `page_integrity` reports it). In every documen
 - A cut of 2 px or less is tolerated.
 - AFS page 5 had been squeezed by 14 px without losing text. Its candidate was re-spaced to fit.
 
+## 49. Autolab: the fee extractor improvement is a proposal, not adopted
+**Evidence:** `docs/autolab/AUTOLAB_REPORT.md` §4. Six R1 programs (a deposit veto bound in the cue–candidate graph)
+passed the protected gate: protected 0.9475–1.000 vs the incumbent's 0.870, expert 0.977–1.000 vs 0.930, zero
+confident wrong answers.
+**Status:** open, human decision. Adopting it means changing `apex_one/research/evidence/extractor.py` (production)
+through normal review, with tests on real evidence packs. The lab never changes production.
+
+## 50. Autolab gate has no value-order shortcut check
+**Evidence:** both deadline programs that passed the gate select the earliest date. On counterfactual cases they
+lose 0.18–0.20 (`limits.shortcut_reliance`).
+**Status:** open, human decision. Proposal: add a counterfactual rule to `apex_one/lab/autolab/gate.py` (gate rules
+stay outside autonomous modification). Until then, treat deadline gate passes as untrustworthy.
+
+## 51. Autolab research-cycle verdict depends on the search path
+**Evidence:** an earlier, uncommitted runner build verified the fee augmented cycle; the shipped build (same design,
+43 s instead of 643 s) rejects it (protected 0.897, below the +0.05 margin). The committed build is deterministic,
+and an interrupted-and-resumed run matches an uninterrupted one (`tests/test_autolab.py`).
+**Status:** open. Not claimed as a result; see AUTOLAB_REPORT.md §4 (E6) and §7.
+
 ## Owner-listed categories — what is known
 
 | category | known in this repository |

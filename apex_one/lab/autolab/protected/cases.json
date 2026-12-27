@@ -1,0 +1,4402 @@
+[
+ {
+  "text": "تم تأجيل آخر موعد من ٢٠ فبراير ٢٠٢٧ إلى 25 فبراير 2027، ثم تنطلق المنحة ١٨ مارس ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-02-25",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من ٢٤ نوفمبر ٢٠٢٦ إلى 17 ديسمبر 2026، ثم تنطلق المنحة ٥ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2026-12-17",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The selection committee announces results on 24 January 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-24",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ١ فبراير ٢٠٢٧، ثم آخر يوم لاستلام الطلبات ١٦ مارس ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-03-16",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due December 4th, 2026; however, the closing date for applications is Nov. 2, 2026.",
+  "gold": {
+   "deadline": "2026-11-02",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 27 ديسمبر 2026، ثم يفتح باب التقديم ٨ أكتوبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات ١٧ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-11-17",
+   "decision": "2026-12-27",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "We accept applications until 2027-01-13.",
+  "gold": {
+   "deadline": "2027-01-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by December 31st, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-31",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on January 5th, 2027, but the closing date for applications is December 28th, 2026 — successful candidates hear back by 16 January 2027.",
+  "gold": {
+   "deadline": "2026-12-28",
+   "decision": "2027-01-16",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 10 January 2027 — the selection committee announces results on 2026-12-27.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-27",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 2026-11-29.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-29",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ٦ مارس ٢٠٢٧، ثم يفتح باب التقديم 5 يناير 2027، ثم آخر يوم لاستلام الطلبات 21 يناير 2027.",
+  "gold": {
+   "deadline": "2027-01-21",
+   "decision": "2027-03-06",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The selection committee announces results on December 21, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-21",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is Sep. 29, 2026.",
+  "gold": {
+   "deadline": "2026-09-29",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of US$100 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 100"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 9 فبراير 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-02-09",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs US$90.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens October 29, 2026; however, your application has to reach us by November 19, 2026.",
+  "gold": {
+   "deadline": "2026-11-19",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on Oct. 26, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-26",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on Jan. 4, 2027 — registration opens 2026-12-13 — the closing date for applications is December 27th, 2026.",
+  "gold": {
+   "deadline": "2026-12-27",
+   "decision": "2027-01-04",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 24 October 2026.",
+  "gold": {
+   "deadline": "2026-10-24",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on January 25th, 2027; however, the closing date for applications is March 4th, 2027.",
+  "gold": {
+   "deadline": "2027-03-04",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on November 8, 2026; however, the closing date for applications is Nov. 26, 2026.",
+  "gold": {
+   "deadline": "2026-11-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due January 5th, 2027 — we accept applications until 2026-12-28.",
+  "gold": {
+   "deadline": "2026-12-28",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 110 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 110"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تنطلق المنحة 1 نوفمبر 2026، ثم تصدر القرارات 19 أكتوبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-19",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Successful candidates hear back by 18 October 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-18",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until 4 January 2027; however, the selection committee announces results on January 26, 2027.",
+  "gold": {
+   "deadline": "2027-01-04",
+   "decision": "2027-01-26",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens Jan. 5, 2027 — the last day for submissions is January 21st, 2027.",
+  "gold": {
+   "deadline": "2027-01-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs $60.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 60"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 945 USD deposit; however, we accept applications until 2027-01-14; however, applying costs US$50.",
+  "gold": {
+   "deadline": "2027-01-14",
+   "decision": null,
+   "fee": "USD 50"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 2027-01-01, is now January 22nd, 2027 — the fellowship commences 25 February 2027.",
+  "gold": {
+   "deadline": "2027-01-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$40.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 40"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ١٥ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-15",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "يفتح باب التقديم ٢٧ ديسمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات 21 يناير 2027.",
+  "gold": {
+   "deadline": "2027-01-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due 20 February 2027 — we accept applications until January 12th, 2027.",
+  "gold": {
+   "deadline": "2027-01-12",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة 31 يناير 2027، ثم تصدر القرارات ٣١ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-31",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of USD 90 applies — confirming your seat requires a $470 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 20 December 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-20",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences January 20th, 2027 — the selection committee announces results on Jan. 10, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-10",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 20 November 2026.",
+  "gold": {
+   "deadline": "2026-11-20",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens February 28th, 2027 — your application has to reach us by Mar. 21, 2027.",
+  "gold": {
+   "deadline": "2027-03-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on February 15th, 2027, but your application has to reach us by 2027-03-31.",
+  "gold": {
+   "deadline": "2027-03-31",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is February 9, 2027 — the selection committee announces results on March 17th, 2027.",
+  "gold": {
+   "deadline": "2027-02-09",
+   "decision": "2027-03-17",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due October 21, 2026 — the last day for submissions is September 15, 2026.",
+  "gold": {
+   "deadline": "2026-09-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$305 deposit, but we accept applications until October 26th, 2026, but a non-refundable application fee of US$65 applies.",
+  "gold": {
+   "deadline": "2026-10-26",
+   "decision": null,
+   "fee": "USD 65"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2027-02-24, but the closing date for applications is March 4, 2027.",
+  "gold": {
+   "deadline": "2027-03-04",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 31 يناير 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-31",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Confirming your seat requires a US$785 deposit; however, your application has to reach us by 11 October 2026; however, a non-refundable application fee of USD 65 applies.",
+  "gold": {
+   "deadline": "2026-10-11",
+   "decision": null,
+   "fee": "USD 65"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on March 4, 2027 — the application cycle launches on December 13th, 2026 — the last day for submissions is 2027-01-24.",
+  "gold": {
+   "deadline": "2027-01-24",
+   "decision": "2027-03-04",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is Jan. 20, 2027, but successful candidates hear back by Feb. 27, 2027.",
+  "gold": {
+   "deadline": "2027-01-20",
+   "decision": "2027-02-27",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by April 11th, 2027, but registration opens January 21st, 2027; however, the closing date for applications is March 5th, 2027.",
+  "gold": {
+   "deadline": "2027-03-05",
+   "decision": "2027-04-11",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on Dec. 12, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-12",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs USD 120.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 120"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally Dec. 28, 2026, is now 2 January 2027 — the fellowship commences February 5, 2027.",
+  "gold": {
+   "deadline": "2027-01-02",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due February 24th, 2027, but the last day for submissions is Jan. 16, 2027.",
+  "gold": {
+   "deadline": "2027-01-16",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 21 November 2026, but the closing date for applications is Oct. 11, 2026; however, successful candidates hear back by January 1st, 2027.",
+  "gold": {
+   "deadline": "2026-10-11",
+   "decision": "2027-01-01",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 145 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 145"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "We have pushed the deadline from Dec. 4, 2026 to 2026-12-14; however, the fellowship commences December 20th, 2026.",
+  "gold": {
+   "deadline": "2026-12-14",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 2027-02-11.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-02-11",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$540 deposit, but we accept applications until 2026-12-21; however, a non-refundable application fee of US$75 applies.",
+  "gold": {
+   "deadline": "2026-12-21",
+   "decision": null,
+   "fee": "USD 75"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ٢١ فبراير ٢٠٢٧، ثم يفتح باب التقديم ٢٦ يناير ٢٠٢٧، ثم يغلق باب التقديم ٤ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-02-04",
+   "decision": "2027-02-21",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من 12 أكتوبر 2026 إلى 10 نوفمبر 2026، ثم تنطلق المنحة 21 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-11-10",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "يفتح باب التقديم ٦ يناير ٢٠٢٧، ثم آخر يوم لاستلام الطلبات 14 فبراير 2027.",
+  "gold": {
+   "deadline": "2027-02-14",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من ٢٤ ديسمبر ٢٠٢٦ إلى 30 يناير 2027، ثم تنطلق المنحة 22 فبراير 2027.",
+  "gold": {
+   "deadline": "2027-01-30",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The interview round runs on 2026-10-12 — the last day for submissions is Sep. 17, 2026 — the selection committee announces results on October 19, 2026.",
+  "gold": {
+   "deadline": "2026-09-17",
+   "decision": "2026-10-19",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 2027-01-02 — registration opens Dec. 1, 2026; however, the last day for submissions is Dec. 11, 2026.",
+  "gold": {
+   "deadline": "2026-12-11",
+   "decision": "2027-01-02",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of 140 USD applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until Dec. 6, 2026.",
+  "gold": {
+   "deadline": "2026-12-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is Nov. 13, 2026.",
+  "gold": {
+   "deadline": "2026-11-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due Feb. 13, 2027 — the closing date for applications is 2027-01-09.",
+  "gold": {
+   "deadline": "2027-01-09",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on Dec. 4, 2026 — we accept applications until Dec. 13, 2026.",
+  "gold": {
+   "deadline": "2026-12-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is October 11, 2026.",
+  "gold": {
+   "deadline": "2026-10-11",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2027-03-05.",
+  "gold": {
+   "deadline": "2027-03-05",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $735 deposit, but we accept applications until Oct. 19, 2026; however, applying costs USD 105.",
+  "gold": {
+   "deadline": "2026-10-19",
+   "decision": null,
+   "fee": "USD 105"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 21 سبتمبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-09-21",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "يغلق باب التقديم ٢٥ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-25",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات ٢٤ ديسمبر ٢٠٢٦، ثم يفتح باب التقديم ٢٧ أكتوبر ٢٠٢٦، ثم يغلق باب التقديم ١٨ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-11-18",
+   "decision": "2026-12-24",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences February 25th, 2027 — the selection committee announces results on February 17, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-02-17",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on Dec. 24, 2026, but the last day for submissions is 11 January 2027.",
+  "gold": {
+   "deadline": "2027-01-11",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is December 31, 2026.",
+  "gold": {
+   "deadline": "2026-12-31",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة 26 يناير 2027، ثم تصدر القرارات 17 يناير 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-17",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Successful candidates hear back by November 25th, 2026; however, the application cycle launches on September 22nd, 2026, but the last day for submissions is 2026-10-26.",
+  "gold": {
+   "deadline": "2026-10-26",
+   "decision": "2026-11-25",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is November 4th, 2026; however, successful candidates hear back by 30 November 2026.",
+  "gold": {
+   "deadline": "2026-11-04",
+   "decision": "2026-11-30",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until October 26, 2026 — the selection committee announces results on Nov. 24, 2026.",
+  "gold": {
+   "deadline": "2026-10-26",
+   "decision": "2026-11-24",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by February 15, 2027 — the selection committee announces results on Mar. 10, 2027.",
+  "gold": {
+   "deadline": "2027-02-15",
+   "decision": "2027-03-10",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ١٢ يناير ٢٠٢٧، ثم يغلق باب التقديم ٦ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-02-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due November 14th, 2026, but the last day for submissions is October 7th, 2026.",
+  "gold": {
+   "deadline": "2026-10-07",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 470 USD deposit, but the last day for submissions is 2026-10-17 — applying costs US$55.",
+  "gold": {
+   "deadline": "2026-10-17",
+   "decision": null,
+   "fee": "USD 55"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يغلق باب التقديم ١٥ أكتوبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-10-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of US$125 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 125"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is Dec. 2, 2026, but successful candidates hear back by January 8, 2027.",
+  "gold": {
+   "deadline": "2026-12-02",
+   "decision": "2027-01-08",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ١٦ أكتوبر ٢٠٢٦، ثم يغلق باب التقديم 16 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-11-16",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The last day for submissions is 2026-11-08; however, the selection committee announces results on 8 December 2026.",
+  "gold": {
+   "deadline": "2026-11-08",
+   "decision": "2026-12-08",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on Nov. 6, 2026 — the closing date for applications is 24 October 2026 — successful candidates hear back by 19 December 2026.",
+  "gold": {
+   "deadline": "2026-10-24",
+   "decision": "2026-12-19",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 21 أكتوبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-21",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs USD 135.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 135"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due Apr. 3, 2027, but the last day for submissions is Feb. 18, 2027.",
+  "gold": {
+   "deadline": "2027-02-18",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 2027-02-27, but your application has to reach us by 2027-02-06; however, the selection committee announces results on March 14th, 2027.",
+  "gold": {
+   "deadline": "2027-02-06",
+   "decision": "2027-03-14",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of USD 105 applies; however, confirming your seat requires a $915 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 105"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ١٠ نوفمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات 18 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-11-18",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Registration opens Nov. 5, 2026 — we accept applications until Dec. 12, 2026.",
+  "gold": {
+   "deadline": "2026-12-12",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs USD 35.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 2026-11-29, but we accept applications until 21 October 2026; however, successful candidates hear back by January 2nd, 2027.",
+  "gold": {
+   "deadline": "2026-10-21",
+   "decision": "2027-01-02",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of USD 105 applies, but confirming your seat requires a $395 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 105"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on 12 December 2026 — your application has to reach us by January 7, 2027.",
+  "gold": {
+   "deadline": "2027-01-07",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2026-12-17 — the last day for submissions is Jan. 29, 2027.",
+  "gold": {
+   "deadline": "2027-01-29",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due December 8, 2026 — the closing date for applications is 13 November 2026.",
+  "gold": {
+   "deadline": "2026-11-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ٢٦ نوفمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات 5 يناير 2027.",
+  "gold": {
+   "deadline": "2027-01-05",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due December 22nd, 2026; however, the last day for submissions is November 22, 2026.",
+  "gold": {
+   "deadline": "2026-11-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 140 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due 2026-12-03, but your application has to reach us by 21 November 2026.",
+  "gold": {
+   "deadline": "2026-11-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 5 نوفمبر 2026، ثم يفتح باب التقديم 12 أكتوبر 2026، ثم يغلق باب التقديم 25 أكتوبر 2026.",
+  "gold": {
+   "deadline": "2026-10-25",
+   "decision": "2026-11-05",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Confirming your seat requires a US$290 deposit, but we accept applications until Oct. 27, 2026, but applying costs $140.",
+  "gold": {
+   "deadline": "2026-10-27",
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 12 يناير 2027، ثم يفتح باب التقديم 5 ديسمبر 2026، ثم يغلق باب التقديم 5 يناير 2027.",
+  "gold": {
+   "deadline": "2027-01-05",
+   "decision": "2027-01-12",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The last day for submissions is 2026-12-30.",
+  "gold": {
+   "deadline": "2026-12-30",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on January 18, 2027 — your application has to reach us by 9 December 2026; however, the selection committee announces results on February 19th, 2027.",
+  "gold": {
+   "deadline": "2026-12-09",
+   "decision": "2027-02-19",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Dec. 6, 2026, but successful candidates hear back by 27 October 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-27",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs 140 USD — confirming your seat requires a USD 860 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$445 deposit, but the closing date for applications is December 18th, 2026 — a non-refundable application fee of 80 USD applies.",
+  "gold": {
+   "deadline": "2026-12-18",
+   "decision": null,
+   "fee": "USD 80"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من ٢٩ يناير ٢٠٢٧ إلى ١٠ مارس ٢٠٢٧، ثم تنطلق المنحة ١٠ أبريل ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-03-10",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات 6 أكتوبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-06",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of US$70 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 70"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of 85 USD applies — confirming your seat requires a $775 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 85"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally January 2nd, 2027, is now February 10th, 2027, but the fellowship commences March 21, 2027.",
+  "gold": {
+   "deadline": "2027-02-10",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 2027-01-10, but the selection committee announces results on 24 December 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-24",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 2027-03-08; however, the selection committee announces results on January 27, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-27",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Feb. 5, 2027; however, registration opens Dec. 7, 2026; however, the closing date for applications is January 10th, 2027.",
+  "gold": {
+   "deadline": "2027-01-10",
+   "decision": "2027-02-05",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 11 February 2027 — successful candidates hear back by Jan. 17, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-17",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 2026-11-14, but the application cycle launches on 2026-10-03, but the last day for submissions is 2026-10-14.",
+  "gold": {
+   "deadline": "2026-10-14",
+   "decision": "2026-11-14",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally Dec. 10, 2026, is now 2026-12-22, but the fellowship commences 2027-01-17.",
+  "gold": {
+   "deadline": "2026-12-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يغلق باب التقديم ٢٩ أكتوبر ٢٠٢٦، ثم تصدر القرارات 24 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-10-29",
+   "decision": "2026-11-24",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due 20 November 2026 — the last day for submissions is Nov. 13, 2026.",
+  "gold": {
+   "deadline": "2026-11-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 27 January 2027, but the last day for submissions is December 14, 2026.",
+  "gold": {
+   "deadline": "2026-12-14",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2027-01-14.",
+  "gold": {
+   "deadline": "2027-01-14",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$290 deposit, but we accept applications until 2027-02-01; however, a non-refundable application fee of USD 50 applies.",
+  "gold": {
+   "deadline": "2027-02-01",
+   "decision": null,
+   "fee": "USD 50"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 125 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 125"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due January 31st, 2027 — the closing date for applications is 2027-01-25.",
+  "gold": {
+   "deadline": "2027-01-25",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences September 26, 2026, but successful candidates hear back by 10 September 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-09-10",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 16 December 2026, but we accept applications until November 19, 2026; however, successful candidates hear back by 2026-12-21.",
+  "gold": {
+   "deadline": "2026-11-19",
+   "decision": "2026-12-21",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 3 November 2026, is now 30 November 2026, but the fellowship commences December 11th, 2026.",
+  "gold": {
+   "deadline": "2026-11-30",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 29 أكتوبر 2026، ثم تصدر القرارات ٥ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-10-29",
+   "decision": "2026-11-05",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of 95 USD applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 95"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on January 1st, 2027 — we accept applications until December 18th, 2026 — successful candidates hear back by Jan. 23, 2027.",
+  "gold": {
+   "deadline": "2026-12-18",
+   "decision": "2027-01-23",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 6 March 2027.",
+  "gold": {
+   "deadline": "2027-03-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 2026-11-08, but we accept applications until October 12th, 2026.",
+  "gold": {
+   "deadline": "2026-10-12",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$150.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 150"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by December 31st, 2026.",
+  "gold": {
+   "deadline": "2026-12-31",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$655 deposit; however, the last day for submissions is December 13th, 2026, but applying costs US$150.",
+  "gold": {
+   "deadline": "2026-12-13",
+   "decision": null,
+   "fee": "USD 150"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs USD 130.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 130"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 17 يناير 2027، ثم يفتح باب التقديم 2 نوفمبر 2026، ثم آخر يوم لاستلام الطلبات 6 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-06",
+   "decision": "2027-01-17",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences 27 December 2026 — the selection committee announces results on Dec. 10, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-10",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يغلق باب التقديم ٢٨ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-28",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of USD 145 applies; however, confirming your seat requires a $175 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 145"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due Feb. 11, 2027; however, we accept applications until 13 January 2027.",
+  "gold": {
+   "deadline": "2027-01-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on Jan. 26, 2027; however, the last day for submissions is 16 January 2027; however, the selection committee announces results on 28 February 2027.",
+  "gold": {
+   "deadline": "2027-01-16",
+   "decision": "2027-02-28",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$100.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 100"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs $75, but confirming your seat requires a 575 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 75"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $475 deposit; however, we accept applications until 2027-01-15, but a non-refundable application fee of US$100 applies.",
+  "gold": {
+   "deadline": "2027-01-15",
+   "decision": null,
+   "fee": "USD 100"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 2027-01-01 — the application cycle launches on 15 November 2026, but we accept applications until December 20th, 2026.",
+  "gold": {
+   "deadline": "2026-12-20",
+   "decision": "2027-01-01",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ٢٨ أكتوبر ٢٠٢٦، ثم يغلق باب التقديم 11 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-11",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "We have pushed the deadline from January 11, 2027 to 17 January 2027 — the fellowship commences February 14, 2027.",
+  "gold": {
+   "deadline": "2027-01-17",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2026-12-17.",
+  "gold": {
+   "deadline": "2026-12-17",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 26 يناير 2027، ثم تصدر القرارات ١٠ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-26",
+   "decision": "2027-02-10",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The interview round runs on October 15th, 2026, but your application has to reach us by October 10th, 2026; however, successful candidates hear back by Nov. 12, 2026.",
+  "gold": {
+   "deadline": "2026-10-10",
+   "decision": "2026-11-12",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on Oct. 2, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-02",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 26 November 2026.",
+  "gold": {
+   "deadline": "2026-11-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 2027-01-13, is now February 18, 2027; however, the fellowship commences March 30th, 2027.",
+  "gold": {
+   "deadline": "2027-02-18",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of US$55 applies; however, confirming your seat requires a $375 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 55"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 2027-01-27 — we accept applications until Jan. 15, 2027.",
+  "gold": {
+   "deadline": "2027-01-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$950 deposit — your application has to reach us by 19 January 2027; however, a non-refundable application fee of $60 applies.",
+  "gold": {
+   "deadline": "2027-01-19",
+   "decision": null,
+   "fee": "USD 60"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Nov. 2, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-02",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $90 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$45 — confirming your seat requires a $460 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 45"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of US$130 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 130"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 21 December 2026.",
+  "gold": {
+   "deadline": "2026-12-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs USD 55; however, confirming your seat requires a USD 265 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 55"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ١٨ أكتوبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات ٢٣ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-11-23",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Confirming your seat requires a $490 deposit — the closing date for applications is 2026-09-26, but a non-refundable application fee of US$30 applies.",
+  "gold": {
+   "deadline": "2026-09-26",
+   "decision": null,
+   "fee": "USD 30"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on 2027-01-23; however, the last day for submissions is 8 March 2027.",
+  "gold": {
+   "deadline": "2027-03-08",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs 50 USD — confirming your seat requires a $390 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 50"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 350 USD deposit — the last day for submissions is 2026-12-23, but applying costs 30 USD.",
+  "gold": {
+   "deadline": "2026-12-23",
+   "decision": null,
+   "fee": "USD 30"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $105 applies — confirming your seat requires a USD 580 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 105"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من ٢ نوفمبر ٢٠٢٦ إلى 1 ديسمبر 2026، ثم تنطلق المنحة 8 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-01",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The selection committee announces results on January 2, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-02",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Dec. 8, 2026 — the application cycle launches on October 16, 2026, but the closing date for applications is Nov. 9, 2026.",
+  "gold": {
+   "deadline": "2026-11-09",
+   "decision": "2026-12-08",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 80 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 80"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences Dec. 7, 2026; however, successful candidates hear back by November 17th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-17",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Dec. 1, 2026 — successful candidates hear back by November 4th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-04",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences September 23, 2026 — successful candidates hear back by 16 September 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-09-16",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ٥ يناير ٢٠٢٧، ثم يفتح باب التقديم 15 ديسمبر 2026، ثم آخر يوم لاستلام الطلبات ٢٥ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-12-25",
+   "decision": "2027-01-05",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "We have pushed the deadline from 25 November 2026 to 4 December 2026; however, the fellowship commences January 11, 2027.",
+  "gold": {
+   "deadline": "2026-12-04",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Jan. 2, 2027; however, successful candidates hear back by 24 November 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-24",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by November 27th, 2026; however, successful candidates hear back by December 20th, 2026.",
+  "gold": {
+   "deadline": "2026-11-27",
+   "decision": "2026-12-20",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by October 29, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-29",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 5 January 2027, but registration opens 15 December 2026 — the last day for submissions is 2026-12-21.",
+  "gold": {
+   "deadline": "2026-12-21",
+   "decision": "2027-01-05",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ١٣ أبريل ٢٠٢٧، ثم يفتح باب التقديم 25 يناير 2027، ثم يغلق باب التقديم 1 مارس 2027.",
+  "gold": {
+   "deadline": "2027-03-01",
+   "decision": "2027-04-13",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences November 20th, 2026 — the selection committee announces results on October 18th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-18",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 2 December 2026; however, the application cycle launches on Oct. 29, 2026; however, the last day for submissions is 2026-11-09.",
+  "gold": {
+   "deadline": "2026-11-09",
+   "decision": "2026-12-02",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally January 23, 2027, is now 1 February 2027, but the fellowship commences Feb. 11, 2027.",
+  "gold": {
+   "deadline": "2027-02-01",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 15 October 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-15",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on November 15, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-15",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on December 19th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-19",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 13 February 2027, but we accept applications until 2027-01-10; however, successful candidates hear back by 16 March 2027.",
+  "gold": {
+   "deadline": "2027-01-10",
+   "decision": "2027-03-16",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by January 27th, 2027, but registration opens 31 December 2026, but the closing date for applications is January 12, 2027.",
+  "gold": {
+   "deadline": "2027-01-12",
+   "decision": "2027-01-27",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 2027-01-14, is now 11 February 2027; however, the fellowship commences 2027-03-19.",
+  "gold": {
+   "deadline": "2027-02-11",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $80 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 80"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 2027-01-02, but the last day for submissions is 2 December 2026; however, successful candidates hear back by February 7, 2027.",
+  "gold": {
+   "deadline": "2026-12-02",
+   "decision": "2027-02-07",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs 130 USD — confirming your seat requires a 310 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 130"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 15 October 2026 — the selection committee announces results on Sep. 25, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-09-25",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs 30 USD — confirming your seat requires a $720 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 30"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is November 19, 2026, but successful candidates hear back by 28 December 2026.",
+  "gold": {
+   "deadline": "2026-11-19",
+   "decision": "2026-12-28",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 2027-01-02 — we accept applications until 2026-12-17.",
+  "gold": {
+   "deadline": "2026-12-17",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is Jan. 26, 2027.",
+  "gold": {
+   "deadline": "2027-01-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $255 deposit — your application has to reach us by January 19, 2027 — a non-refundable application fee of $35 applies.",
+  "gold": {
+   "deadline": "2027-01-19",
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من 16 يناير 2027 إلى 22 يناير 2027، ثم تنطلق المنحة ٣١ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The application cycle launches on 18 November 2026, but the closing date for applications is December 15, 2026.",
+  "gold": {
+   "deadline": "2026-12-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences November 15th, 2026; however, the selection committee announces results on October 21st, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-21",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 18 February 2027 — the application cycle launches on 2026-12-23, but the closing date for applications is January 8th, 2027.",
+  "gold": {
+   "deadline": "2027-01-08",
+   "decision": "2027-02-18",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة 24 ديسمبر 2026، ثم تصدر القرارات ٤ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-04",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of 90 USD applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of 115 USD applies, but confirming your seat requires a USD 645 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 115"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences December 27, 2026; however, the selection committee announces results on 2026-12-01.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-01",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences December 7th, 2026, but successful candidates hear back by November 5th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-05",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2026-12-04, but the selection committee announces results on 3 January 2027.",
+  "gold": {
+   "deadline": "2026-12-04",
+   "decision": "2027-01-03",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on January 12, 2027, but your application has to reach us by 22 December 2026, but successful candidates hear back by 2027-01-26.",
+  "gold": {
+   "deadline": "2026-12-22",
+   "decision": "2027-01-26",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We have pushed the deadline from October 28, 2026 to 2026-11-23; however, the fellowship commences Dec. 14, 2026.",
+  "gold": {
+   "deadline": "2026-11-23",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من 25 يناير 2027 إلى 10 فبراير 2027، ثم تنطلق المنحة 15 فبراير 2027.",
+  "gold": {
+   "deadline": "2027-02-10",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Successful candidates hear back by December 6, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-06",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2027-02-04, but the selection committee announces results on 2027-03-09.",
+  "gold": {
+   "deadline": "2027-02-04",
+   "decision": "2027-03-09",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by Dec. 10, 2026 — the selection committee announces results on January 15th, 2027.",
+  "gold": {
+   "deadline": "2026-12-10",
+   "decision": "2027-01-15",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until 26 September 2026; however, successful candidates hear back by 26 October 2026.",
+  "gold": {
+   "deadline": "2026-09-26",
+   "decision": "2026-10-26",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 7 November 2026 — the last day for submissions is September 26, 2026; however, the selection committee announces results on Dec. 5, 2026.",
+  "gold": {
+   "deadline": "2026-09-26",
+   "decision": "2026-12-05",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 80 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 80"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تنطلق المنحة ١٠ يناير ٢٠٢٧، ثم تصدر القرارات ١٢ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-12",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The application cycle launches on November 30th, 2026 — your application has to reach us by December 8th, 2026.",
+  "gold": {
+   "deadline": "2026-12-08",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم 17 نوفمبر 2026، ثم آخر يوم لاستلام الطلبات 26 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-11-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The interview round runs on January 17, 2027 — we accept applications until 17 December 2026; however, the selection committee announces results on February 6th, 2027.",
+  "gold": {
+   "deadline": "2026-12-17",
+   "decision": "2027-02-06",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$35; however, confirming your seat requires a US$300 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 14 November 2026 — the selection committee announces results on 24 October 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-24",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until December 9th, 2026; however, successful candidates hear back by 2026-12-30.",
+  "gold": {
+   "deadline": "2026-12-09",
+   "decision": "2026-12-30",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on November 5th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-05",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $740 deposit — the closing date for applications is 2027-02-22, but applying costs USD 100.",
+  "gold": {
+   "deadline": "2027-02-22",
+   "decision": null,
+   "fee": "USD 100"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on Mar. 1, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-03-01",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 2026-12-15, is now Jan. 22, 2027, but the fellowship commences January 28, 2027.",
+  "gold": {
+   "deadline": "2027-01-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Jan. 10, 2027 — the application cycle launches on October 28, 2026, but the last day for submissions is 2026-11-29.",
+  "gold": {
+   "deadline": "2026-11-29",
+   "decision": "2027-01-10",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 31 October 2026; however, successful candidates hear back by 2026-10-17.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-17",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of USD 65 applies — confirming your seat requires a US$685 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 65"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by 2027-01-10, but the selection committee announces results on February 23, 2027.",
+  "gold": {
+   "deadline": "2027-01-10",
+   "decision": "2027-02-23",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة ٢٥ يناير ٢٠٢٧، ثم تصدر القرارات ٣١ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-31",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Your application has to reach us by 2026-12-19; however, the selection committee announces results on January 6th, 2027.",
+  "gold": {
+   "deadline": "2026-12-19",
+   "decision": "2027-01-06",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on February 27th, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-02-27",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 19 فبراير 2027، ثم تصدر القرارات 30 مارس 2027.",
+  "gold": {
+   "deadline": "2027-02-19",
+   "decision": "2027-03-30",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 130 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 130"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Your application has to reach us by 2026-11-19, but successful candidates hear back by Dec. 22, 2026.",
+  "gold": {
+   "deadline": "2026-11-19",
+   "decision": "2026-12-22",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a USD 315 deposit; however, we accept applications until 2026-12-08 — a non-refundable application fee of US$150 applies.",
+  "gold": {
+   "deadline": "2026-12-08",
+   "decision": null,
+   "fee": "USD 150"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة 16 نوفمبر 2026، ثم تصدر القرارات 6 أكتوبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-06",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات 30 نوفمبر 2026، ثم يفتح باب التقديم ١٥ نوفمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات ٢٢ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-11-22",
+   "decision": "2026-11-30",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The last day for submissions is January 27, 2027.",
+  "gold": {
+   "deadline": "2027-01-27",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 2027-03-15; however, the last day for submissions is 2027-02-14, but successful candidates hear back by 2027-04-11.",
+  "gold": {
+   "deadline": "2027-02-14",
+   "decision": "2027-04-11",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 2026-11-26, is now Dec. 15, 2026 — the fellowship commences 2027-01-07.",
+  "gold": {
+   "deadline": "2026-12-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Oct. 21, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-21",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 2027-01-23; however, registration opens December 22nd, 2026 — we accept applications until December 28, 2026.",
+  "gold": {
+   "deadline": "2026-12-28",
+   "decision": "2027-01-23",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 13 October 2026, but we accept applications until September 29th, 2026.",
+  "gold": {
+   "deadline": "2026-09-29",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 9 December 2026, but the application cycle launches on October 13th, 2026, but your application has to reach us by November 25th, 2026.",
+  "gold": {
+   "deadline": "2026-11-25",
+   "decision": "2026-12-09",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات 16 نوفمبر 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-16",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences March 16, 2027 — the selection committee announces results on 10 February 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-02-10",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $120 applies; however, confirming your seat requires a USD 110 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 120"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally October 18th, 2026, is now November 28th, 2026; however, the fellowship commences 2 January 2027.",
+  "gold": {
+   "deadline": "2026-11-28",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until Feb. 20, 2027.",
+  "gold": {
+   "deadline": "2027-02-20",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 115 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 115"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Successful candidates hear back by Mar. 8, 2027 — registration opens 21 January 2027 — we accept applications until February 14, 2027.",
+  "gold": {
+   "deadline": "2027-02-14",
+   "decision": "2027-03-08",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due November 30, 2026 — the closing date for applications is Nov. 9, 2026.",
+  "gold": {
+   "deadline": "2026-11-09",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Nov. 9, 2026 — the selection committee announces results on 2026-10-09.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-09",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 330 USD deposit — the last day for submissions is 2027-02-04; however, applying costs US$105.",
+  "gold": {
+   "deadline": "2027-02-04",
+   "decision": null,
+   "fee": "USD 105"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs $135, but confirming your seat requires a 320 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 135"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of US$120 applies; however, confirming your seat requires a $470 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 120"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$170 deposit — the last day for submissions is 29 November 2026; however, applying costs $110.",
+  "gold": {
+   "deadline": "2026-11-29",
+   "decision": null,
+   "fee": "USD 110"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2 December 2026 — the closing date for applications is 2026-12-27.",
+  "gold": {
+   "deadline": "2026-12-27",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 400 USD deposit — your application has to reach us by Oct. 20, 2026 — a non-refundable application fee of $80 applies.",
+  "gold": {
+   "deadline": "2026-10-20",
+   "decision": null,
+   "fee": "USD 80"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 135 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 135"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "يفتح باب التقديم ٦ يناير ٢٠٢٧، ثم يغلق باب التقديم ٦ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-02-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Registration opens 2027-01-09, but your application has to reach us by 2027-01-20.",
+  "gold": {
+   "deadline": "2027-01-20",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $90 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs USD 140.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We have pushed the deadline from November 27th, 2026 to 6 December 2026 — the fellowship commences January 1, 2027.",
+  "gold": {
+   "deadline": "2026-12-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on Oct. 7, 2026 — your application has to reach us by Oct. 19, 2026.",
+  "gold": {
+   "deadline": "2026-10-19",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 2026-12-22.",
+  "gold": {
+   "deadline": "2026-12-22",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due November 15, 2026 — the closing date for applications is November 6, 2026.",
+  "gold": {
+   "deadline": "2026-11-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 19 December 2026 — we accept applications until 25 January 2027.",
+  "gold": {
+   "deadline": "2027-01-25",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $35 applies; however, confirming your seat requires a 710 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 21 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-11-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات 12 مارس 2027، ثم يفتح باب التقديم 17 يناير 2027، ثم يغلق باب التقديم ٢٨ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-28",
+   "decision": "2027-03-12",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The last day for submissions is November 5th, 2026; however, successful candidates hear back by November 22, 2026.",
+  "gold": {
+   "deadline": "2026-11-05",
+   "decision": "2026-11-22",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 3 February 2027; however, your application has to reach us by 2027-01-15.",
+  "gold": {
+   "deadline": "2027-01-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until 8 November 2026.",
+  "gold": {
+   "deadline": "2026-11-08",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by November 3, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-03",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on November 9, 2026 — the last day for submissions is November 19, 2026.",
+  "gold": {
+   "deadline": "2026-11-19",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ٢٥ يناير ٢٠٢٧، ثم يفتح باب التقديم ١٢ ديسمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات ٢٠ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-20",
+   "decision": "2027-01-25",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "We have pushed the deadline from January 9th, 2027 to 2027-01-31 — the fellowship commences February 25th, 2027.",
+  "gold": {
+   "deadline": "2027-01-31",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is Oct. 9, 2026.",
+  "gold": {
+   "deadline": "2026-10-09",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $580 deposit — we accept applications until November 4, 2026, but applying costs US$140.",
+  "gold": {
+   "deadline": "2026-11-04",
+   "decision": null,
+   "fee": "USD 140"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ٢٤ يناير ٢٠٢٧، ثم آخر يوم لاستلام الطلبات 19 فبراير 2027.",
+  "gold": {
+   "deadline": "2027-02-19",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Registration opens January 16th, 2027, but your application has to reach us by February 20th, 2027.",
+  "gold": {
+   "deadline": "2027-02-20",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 25 October 2026, is now 6 November 2026, but the fellowship commences December 2, 2026.",
+  "gold": {
+   "deadline": "2026-11-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 24 February 2027, but your application has to reach us by 2027-01-17.",
+  "gold": {
+   "deadline": "2027-01-17",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on Feb. 23, 2027, but we accept applications until 23 January 2027 — the selection committee announces results on March 5, 2027.",
+  "gold": {
+   "deadline": "2027-01-23",
+   "decision": "2027-03-05",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by December 12th, 2026; however, the application cycle launches on 2026-10-12; however, your application has to reach us by November 23, 2026.",
+  "gold": {
+   "deadline": "2026-11-23",
+   "decision": "2026-12-12",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 2026-12-24.",
+  "gold": {
+   "deadline": "2026-12-24",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is November 14, 2026 — successful candidates hear back by December 6, 2026.",
+  "gold": {
+   "deadline": "2026-11-14",
+   "decision": "2026-12-06",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2027-02-13; however, your application has to reach us by March 24th, 2027.",
+  "gold": {
+   "deadline": "2027-03-24",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة ٧ مارس ٢٠٢٧، ثم تصدر القرارات 2 مارس 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-03-02",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "يفتح باب التقديم 18 فبراير 2027، ثم يغلق باب التقديم 26 فبراير 2027.",
+  "gold": {
+   "deadline": "2027-02-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The selection committee announces results on March 6, 2027 — the application cycle launches on 18 January 2027 — your application has to reach us by 30 January 2027.",
+  "gold": {
+   "deadline": "2027-01-30",
+   "decision": "2027-03-06",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ٢ يناير ٢٠٢٧، ثم آخر يوم لاستلام الطلبات ٧ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-02-07",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs USD 90.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 90"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on December 17, 2026; however, your application has to reach us by 9 January 2027.",
+  "gold": {
+   "deadline": "2027-01-09",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by 27 December 2026; however, successful candidates hear back by Feb. 3, 2027.",
+  "gold": {
+   "deadline": "2026-12-27",
+   "decision": "2027-02-03",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by December 2nd, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-02",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $110 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 110"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs US$125.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 125"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a $685 deposit; however, your application has to reach us by December 17th, 2026; however, a non-refundable application fee of 95 USD applies.",
+  "gold": {
+   "deadline": "2026-12-17",
+   "decision": null,
+   "fee": "USD 95"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by 2026-09-13, but successful candidates hear back by 8 October 2026.",
+  "gold": {
+   "deadline": "2026-09-13",
+   "decision": "2026-10-08",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by Feb. 3, 2027, but the application cycle launches on January 4, 2027 — we accept applications until January 18, 2027.",
+  "gold": {
+   "deadline": "2027-01-18",
+   "decision": "2027-02-03",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$575 deposit — your application has to reach us by November 7th, 2026 — applying costs USD 120.",
+  "gold": {
+   "deadline": "2026-11-07",
+   "decision": null,
+   "fee": "USD 120"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم 28 نوفمبر 2026، ثم آخر يوم لاستلام الطلبات 8 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-08",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات 28 نوفمبر 2026، ثم يفتح باب التقديم ٩ أكتوبر ٢٠٢٦، ثم يغلق باب التقديم ٢٥ أكتوبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-10-25",
+   "decision": "2026-11-28",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs 65 USD.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 65"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due November 28th, 2026; however, the last day for submissions is November 5, 2026.",
+  "gold": {
+   "deadline": "2026-11-05",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is November 25th, 2026, but the selection committee announces results on 2027-01-06.",
+  "gold": {
+   "deadline": "2026-11-25",
+   "decision": "2027-01-06",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 25 December 2026, but the closing date for applications is 2027-01-24.",
+  "gold": {
+   "deadline": "2027-01-24",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 21 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences 2026-12-26; however, the selection committee announces results on Dec. 6, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-06",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم 27 يناير 2027، ثم آخر يوم لاستلام الطلبات ٩ مارس ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-03-09",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Successful candidates hear back by 20 March 2027, but registration opens 2027-02-07 — your application has to reach us by March 6th, 2027.",
+  "gold": {
+   "deadline": "2027-03-06",
+   "decision": "2027-03-20",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due February 26th, 2027, but we accept applications until 13 January 2027.",
+  "gold": {
+   "deadline": "2027-01-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on December 2nd, 2026; however, the closing date for applications is November 5th, 2026; however, the selection committee announces results on 23 December 2026.",
+  "gold": {
+   "deadline": "2026-11-05",
+   "decision": "2026-12-23",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by April 25, 2027; however, the application cycle launches on 2027-03-02, but we accept applications until April 8, 2027.",
+  "gold": {
+   "deadline": "2027-04-08",
+   "decision": "2027-04-25",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2027-02-28, but the closing date for applications is 2027-03-27.",
+  "gold": {
+   "deadline": "2027-03-27",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by 2026-12-03 — successful candidates hear back by 31 December 2026.",
+  "gold": {
+   "deadline": "2026-12-03",
+   "decision": "2026-12-31",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Nov. 5, 2026; however, the selection committee announces results on October 25th, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-25",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens Nov. 30, 2026, but we accept applications until 2027-01-01.",
+  "gold": {
+   "deadline": "2027-01-01",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on Oct. 13, 2026; however, your application has to reach us by 16 November 2026.",
+  "gold": {
+   "deadline": "2026-11-16",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is January 30th, 2027, but the selection committee announces results on February 24th, 2027.",
+  "gold": {
+   "deadline": "2027-01-30",
+   "decision": "2027-02-24",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by 10 December 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-10",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$390 deposit — the closing date for applications is Oct. 10, 2026; however, applying costs 115 USD.",
+  "gold": {
+   "deadline": "2026-10-10",
+   "decision": null,
+   "fee": "USD 115"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 145 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 145"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of 65 USD applies, but confirming your seat requires a 340 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 65"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on 2026-10-25; however, the closing date for applications is 19 October 2026 — the selection committee announces results on 2026-11-26.",
+  "gold": {
+   "deadline": "2026-10-19",
+   "decision": "2026-11-26",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات 28 أكتوبر 2026، ثم تصدر القرارات ٢٧ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-10-28",
+   "decision": "2026-11-27",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs US$145 — confirming your seat requires a US$970 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 145"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تم تأجيل آخر موعد من ٢٠ يناير ٢٠٢٧ إلى 25 يناير 2027، ثم تنطلق المنحة ٢٥ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-25",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات ٨ يناير ٢٠٢٧، ثم تصدر القرارات ٣ فبراير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-08",
+   "decision": "2027-02-03",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Confirming your seat requires a USD 730 deposit; however, the closing date for applications is Nov. 16, 2026 — applying costs 40 USD.",
+  "gold": {
+   "deadline": "2026-11-16",
+   "decision": null,
+   "fee": "USD 40"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is February 15, 2027.",
+  "gold": {
+   "deadline": "2027-02-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally December 6th, 2026, is now December 21, 2026; however, the fellowship commences 3 January 2027.",
+  "gold": {
+   "deadline": "2026-12-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The last day for submissions is 2026-11-14; however, successful candidates hear back by December 1st, 2026.",
+  "gold": {
+   "deadline": "2026-11-14",
+   "decision": "2026-12-01",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We have pushed the deadline from 2027-01-27 to February 6th, 2027 — the fellowship commences March 20th, 2027.",
+  "gold": {
+   "deadline": "2027-02-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs $130.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 130"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences 7 October 2026, but successful candidates hear back by September 22nd, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-09-22",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم 19 نوفمبر 2026، ثم يغلق باب التقديم 13 ديسمبر 2026.",
+  "gold": {
+   "deadline": "2026-12-13",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "Applying costs USD 35.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 11 January 2027; however, registration opens 28 October 2026, but the closing date for applications is December 9, 2026.",
+  "gold": {
+   "deadline": "2026-12-09",
+   "decision": "2027-01-11",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until December 14th, 2026; however, successful candidates hear back by Dec. 24, 2026.",
+  "gold": {
+   "deadline": "2026-12-14",
+   "decision": "2026-12-24",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "آخر يوم لاستلام الطلبات ٢١ نوفمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-11-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of US$40 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 40"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens Jan. 3, 2027; however, we accept applications until January 30, 2027.",
+  "gold": {
+   "deadline": "2027-01-30",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a 705 USD deposit, but the last day for submissions is January 6th, 2027 — applying costs USD 120.",
+  "gold": {
+   "deadline": "2027-01-06",
+   "decision": null,
+   "fee": "USD 120"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on December 7, 2026, but the closing date for applications is Jan. 20, 2027.",
+  "gold": {
+   "deadline": "2027-01-20",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The interview round runs on March 6, 2027, but we accept applications until Jan. 29, 2027 — the selection committee announces results on 14 April 2027.",
+  "gold": {
+   "deadline": "2027-01-29",
+   "decision": "2027-04-14",
+   "fee": null
+  },
+  "family": "INTERVIEW+DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on April 23, 2027; however, the application cycle launches on February 12th, 2027 — your application has to reach us by 22 March 2027.",
+  "gold": {
+   "deadline": "2027-03-22",
+   "decision": "2027-04-23",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The selection committee announces results on 26 November 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-11-26",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We have pushed the deadline from January 22nd, 2027 to 8 February 2027, but the fellowship commences Mar. 23, 2027.",
+  "gold": {
+   "deadline": "2027-02-08",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until Oct. 26, 2026.",
+  "gold": {
+   "deadline": "2026-10-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Jan. 26, 2027 — successful candidates hear back by 2027-01-09.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-09",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تصدر القرارات ٨ يناير ٢٠٢٧، ثم يفتح باب التقديم ٩ ديسمبر ٢٠٢٦، ثم يغلق باب التقديم ٢٢ ديسمبر ٢٠٢٦.",
+  "gold": {
+   "deadline": "2026-12-22",
+   "decision": "2027-01-08",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The application cycle launches on October 14, 2026, but the last day for submissions is 2026-11-11.",
+  "gold": {
+   "deadline": "2026-11-11",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تبلغ رسوم التقديم 100 دولار.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 100"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The fellowship commences January 15th, 2027; however, the selection committee announces results on December 21, 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-21",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences Jan. 21, 2027; however, the selection committee announces results on 27 December 2026.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-12-27",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Confirming your seat requires a US$225 deposit — the last day for submissions is February 24, 2027; however, applying costs 35 USD.",
+  "gold": {
+   "deadline": "2027-02-24",
+   "decision": null,
+   "fee": "USD 35"
+  },
+  "family": "DEPOSIT+DEADLINE+FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The fellowship commences February 15th, 2027 — successful candidates hear back by January 9th, 2027.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-09",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of $85 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 85"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Applying costs 50 USD, but confirming your seat requires a 500 USD deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 50"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يفتح باب التقديم ٢٦ ديسمبر ٢٠٢٦، ثم آخر يوم لاستلام الطلبات ٥ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": "2027-01-05",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "The scholarship acceptance form is due December 21st, 2026; however, the closing date for applications is November 21, 2026.",
+  "gold": {
+   "deadline": "2026-11-21",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of USD 150 applies — confirming your seat requires a US$915 deposit.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 150"
+  },
+  "family": "FEE+DEPOSIT",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Successful candidates hear back by March 2nd, 2027; however, registration opens 9 January 2027 — we accept applications until February 11, 2027.",
+  "gold": {
+   "deadline": "2027-02-11",
+   "decision": "2027-03-02",
+   "fee": null
+  },
+  "family": "DECISION+OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Registration opens 2027-01-27 — the last day for submissions is Feb. 10, 2027.",
+  "gold": {
+   "deadline": "2027-02-10",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "Your application has to reach us by Nov. 2, 2026, but successful candidates hear back by 15 December 2026.",
+  "gold": {
+   "deadline": "2026-11-02",
+   "decision": "2026-12-15",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date for applications is 16 November 2026.",
+  "gold": {
+   "deadline": "2026-11-16",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "A non-refundable application fee of 70 USD applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 70"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "تنطلق المنحة ٧ فبراير ٢٠٢٧، ثم تصدر القرارات ٧ يناير ٢٠٢٧.",
+  "gold": {
+   "deadline": null,
+   "decision": "2027-01-07",
+   "fee": null
+  },
+  "family": "START+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "تصدر القرارات ٣٠ أكتوبر ٢٠٢٦.",
+  "gold": {
+   "deadline": null,
+   "decision": "2026-10-30",
+   "fee": null
+  },
+  "family": "DECISION",
+  "split": "protected",
+  "lang": "ar"
+ },
+ {
+  "text": "A non-refundable application fee of US$95 applies.",
+  "gold": {
+   "deadline": null,
+   "decision": null,
+   "fee": "USD 95"
+  },
+  "family": "FEE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The closing date, originally 7 February 2027, is now February 15, 2027 — the fellowship commences 12 March 2027.",
+  "gold": {
+   "deadline": "2027-02-15",
+   "decision": null,
+   "fee": null
+  },
+  "family": "EXTENSION+START",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "We accept applications until 9 November 2026 — successful candidates hear back by 18 November 2026.",
+  "gold": {
+   "deadline": "2026-11-09",
+   "decision": "2026-11-18",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The application cycle launches on February 13, 2027; however, the closing date for applications is Feb. 26, 2027.",
+  "gold": {
+   "deadline": "2027-02-26",
+   "decision": null,
+   "fee": null
+  },
+  "family": "OPEN+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "The scholarship acceptance form is due 1 January 2027; however, the last day for submissions is December 6th, 2026.",
+  "gold": {
+   "deadline": "2026-12-06",
+   "decision": null,
+   "fee": null
+  },
+  "family": "DEPOSIT_DUE+DEADLINE",
+  "split": "protected",
+  "lang": "en"
+ },
+ {
+  "text": "يغلق باب التقديم 17 أكتوبر 2026، ثم تصدر القرارات 1 نوفمبر 2026.",
+  "gold": {
+   "deadline": "2026-10-17",
+   "decision": "2026-11-01",
+   "fee": null
+  },
+  "family": "DEADLINE+DECISION",
+  "split": "protected",
+  "lang": "ar"
+ }
+]
