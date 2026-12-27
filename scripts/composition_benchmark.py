@@ -45,17 +45,17 @@ def greedy(flow: list[Any], capacity: float, first_capacity: float | None = None
         f.units = []
         f.break_before = f.break_before or f.starts_section
     return paginate(flow, capacity, first_capacity, cost={"slack": 0.0, "slack_section_end": 0.0, "inside_section": 0.0, "tiny_tail": 0.0,
-                                                          "before_note": 0.0, "page": 1.0}, **kw)
+                                                          "before_note": 0.0, "sparse": 0.0, "page": 1.0}, **kw)
 
 
 @contextmanager
 def fixed_mode():
-    keep = engine.paginate
-    engine.paginate = greedy
+    keep = engine.paginate, engine.air
+    engine.paginate, engine.air = greedy, lambda *a: 0
     try:
         yield
     finally:
-        engine.paginate = keep
+        engine.paginate, engine.air = keep
 
 
 def row(c: Any) -> dict[str, Any]:

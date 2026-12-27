@@ -350,3 +350,15 @@ Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed,
 | Known remainder | OPEN | KNOWN_ISSUES #49 (hand-made blocks too tall for Letter), #51 (balance is not a design judgement) |
 
 Test status: every test file, run in parts because of the machine's memory: 939 passed, 3 failed, 1 skipped of 943 collected (2 server-reliability tests that need more free memory and also fail on 137c3d5, and the stale test-count check; not green).
+
+### Sparse pages (engine 1.1.0, 2026-12-27)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Half-empty pages in composed documents | FIXED for Culver, AFS, Exeter | emptiest content page 49% → 68%; Letter 73% or more; Culver Letter 18 → 17 pages; same words as before |
+| Balance score blind to empty pages | FIXED | an AFS page 49% full scored 100; limits checked against all 7 references, none is flagged |
+| Text ending in a colon separated from its list | FIXED | new page-break rule; gives way when both do not fit |
+| References | UNCHANGED | 14 reference compiles byte-identical; their pixel tests pass |
+| STAR on Letter | still UNRESOLVED | 39 → 42 pages around two worksheets taller than the page |
+
+Test status: every test file, run in parts: 946 passed, 3 failed, 1 skipped of 950 collected (the same 3 as above; not green).

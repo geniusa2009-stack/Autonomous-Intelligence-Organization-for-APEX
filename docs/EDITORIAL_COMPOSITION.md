@@ -60,7 +60,9 @@ before), `page_break`, `id`.
    boxes differently from Letter). Planned and drawn heights agree within 0.1 px. Heights are cached by markup, stylesheet, paper and
    browser build. A work folder belongs to one session at a time.
 4. **Pagination** (`paginate.py`). Dynamic programming over measured heights finds the cheapest sequence of pages. Never traded away: page
-   height, headings with their content, qualifications with their claim, repeated table heads. At most 4 measuring passes.
+   height, headings with their content, a line ending in a colon with what it announces, qualifications with their claim, repeated table
+   heads. More than a quarter of a page left empty costs extra, so a section may start on the page where another ends. At most 4
+   measuring passes. Space still left on a page is spread between its components: 4 to 16 px each, up to 94% of the page.
 5. **Checks** (`completeness.py`, `visual.py`, `composition_audit.js`). See below.
 6. **Repair** (`engine.py`). At most 3 attempts. A repair can change component, spacing or image size and has no access to the text. It is
    kept only when the ordered score (lost content, defects, balance, pages) improves; otherwise it is rolled back. What stays
@@ -102,8 +104,9 @@ state before. Learning cannot admit a component the constraints block, change co
 |---|---|---|---|
 | right on the first pass | 60% | 100% | 100% |
 | lost pieces of content | 157 | 0 | 0 |
-| mean balance score | 82 | 100 | 100 |
-| pages | 65 | 67 | 67 |
+| mean balance score (engine 1.1.0: emptiness counts) | 55 | 99.7 | 99.7 |
+| mean page fill | 78% | 85% | 85% |
+| pages | 65 | 68 | 68 |
 
 **Learning has shown no benefit.** The learned state chose the same components as the rules in all 10 documents, tied with them on all 8
 gate documents, and was rejected. The rules already reach the ceiling of these measures, so there is nothing left for it to gain on them.
@@ -118,8 +121,10 @@ These documents are synthetic fixtures. They measure layout, not editorial quali
 ## Known limits
 
 - An `authored` block (hand-made markup) cannot be divided. One that is taller than the page body is `UNRESOLVED`: two STAR worksheets on Letter
-  (898 and 912 px against 853 px). They fit on A4.
-- Balance limits are heuristics and report only. A page that is two thirds full can score 100.
+  (898 and 912 px against 853 px). They fit on A4. The pages
+  around them stay partly empty: STAR on Letter takes 42 pages (39 before engine 1.1.0).
+- Balance limits are heuristics and report only. A page under 56% is a finding (the emptiest approved reference page is 57%); every page under
+  70% lowers the score; from 70% on, a page counts as full. `visual_balance.json` also gives `min_fill` and `pages_under_70`. The cover is left out.
 - `compose` answers for completeness and geometry. Text size, colours and the other design rules are answered by the editorial QA report of the
   same candidate; read both.
 - Only Chromium, MuPDF and Apple PDFKit are looked at. Adobe Acrobat, Chrome's own viewer and paper prints are not evaluated.

@@ -338,7 +338,7 @@ content also sets 12.5 px text itself, which QA reports as critical; author-made
 **Status:** open (needs human feedback; none is recorded).
 
 ## 51. The balance score is a defect detector, not a judgement of design
-**Evidence:** composed Culver pages that are about two thirds full score 100, because each section starts on a new page by rule.
+**Evidence:** until engine 1.1.0 an AFS page only 49% full scored 100. Emptiness now lowers the score, but a full page is not thereby a good one.
 **Current behavior:** report only.
 **Status:** open; a person has to judge the pages.
 

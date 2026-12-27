@@ -18,7 +18,7 @@ from apex_one.document.composition.completeness import build_report
 from apex_one.document.composition.measure import Session
 from apex_one.document.composition.model import Item, Source, load_source
 from apex_one.document.composition.pages import Part, continued, guide_doc, unit
-from apex_one.document.composition.paginate import FIRST_MARGIN, Flow, Layout, paginate
+from apex_one.document.composition.paginate import FIRST_MARGIN, Flow, Layout, air, paginate
 from apex_one.document.composition.planner import Decision, plan, variant
 from apex_one.document.composition.visual import balance, integrity
 from apex_one.document.editorial.guide_blocks import MARK
@@ -27,7 +27,7 @@ from apex_one.document.editorial.render import build_guide_html
 from apex_one.document.editorial.text_layout import TextLayout
 from apex_one.document.page_profiles import PageProfile, get_profile
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 MAX_PASSES = 4
 MAX_REPAIRS = 3
 GAPS = (None, 10, 8)                 # default 14 px, then the tighter steps a repair may use
@@ -97,16 +97,23 @@ def _unmark(html: str) -> str:
     return MARK.sub(lambda m: m[3], html)
 
 
+def _leads_in(it: Item) -> bool:
+    """A text that ends in a colon announces what follows: “the scholarship covers:”."""
+    return bool(it.atoms) and it.type in ("prose", "authored") and it.atoms[-1].text.rstrip().endswith((":", "："))
+
+
 def _flow(src: Source, dec: dict[str, Decision], got: dict[str, dict[str, Any]], together: bool) -> list[Flow]:
     out: list[Flow] = []
     kind = {"prose": "prose", "table": "table"}
     groups = ([(src.cover, "cover")] if src.cover else []) + [(s, "section") for s in src.sections]
     for g, what in groups:
         first = True
-        for it in ([g.head] if g.head else []) + g.items:
+        its = ([g.head] if g.head else []) + g.items
+        for it in its:
             m = got[it.id]
             v = variant(it.type, dec[it.id].variant) if it.id in dec else None
-            out.append(Flow(it.id, g.id, m["h"], m["before"], m["after"], keep_next=it.type in ("head", "heading", "cover"),
+            out.append(Flow(it.id, g.id, m["h"], m["before"], m["after"], keep_next=(lead := it is not its[-1] and _leads_in(it)) or it.type in ("head", "heading", "cover"),
+                            announces=lead,
                             keep_prev=bool(together and it.data.get("with_previous")), starts_section=first,
                             break_before=bool((first and what == "section" and src.cover and g is src.sections[0]) or
                                               it.data.get("page_break")),
@@ -133,6 +140,12 @@ def _relax(flow: list[Flow], capacity: float) -> list[dict[str, Any]]:
             need = sum(f.height + f.gap_after + f.gap_before for f in flow[i:j]) + (
                 flow[j].part_height(0, flow[j].cuts[0]) if flow[j].cuts else flow[j].height)
             if need > capacity:
+                k = next((x for x in range(j - 1, i - 1, -1) if flow[x].announces and flow[x].keep_next), None)
+                if k is not None:                            # the wish that costs the reader least gives way first
+                    flow[k].keep_next = False
+                    notes.append({"kind": "lead_in_released", "block": flow[k].id, "height": round(need, 1),
+                                  "capacity": round(capacity, 1)})
+                    continue
                 k = next((x for x in range(i + 1, j + 1) if flow[x].keep_prev), None)
                 if k is not None:
                     flow[k].keep_prev = False
@@ -209,6 +222,11 @@ def lay_out(src: Source, profile: PageProfile, session: Session, state: State, m
             blocks.append(unit(it, dec.get(bid), Part(bid, a, b), at.get(bid, 0), counts[bid]))
             at[bid] = at.get(bid, 0) + 1
         kind = "cover-page" if no == 0 and src.cover else "full-visual-page" if by[page[0][0]].own_page else "content-page"
+        joints = [i for i in range(1, len(blocks)) if blocks[i - 1]["id"] in by and not by[blocks[i - 1]["id"]].keep_next]
+        extra = air(len(joints), layout.used[no] + more.get(layout.continued[no] or "", 0.0), cap) if kind == "content-page" else 0
+        for i in joints if extra else ():
+            blocks[i] = {**blocks[i], "classes": [*blocks[i].get("classes", []), f"cb-air-{extra}"]}
+        layout.air.append(extra)
         pages.append({"variant": kind, "blocks": blocks})
     return Trial(state, dec, layout, guide_doc(src, pages, gap=state.gap), diagnostics, passes, flow=flow)
 
@@ -348,7 +366,7 @@ def records(c: Composition) -> dict[str, dict[str, Any]]:
         "component_decisions.json": {"schema": "apex.component_decisions", **head, "memory_version": c.memory_version,
                                      "decisions": [{**d.as_dict(), "pages": where.get(d.item, [])} for d in c.final.decisions.values()]},
         "pagination_decisions.json": {"schema": "apex.pagination_decisions", **head, "cost": c.final.layout.cost,
-                                      "passes": c.final.passes, "breaks": [b.__dict__ for b in c.final.layout.breaks],
+                                      "passes": c.final.passes, "added_space_px": c.final.layout.air, "breaks": [b.__dict__ for b in c.final.layout.breaks],
                                       "diagnostics": c.final.diagnostics},
         "repair_attempts.json": {"schema": "apex.repair_attempts", **head, "limit": MAX_REPAIRS, "status": c.status,
                                  "attempts": c.repairs, "first_pass_score": list(c.first.score), "final_score": list(c.final.score)},

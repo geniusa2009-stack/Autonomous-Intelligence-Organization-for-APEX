@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 from apex_one.document.composition import completeness as C
+from apex_one.document.composition.engine import _flow as _flow_of
+from apex_one.document.composition.engine import _relax
 from apex_one.document.composition.memory import DesignMemory, Model
 from apex_one.document.composition.model import (
     ContentError,
@@ -20,7 +22,7 @@ from apex_one.document.composition.model import (
     visible_text,
 )
 from apex_one.document.composition.pages import Part, guide_doc, unit
-from apex_one.document.composition.paginate import Flow, paginate
+from apex_one.document.composition.paginate import AIR, AIR_FILL, Flow, air, paginate
 from apex_one.document.composition.planner import MAX_LEARNED, VARIANTS, decide, plan
 from apex_one.document.editorial.guide_blocks import render_block
 from apex_one.document.editorial.guide_document import load_guide
@@ -226,6 +228,47 @@ def test_cover_and_closing_do_not_share_their_page():
     flow = [Flow("c", "cover", 300.0, starts_section=True), Flow("h", "s", 80.0, starts_section=True, break_before=True, keep_next=True),
             Flow("p", "s", 100.0), Flow("end", "closing", 1.0, starts_section=True, own_page=True)]
     assert [[b for b, *_ in p] for p in paginate(flow, 850, 776).pages] == [["c"], ["h", "p"], ["end"]]
+
+
+def test_a_section_does_not_leave_half_a_page_empty_when_the_next_one_can_start_there():
+    """The AFS case. Cheap space at the end of a section left a page 49% full."""
+    def sect(name, *hs):
+        return [Flow(f"{name}{i}", name, h, starts_section=i == 0, keep_next=i == 0, break_before=name == "a" and i == 0) for i, h in enumerate(hs)]
+    flow = [Flow("c", "cover", 500.0, starts_section=True), *sect("a", 80, 580, 60, 150, 60, 100), *sect("b", 80, 130, 140, 180),
+            *sect("z", 80, 180, 210), Flow("end", "closing", 1.0, starts_section=True, own_page=True)]
+    used = paginate(flow, 850, 776).used[1:-1]
+    assert min(used) > 0.7 * 850
+    assert min(paginate(flow, 850, 776, cost={"sparse": 0.0}).used[1:-1]) < 0.56 * 850      # the rule is what does it
+
+
+def test_a_line_that_ends_in_a_colon_stays_with_what_it_announces():
+    src = load_source({"schema_version": 1, "kind": "composition", "id": "t", "document": {"title": "T", "program_name": "T", "lang": "en", "dir": "ltr"},
+                       "sections": [{"title": "S", "content": [{"type": "prose", "text": "Plain text."}, {"type": "prose", "text": "It covers:"},
+                                                               {"type": "points", "items": ["One", "Two"]}, {"type": "prose", "text": "Ends here:"}]}]})
+    got = {i.id: {"h": 50.0, "before": 0.0, "after": 0.0, "units": []} for i in src.items}
+    assert [f.keep_next for f in _flow_of(src, plan(src), got, True)] == [True, False, True, False, False]
+
+
+def test_a_lead_in_gives_way_before_a_page_overflows():
+    """STAR on A4: a text ending in a colon, then a worksheet almost as tall as the page, overflowed by 13 px."""
+    flow = [Flow("h", "s", 60.0, starts_section=True, keep_next=True), Flow("a", "s", 400.0, keep_next=True, announces=True),
+            Flow("b", "s", 300.0, keep_next=True, announces=True), Flow("w", "s", 800.0)]
+    assert {n["kind"] for n in _relax(flow, 850)} == {"lead_in_released"}
+    lay = paginate(flow, 850)
+    assert not lay.oversize and max(lay.used) <= 850 and lay.pages[0][0][0] == "h" and len(lay.pages[0]) > 1
+
+
+def test_a_short_section_keeps_its_own_page_when_the_page_is_reasonably_full():
+    flow = [Flow(x, x, 680.0, starts_section=True) for x in "abc"]
+    assert [[b for b, *_ in p] for p in paginate(flow, 850).pages] == [["a"], ["b"], ["c"]]
+
+
+def test_added_space_is_bounded_and_never_fills_the_page():
+    for joints in range(0, 14):
+        for used in range(0, 860, 7):
+            a = air(joints, used, 850)
+            assert a in (0, *AIR) and (not a or used + a * joints <= AIR_FILL * 850)
+    assert air(5, 400, 850) == max(AIR) and air(5, 800, 850) == 0 and air(0, 100, 850) == 0
 
 
 # ---------------------------------------------------------------- component choice

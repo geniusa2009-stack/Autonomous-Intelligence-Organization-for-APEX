@@ -10,6 +10,21 @@
 .page-body>.cb--box.cb-gap-18{margin-bottom:18px}
 .page-body>.cb:last-child{margin-bottom:0}
 .page-body>.cb+.cb--head{margin-top:20px}
+/* room left on a page, spread between its components (paginate.AIR) */
+.page-body>.cb+.cb.cb-air-4{margin-top:4px}
+.page-body>.cb+.cb--head.cb-air-4{margin-top:24px}
+.page-body>.cb+.cb.cb-air-6{margin-top:6px}
+.page-body>.cb+.cb--head.cb-air-6{margin-top:26px}
+.page-body>.cb+.cb.cb-air-8{margin-top:8px}
+.page-body>.cb+.cb--head.cb-air-8{margin-top:28px}
+.page-body>.cb+.cb.cb-air-10{margin-top:10px}
+.page-body>.cb+.cb--head.cb-air-10{margin-top:30px}
+.page-body>.cb+.cb.cb-air-12{margin-top:12px}
+.page-body>.cb+.cb--head.cb-air-12{margin-top:32px}
+.page-body>.cb+.cb.cb-air-14{margin-top:14px}
+.page-body>.cb+.cb--head.cb-air-14{margin-top:34px}
+.page-body>.cb+.cb.cb-air-16{margin-top:16px}
+.page-body>.cb+.cb--head.cb-air-16{margin-top:36px}
 .page-body>.cb--closing{flex:1 1 auto;display:flex;flex-direction:column}
 .cb .section-bar{margin:12px 0 14px}
 .page-body>.cb--heading:first-child .section-bar{margin-top:0}

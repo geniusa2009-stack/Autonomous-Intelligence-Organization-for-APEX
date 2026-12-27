@@ -168,6 +168,27 @@ def test_15_an_intentional_crop_is_allowed_and_an_undeclared_one_is_not(session)
     assert "image_cropped" in kinds(i)
 
 
+def test_an_empty_half_page_is_a_finding_and_a_sparse_document_scores_lower(session):
+    """AFS Letter had a page 49% full and still scored 100."""
+    audit = lambda fill: {"pages": [{"page": n, "role": "content", "body": (0, 0, 600, 1000)} for n in (1, 2)], "blocks": [  # noqa: E731
+        {"page": n, "id": f"b{n}{k}", "role": "prose", "variant": "paragraph", "box": (0, a, 600, b), "chars": 200, "boxed": False, "dark": False, "fill": []}
+        for n in (1, 2) for k, a, b in ((0, 18, 200), (1, 214, 1000 * fill))]}
+    half, two_thirds, full = (balance(audit(x)) for x in (0.49, 0.66, 0.85))
+    assert [f["kind"] for f in half["findings"]] == ["sparse_page"] and half["min_fill"] == 0.49 and half["pages_under_70"] == 2
+    assert half["score"] < two_thirds["score"] < full["score"] == 100 and not two_thirds["findings"]
+
+
+def test_space_left_on_a_page_is_spread_and_the_page_still_fits(session):
+    c = compose(doc(P, corpus._facts(W, 6, 1, 3), P, {"type": "points", "items": [W.sentence() for _ in range(4)]}, P), profile_id="A4", session=session)
+    extra = c.final.layout.air[0]
+    assert extra > 0 and c.status == "FIRST_PASS" and not c.final.lost
+    a = c.final.audit["composition"]
+    top, bottom = a["pages"][0]["body"][1], max(b["box"][3] for b in a["blocks"])
+    joints = sum(f"cb-air-{extra}" in b.get("classes", []) for b in c.final.doc["pages"][0]["blocks"])
+    z = (bottom - top) / (18 + c.final.layout.used[0] + joints * extra)
+    assert 0.965 < z < 1.005                                             # drawn where it was planned (A4 is printed at 0.9727)
+
+
 def test_16_cover_whitespace_is_not_a_finding(session):
     d = doc(P, P, P, corpus._facts(W, 6, 1, 3), {"type": "points", "items": [W.sentence() for _ in range(6)]},
             cover={"eyebrow": "TEST", "program": "Control", "year": "2031"}, closing={"lines": ["سطر", "سطر تاني"]})
