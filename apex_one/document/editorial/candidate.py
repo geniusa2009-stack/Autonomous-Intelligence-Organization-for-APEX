@@ -42,12 +42,12 @@ class CandidateError(RuntimeError):
 
 
 def _family(doc: dict[str, Any]) -> str:
-    if doc.get("kind") == "docpage":
-        return "docpage"
+    if doc.get("kind") in ("docpage", "composition"):
+        return doc["kind"]
     if isinstance(doc.get("document"), dict) and "stylesheet" in doc["document"]:
         return "guide"
     raise CandidateError("content_validation", "content is neither a template-engine guide (document.stylesheet) "
-                                               "nor a DocPage (kind: docpage)")
+                                               "nor a DocPage (kind: docpage) nor structured content (kind: composition)")
 
 
 def _document_id(doc: dict[str, Any], family: str) -> str:
@@ -59,6 +59,11 @@ def load_content(path: Path) -> tuple[bytes, dict[str, Any], str]:
     from apex_one.document.editorial.docpage_document import validate_docpage
     from apex_one.document.editorial.guide_document import validate_guide
 
+    def validate_composition(d: dict[str, Any]) -> None:
+        from apex_one.document.composition.model import load_source
+
+        load_source(d)
+
     raw = path.read_bytes()
     try:
         doc = yaml.safe_load(raw)
@@ -68,7 +73,7 @@ def load_content(path: Path) -> tuple[bytes, dict[str, Any], str]:
         raise CandidateError("content_validation", "content must be a mapping")
     family = _family(doc)
     try:
-        (validate_docpage if family == "docpage" else validate_guide)(doc)
+        {"docpage": validate_docpage, "guide": validate_guide, "composition": validate_composition}[family](doc)
     except ValueError as e:
         raise CandidateError("content_validation", str(e)) from e
     if not _document_id(doc, family):
@@ -104,10 +109,16 @@ def candidate_text_layout(raw: bytes, doc: dict[str, Any]) -> TextLayout:
 
 def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
                     render_mode: RenderMode = RenderMode.REFERENCE, qa_mode: R.QAMode | None = None,
-                    qa_profile: Path | str | None = None) -> dict[str, Any]:
+                    qa_profile: Path | str | None = None, design_memory: Path | None = None,
+                    learn: bool = False) -> dict[str, Any]:
     """Run the whole candidate flow and return the release decision (also written to release_check.json).
     A failing stage stops the flow: nothing after it runs (QA never sees partially compiled content), the failure
-    is recorded in candidate.json and the decision is BLOCKED. REPORT_ONLY QA findings never stop it."""
+    is recorded in candidate.json and the decision is BLOCKED. REPORT_ONLY QA findings never stop it.
+
+    Structured content (`kind: composition`) is planned, paginated, checked and repaired first
+    (`apex_one.document.composition`), then takes the same stages as a guide; its decision records are written to
+    `composition/` and bound into the QA report. `design_memory`: database whose *active* learned state may order valid
+    components; `learn`: also store this composition as an observation."""
     from apex_one.document.editorial.fields import FieldBindingError, validate_fields
     from apex_one.document.editorial.render import build_docpage_html, build_guide_html, render_html_to_pdf
     from apex_one.qa.editorial.renderer_compat import build_compat_report
@@ -115,6 +126,8 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in (R.REPORT_NAME, R.SUMMARY_NAME, "final.html", "final.pdf", "release_check.json"):
         (out_dir / stale).unlink(missing_ok=True)              # a rerun never leaves evidence of an earlier run
+    for stale in (out_dir / R.COMPOSITION_DIR).glob("*.json"):
+        stale.unlink()
     prof, prof_sha = R.load_profile_file(qa_profile)
     mode = qa_mode or R.QAMode(prof.get("operating_mode", "REPORT_ONLY"))
     profile = get_profile(profile_id)
@@ -144,6 +157,16 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
         done["field_binding"] = f"{len(doc['document'].get('fields') or {})} fields declared"
     else:
         done["field_binding"] = "not applicable (DocPage content has no data-fields)"
+    composed = session = None
+    if family == "composition":
+        from apex_one.document.composition.workflow import compose_for_candidate
+
+        try:
+            composed, session, note = compose_for_candidate(doc, profile.id, out_dir, design_memory)
+        except (ValueError, RuntimeError, OSError) as e:
+            return fail("composition", f"{type(e).__name__}: {e}")
+        doc = composed.doc
+        done["composition"] = f"{composed.status}: {len(composed.final.layout.pages)} pages, {len(composed.repairs)} repair attempts{note}"
     try:
         layout = candidate_text_layout(raw, doc)
         cand["silver_text"] = "solid (PDF-safe)" if layout == TextLayout.COHERENT else "approved gradient"
@@ -179,15 +202,22 @@ def build_candidate(content: Path, out_dir: Path, *, profile_id: str = "LETTER",
     _write_json(out_dir / "qa" / "rendered_fonts.json", res.rendered_fonts)
     _write_json(out_dir / "qa" / "text_integrity.json", res.text_integrity)
     done["analysis"] = "ok"
+    # the finished PDF in other PDF engines (PDFKit, MuPDF) against Chromium's own picture of the same HTML
+    compat = None if mode == R.QAMode.OFF else build_compat_report(html, out_dir / "final.pdf", profile.viewport_px)
+    if composed is not None:
+        from apex_one.document.composition.workflow import write_evidence
+
+        cand["composition"] = write_evidence(composed, session, out_dir, {k: cand[k] for k in (
+            "content_sha256", "compiled_html_sha256", "pdf_sha256")}, prof_sha, compat, design_memory if learn else None)
     if mode == R.QAMode.OFF:
         done["editorial_qa"] = "not executed (mode OFF)"
     else:
         identity = {k: cand[k] for k in ("document_id", "family", "revision", "render_mode", "page_profile",
                                          "page_count", "content_sha256", "compiled_html_sha256", "pdf_sha256")}
+        if composed is not None:
+            identity["composition_evidence_sha256"] = R.composition_digest(out_dir)
         renderer = {"engine": "chromium", "chromium_revision": R.chromium_revision(),
                     "playwright": pkg_version("playwright"), "python": platform.python_version(), "method": "zoom"}
-        # the finished PDF in other PDF engines (PDFKit, MuPDF) against Chromium's own picture of the same HTML
-        compat = build_compat_report(html, out_dir / "final.pdf", profile.viewport_px)
         _write_json(out_dir / "qa" / R.COMPAT_NAME, compat)
         rep = R.build_report(mode=mode, profile=prof, profile_sha256=prof_sha, candidate=identity,
                              style_audit=res.style_audit, geometry=res.geometry, rendered_fonts=res.rendered_fonts,

@@ -1,0 +1,15 @@
+{
+ "note": "Frozen before any limit, cost or score was tuned (2026-12-27). Never train or tune on these.",
+ "documents": {
+  "hx-comparison-1": "81789038b2f3aa07fa030ef1924915dbc5dfa3935a42d87384f5dab69afbe585",
+  "hx-comparison-2": "ca5b9c1f31bbcde528e415b91e7578af0a77542ec29b329f669b5c020c35d5c6",
+  "hx-directory-1": "90d0ac5b30026c965985cfd9548d73a86b0e2c0c0e873364a51c21a6ff5ddb60",
+  "hx-directory-2": "53733702d98c890f5dc47985e54e9bd8e17980cadead4d983a26de701d281cc3",
+  "hx-deadlines-1": "86238137a846cddf690f5c690849cbf2a84a0bf085c7996c3bfac9905ac589e4",
+  "hx-deadlines-2": "e00384d845d2b8965363fb73582b8b7b3954a1fe1dfc120a21cb22f8593adc76",
+  "hx-handbook-1": "b649237d6b75911582bc1c26c38fc5eed0142b1651cb01435da6064f1da4a6b8",
+  "hx-handbook-2": "033b9da89293986a3e954b638f8a65e7a50dc2046edae72b7cdc7f346691cb7c",
+  "hx-mixed-1": "d152ee159441435bb5c2d137854c4e49c7a69111c13dda9951786d696a22093c",
+  "hx-mixed-2": "ba2693056f131e41669e320548d3c1c4137505d0a9cc2dbedfd63ed6b3556707"
+ }
+}

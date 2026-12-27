@@ -861,6 +861,108 @@ def editorial_candidate(content: Path = typer.Argument(..., help="Content YAML (
     raise typer.Exit(0 if dec["overall"] == "READY" else 1)
 
 
+@editorial_app.command("compose")
+def editorial_compose(content: Path = typer.Argument(..., help="Structured content YAML (kind: composition)"),
+                      out: Path = typer.Option(..., help="Candidate directory to write"),
+                      page: str = typer.Option("A4", help="Page profile: A4 | LETTER"),
+                      memory: bool = typer.Option(False, help="Let the active design-memory state order valid components"),
+                      learn: bool = typer.Option(False, help="Store this composition as an observation")):
+    """Structured content → automatically planned, paginated, checked and repaired candidate. Same evidence and release
+    decision as `editorial candidate`, plus composition/*.json. Exit 0 when the content is complete and nothing is
+    unresolved; that says nothing about release, which stays with the release gates."""
+    from apex_one.document.composition.workflow import default_memory
+    from apex_one.document.editorial.candidate import build_candidate, format_decision
+
+    dec = build_candidate(content, out, profile_id=page.upper(), design_memory=default_memory() if memory or learn else None, learn=learn)
+    cand = json.loads((out / "candidate.json").read_text(encoding="utf-8"))
+    comp = cand.get("composition") or {}
+    print("\n".join(["Composition:", *[f"* {k}: {v}" for k, v in comp.items()], "", *format_decision(dec)]))
+    raise typer.Exit(0 if comp.get("completeness") == "COMPLETE" and comp.get("status") != "UNRESOLVED" else 1)
+
+
+@editorial_app.command("lift")
+def editorial_lift(content: Path = typer.Argument(..., help="Manually paginated guide YAML"),
+                   out: Path = typer.Option(..., help="Structured content YAML to write (never the input)")):
+    """Turn a manually paginated guide into structured content: same words and order, no page assignment."""
+    import yaml
+
+    from apex_one.document.composition.model import lift_guide
+
+    if out.resolve() == content.resolve():
+        raise typer.BadParameter("--out must not be the input file")
+    out.write_text(yaml.safe_dump(lift_guide(yaml.safe_load(content.read_text(encoding="utf-8"))), allow_unicode=True,
+                                  sort_keys=False, width=120), encoding="utf-8")
+    console.print(f"wrote {out}")
+
+
+@editorial_app.command("explain")
+def editorial_explain(candidate: Path = typer.Argument(..., help="Composed candidate directory"),
+                      item: str = typer.Option("", help="Only items whose id contains this text")):
+    """Why each component, page break and repair was chosen, read from the stored decision records."""
+    rec = {n: json.loads((candidate / "composition" / f"{n}.json").read_text(encoding="utf-8"))
+           for n in ("component_decisions", "pagination_decisions", "repair_attempts")}
+    for d in rec["component_decisions"]["decisions"]:
+        if item in d["item"]:
+            print(f"{d['item']} (page {', '.join(map(str, d['pages']))}): {d['variant']}, score {d['score']}: {d['reason']}")
+            for a in d["alternatives"]:
+                print(f"    not {a['variant']}: " + (a["blocked"] or f"score {a['score']}"))
+            for e in d["evidence"]:
+                print(f"    design memory {d['learned']:+}: {e}")
+    if not item:
+        for b in rec["pagination_decisions"]["breaks"]:
+            print(f"page {b['page']} ends before {b['before']}: {b['reason']} ({b['used']} of {b['capacity']} px)")
+        for r in rec["repair_attempts"]["attempts"]:
+            print(f"repair {r['attempt']}: {r['finding']} -> {r['action']}: {r['result']}")
+
+
+memory_app = typer.Typer(help="Design memory: local observations and the small models learned from them.")
+editorial_app.add_typer(memory_app, name="memory")
+
+
+@memory_app.command("status")
+def memory_status():
+    """What is stored, which learned state is active and how each state passed or failed its gate."""
+    from apex_one.document.composition.memory import DesignMemory
+    from apex_one.document.composition.workflow import default_memory
+
+    with DesignMemory(default_memory()) as m:
+        console.print_json(json.dumps(m.status(), ensure_ascii=False))
+
+
+@memory_app.command("feedback")
+def memory_feedback(subject: str = typer.Argument(..., help="Document id, or component as type:variant"),
+                    verdict: str = typer.Argument(..., help="approve | reject"),
+                    reviewer: str = typer.Option(..., help="Who decided"), note: str = typer.Option("")):
+    """Record a person's judgement. Nothing else writes feedback, and it never approves a release."""
+    from apex_one.document.composition.memory import DesignMemory
+    from apex_one.document.composition.workflow import default_memory
+
+    with DesignMemory(default_memory()) as m:
+        m.feedback(reviewer, subject, verdict, note)
+    console.print("stored")
+
+
+@memory_app.command("train")
+def memory_train():
+    """Train a new shadow state. It has no effect until a held-out comparison promotes it (scripts/composition_benchmark.py)."""
+    from apex_one.document.composition.memory import DesignMemory
+    from apex_one.document.composition.workflow import default_memory
+
+    with DesignMemory(default_memory()) as m:
+        s = m.train()
+    console.print(f"{s.version}: shadow, {s.parameters} parameters")
+
+
+@memory_app.command("rollback")
+def memory_rollback():
+    """Return to the previous learned state, or to the plain rules."""
+    from apex_one.document.composition.memory import DesignMemory
+    from apex_one.document.composition.workflow import default_memory
+
+    with DesignMemory(default_memory()) as m:
+        console.print(f"active: {m.rollback() or 'rules only'}")
+
+
 evidence_app = typer.Typer(help="Evidence packs: validate a real opportunity from saved official pages/PDFs offline.")
 app.add_typer(evidence_app, name="evidence")
 

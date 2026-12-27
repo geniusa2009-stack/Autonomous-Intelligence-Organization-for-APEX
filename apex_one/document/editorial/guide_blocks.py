@@ -10,6 +10,7 @@ and counted (`coverage()`), and become typed components only when another templa
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from html import escape
 from typing import Any
@@ -274,6 +275,104 @@ def r_banner(b: Block) -> str:
     return f'<div{_attrs(["banner", *b.get("classes", [])], _L(b))}>{items}</div>'
 
 
+# Typed blocks for engine components that references only used as verbatim markup, plus the data table, bullet list and
+# figure of the intelligent composition mode (styles/composition.css). Used by new documents only (2026-12-27).
+
+def r_timeline(b: Block) -> str:
+    """Dated events on one silver rule (`timeline`): dot, title, note. Left to right, as the engine draws it."""
+    last = len(b["items"]) - 1
+    steps = "".join(
+        f'<div{_attrs(["timeline__step", *(["timeline__step--final"] if i == last else [])])}>'
+        f'<div class="timeline__dot">{i + 1:02d}</div><div class="timeline__title">{s["title"]}</div>'
+        + (f'<div{_attrs("timeline__note", dir=b.get("note_dir"))}>{s["note"]}</div>' if s.get("note") else "") + "</div>"
+        for i, s in enumerate(b["items"]))
+    return f'<div{_attrs("timeline", _L(b))}>{steps}</div>'
+
+
+def r_deadline(b: Block) -> str:
+    """One date that matters most (`deadline`): label, date line, optional note."""
+    note = f'<div class="deadline__note">{b["note"]}</div>' if b.get("note") else ""
+    label = f'<div class="deadline__label">{b["label"]}</div>' if b.get("label") else ""
+    return (f'<div{_attrs(["deadline", *b.get("classes", [])], _L(b))}>{label}<div class="deadline__date">'
+            f'<span class="deadline__month">{b["date"]}</span></div>{note}</div>')
+
+
+def r_process(b: Block) -> str:
+    """Short ordered steps on the dark blueprint band (`process`)."""
+    last = len(b["items"]) - 1
+    steps = "".join(f'<div{_attrs(["process__step", *(["process__step--final"] if i == last else [])])}>'
+                    f'<div class="process__dot">{i + 1:02d}</div><div class="process__title">{s}</div></div>'
+                    for i, s in enumerate(b["items"]))
+    return f'<div{_attrs("process", _L(b))}><div class="process__steps">{steps}</div></div>'
+
+
+def r_covered(b: Block) -> str:
+    """Two-column list of confirmed items (`covered`)."""
+    items = "".join(f'<div class="covered__item"><span class="num">{escape(i["n"])}</span><span>{i["html"]}</span></div>'
+                    for i in b["items"])
+    return f'<div{_attrs(["covered", *b.get("classes", [])], _L(b))}>{items}</div>'
+
+
+def r_extras(b: Block) -> str:
+    """Dashed list of items that are not included or not confirmed (`extras`)."""
+    items = "".join(f'<div class="extras__item"><span>{i}</span></div>' for i in b["items"])
+    return f'<div{_attrs("extras", _L(b))}>{items}</div>'
+
+
+def r_compare_table(b: Block) -> str:
+    """Two columns of paired statements under muted heads (`compare-table`)."""
+    head = "".join(f'<div class="compare-table__head">{h}</div>' for h in b["heads"])
+    return (f'<div{_attrs("compare-table", _L(b))}>{head}' +
+            "".join(f"<div>{c}</div>" for row in b["rows"] for c in row) + "</div>")
+
+
+def r_table(b: Block) -> str:
+    """Data table with a repeatable head. `continued` marks the head of a later part as page furniture."""
+    furn = ' data-furniture="table-head"' if b.get("continued") else ""
+    cap = f'<caption>{b["caption"]}</caption>' if b.get("caption") else ""
+    cols = "".join(f'<col style="width:{w:g}%">' for w in b.get("widths") or [])
+    head = "".join(f'<th scope="col">{c}</th>' for c in b["columns"])
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in b["rows"])
+    return (f'<table{_attrs("ctable", _L(b))}>{cap}{f"<colgroup>{cols}</colgroup>" if cols else ""}'
+            f'<thead{furn}><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+
+
+def r_bullets(b: Block) -> str:
+    return (f'<div{_attrs(["bullets", *b.get("classes", [])], _L(b))}>' +
+            "".join(f"<div><span>{i}</span></div>" for i in b["items"]) + "</div>")
+
+
+def r_figure(b: Block) -> str:
+    """Image with its caption. `crop: intentional` is the author's statement that cutting the image is wanted."""
+    crop = "intentional" if b.get("crop") == "intentional" else None
+    cap = f'<figcaption>{b["caption"]}</figcaption>' if b.get("caption") else ""
+    return (f'<figure{_attrs("cfigure", _L(b))}><div class="cfigure__frame"{_attrs(None, _L(b, "frame"), data_crop=crop)}>'
+            f'<img{_attrs(None, _L(b, "image"), src=b["src"], alt=b["alt"])}></div>{cap}</figure>')
+
+
+# Content identity (composition mode): private-use markers that survive escaping and end as spans. An id that starts with
+# "@" names text the design adds itself (a default label), which is page furniture and not content.
+MARK_OPEN, MARK_PIECE, MARK_MID, MARK_CLOSE = "\ue000", "\ue003", "\ue001", "\ue002"
+MARK = re.compile(f"{MARK_OPEN}([^{MARK_PIECE}]*){MARK_PIECE}([^{MARK_MID}]*){MARK_MID}(.*?){MARK_CLOSE}", re.S)
+
+
+def resolve_marks(markup: str) -> str:
+    def span(m: re.Match[str]) -> str:
+        if m[1].startswith("@"):
+            return f'<span data-furniture="{escape(m[1][1:])}">{m[3]}</span>'
+        piece = f' data-cp="{escape(m[2])}"' if m[2] else ""
+        return f'<span data-cid="{escape(m[1])}"{piece}>{m[3]}</span>'
+    return MARK.sub(span, markup)
+
+
+def r_composed(b: Block) -> str:
+    """One planned unit of a composed page: exactly one flex item, carrying the identity of its source item."""
+    a = {"data_cblock": b["id"], "data_ctype": b["role"], "data_cvariant": b["variant"], "data_cpart": b.get("part"),
+         "data_furniture": b.get("furniture")}
+    return f'<div{_attrs(["cb", f"cb--{b["role"]}", *b.get("classes", [])], **a)}>' + resolve_marks("".join(
+        render_block(c) for c in b["blocks"])) + "</div>"
+
+
 def r_markup(b: Block) -> str:
     """Verbatim fragment of an approved page (a one-off composition)."""
     return b["html"]
@@ -288,6 +387,9 @@ RENDERERS: dict[str, Callable[[Block], str]] = {
     "question_row": r_question_row, "sequence": r_sequence,
     "comparison": r_comparison, "facts": r_facts, "mistakes": r_mistakes, "route": r_route,
     "closing_panel": r_closing_panel, "card": r_card, "stat": r_stat, "banner": r_banner,
+    "timeline": r_timeline, "deadline": r_deadline, "process": r_process, "covered": r_covered, "extras": r_extras,
+    "compare_table": r_compare_table, "table": r_table, "bullets": r_bullets, "figure": r_figure,
+    "composed": r_composed,
 }
 
 

@@ -15,6 +15,8 @@ def isolated_env(tmp_path, monkeypatch):
     monkeypatch.setenv("APEX_ARTIFACTS_DIR", str(tmp_path / "artifacts"))
     monkeypatch.setenv("APEX_DISABLE_LOCAL_MODELS", "1")   # hermetic: no real local models unless a test opts in
     monkeypatch.setenv("APEX_AUTH_DIR", str(tmp_path / "auth"))   # approvers + ledger never touch the real store
+    monkeypatch.setenv("APEX_DESIGN_MEMORY", str(tmp_path / "design_memory.sqlite"))
+    monkeypatch.setenv("APEX_LAYOUT_CACHE", str(tmp_path / "layout_cache.sqlite"))
     for k in ("NVIDIA_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "CLOUDFLARE_API_TOKEN",
               "HF_TOKEN", "SEARXNG_URL", "VLLM_BASE_URL", "SGLANG_BASE_URL"):
         monkeypatch.delenv(k, raising=False)

@@ -26,6 +26,7 @@ dependencies = [
   "pillow>=10",
   "numpy>=1.26",
   "playwright>=1.44",
+  "psutil>=5.9",            # host memory / CPU readings on macOS and Linux (compute/local/host.py)
   "tinycss2>=1.2",          # page_compare CSS validity (model-written pages vs native)
 ]
 
@@ -45,7 +46,7 @@ include = ["apex_one*"]
 
 [tool.setuptools.package-data]
 apex_one = ["assets/**/*", "document/compiler/templates/**/*", "apps/studio/static/**/*", "document/editorial/content/*.yaml",
-            "document/editorial/*.js", "document/editorial/styles/*.css", "qa/editorial/*.js"]
+            "document/editorial/*.js", "document/composition/*.js", "document/editorial/styles/*.css", "qa/editorial/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -26,6 +26,7 @@ REPORT_NAME = "editorial_qa_report.json"
 SUMMARY_NAME = "editorial_qa_summary.md"
 CANDIDATE_NAME = "candidate.json"
 CANDIDATE_KIND = "apex.editorial_candidate"
+COMPOSITION_DIR = "composition"            # decision records of an automatically composed candidate
 COMPAT_NAME = "renderer_compatibility.json"      # full cross-renderer report, in the candidate's qa/ folder
 SEVERITIES = ("critical", "major", "minor", "informational")
 RESULT_OF = {"critical": "FAIL", "major": "FAIL", "minor": "WARN", "informational": "INFO"}
@@ -300,6 +301,12 @@ def _compat_reasons(candidate_dir: Path, rep: dict[str, Any]) -> list[str]:
     return []
 
 
+def composition_digest(candidate_dir: Path) -> str | None:
+    """One hash over the composition records of a candidate (names and bytes); None when there are none."""
+    files = sorted((candidate_dir / COMPOSITION_DIR).glob("*.json"))
+    return sha256_bytes("\n".join(f"{p.name}:{sha256_file(p)}" for p in files).encode()) if files else None
+
+
 def verify_evidence(candidate_dir: Path, *, mode: QAMode | None = None,
                     profile: Path | str | None = None) -> dict[str, Any]:
     """Is the QA report evidence for exactly these candidate bytes, content, profile and mode?
@@ -333,6 +340,8 @@ def verify_evidence(candidate_dir: Path, *, mode: QAMode | None = None,
         if now != c.get(key):
             reasons.append(f"{name} changed after QA ({str(c.get(key))[:12]} -> {str(now)[:12]})")
     reasons += _compat_reasons(candidate_dir, rep)
+    if composition_digest(candidate_dir) != c.get("composition_evidence_sha256"):
+        reasons.append("composition evidence changed, added or removed after QA")
     return {"status": "STALE" if reasons else "VALID", "mode": mode.value, "reasons": reasons,
             "counts": rep["summary"]["counts"], "result": rep["summary"]["result"],
             "blocks_release": rep["disposition"]["blocks_release"], "profile_sha256": rep["qa"]["profile"]["sha256"]}

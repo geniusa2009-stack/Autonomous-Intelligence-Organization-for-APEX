@@ -144,8 +144,15 @@ class Admission:
 # ---------------------------------------------------------------- system memory
 
 def meminfo() -> dict[str, float]:
-    """GB (10^9 bytes) values from /proc/meminfo (Linux)."""
+    """GB (10^9 bytes) values from /proc/meminfo (Linux). Elsewhere (macOS) the same four quantities as the operating
+    system reports them through psutil, under the same names; the admission policy is unchanged."""
     out = {}
+    if not Path("/proc/meminfo").exists():
+        import psutil
+
+        vm, sw = psutil.virtual_memory(), psutil.swap_memory()
+        return {"MemTotal": vm.total / GB, "MemAvailable": vm.available / GB, "SwapTotal": sw.total / GB,
+                "SwapFree": sw.free / GB}
     try:
         for line in Path("/proc/meminfo").read_text().splitlines():
             k, v = line.split(":", 1)
