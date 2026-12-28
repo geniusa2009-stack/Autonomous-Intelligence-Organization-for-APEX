@@ -46,8 +46,13 @@ def empty_library() -> dict:
 
 class Runner:
     def __init__(self, state_dir: Path | str | None = None, budget_evals: int = BUDGET_EVALS, seed: int = 0,
-                 n_train: int = N_TRAIN, n_dev: int = N_DEV):
+                 n_train: int = N_TRAIN, n_dev: int = N_DEV, rebuild_each_step: bool = False):
         self.n_train, self.n_dev = n_train, n_dev
+        # rebuild_each_step=True re-creates every live object from the JSON state after each step (the
+        # pre-refactor execution model; equivalent to resuming after every step). Used to test that the fast
+        # path and a resume at any step give the same research (`replay.lockstep`).
+        self.rebuild_each_step = rebuild_each_step
+        self._feat_cache: tuple = (None, None)
         self.dir = Path(state_dir) if state_dir else default_state_dir()
         self.dir.mkdir(parents=True, exist_ok=True)
         self.budget_evals, self.seed = budget_evals, seed
@@ -135,7 +140,7 @@ class Runner:
                     self.checkpoint()
                     return {"interrupted": True, "steps": steps, "state": self.state["phase"]}
                 phase = self.state["phase"]
-                self._step()
+                self.advance()
                 steps += 1
                 if self.state["phase"] != phase or steps % CHECKPOINT_EVERY == 0:
                     self.checkpoint()
@@ -143,6 +148,28 @@ class Runner:
             self.checkpoint()
             done_cycles += 1
         return {"interrupted": False, "steps": steps, "cycles": done_cycles}
+
+    def advance(self) -> bool:
+        """One research step without persistence; opens the next objective when no cycle is active.
+        Returns False when there is nothing left to research."""
+        if self.state is None:
+            obj = self.next_objective()
+            if obj is None:
+                return False
+            self.state = self._new_state(obj)
+            return True
+        if self.state["phase"] == "done":
+            self.state, self._live = None, None
+            return True
+        self._step()
+        if self.rebuild_each_step and self.state["phase"] != "done":
+            self._sync()
+            lv = self._live
+            self._feat_cache = (json.dumps([lv["task"].name, self.state["paradigm"], lv["lex"].groups],
+                                           sort_keys=True), lv["feats"])
+            self.state = json.loads(json.dumps(self.state))     # exactly what a resume would read
+            self._live = None
+        return True
 
     def _paradigm(self, task_name: str) -> tuple[str, str | None]:
         """(data paradigm, selection override) for the next attempt, from the previous attempt's MEASURED
@@ -186,7 +213,11 @@ class Runner:
         lex = dsl.Lexicon(st["lexicon"])
         lex.mined_terms = dict(st["mined_terms"])
         train, _ = self.cases(st["paradigm"])
-        feats = [dsl.featurize(c, task, lex) for c in train]
+        key = json.dumps([task.name, st["paradigm"], lex.groups], sort_keys=True)
+        if self._feat_cache[0] == key:
+            feats = self._feat_cache[1]
+        else:
+            feats = [dsl.featurize(c, task, lex) for c in train]
         e = st["ev"]
         ev = S.Evaluator(feats, task, self.budget_evals * len(feats))
         ev.used, ev.trace, ev.proposals = e["used"], [tuple(x) for x in e["trace"]], e["proposals"]

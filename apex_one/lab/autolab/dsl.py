@@ -135,6 +135,8 @@ def add_group(f: Feat, g: str, lex: Lexicon) -> None:
            if m.end() > m.start() and not any(c.start <= m.start() < c.end for c in f.cands)]
     if occ:
         f.present.add(g)
+    else:
+        f.present.discard(g)           # a group re-featurised with fewer matches must not stay "present"
     for seg in ("none", "clause"):
         dl, has = [], []
         for c in f.cands:

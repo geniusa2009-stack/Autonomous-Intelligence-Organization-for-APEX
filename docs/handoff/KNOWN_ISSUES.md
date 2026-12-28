@@ -330,18 +330,52 @@ passed the protected gate: protected 0.9475–1.000 vs the incumbent's 0.870, ex
 confident wrong answers.
 **Status:** open, human decision. Adopting it means changing `apex_one/research/evidence/extractor.py` (production)
 through normal review, with tests on real evidence packs. The lab never changes production.
+**Update (Session 21): fails independent validation.** All six programs are REJECTED by gate v2 on fresh wording
+(`docs/autolab/AUTOLAB_V2_REPORT.md` §7, E13). The best gains +0.10 accuracy but answers a fee in 25% of
+target-absent cases, and flips under clause reordering 11.7% of the time. It never abstains, which was safe on v1
+data only. Do not adopt as is.
 
 ## 50. Autolab gate has no value-order shortcut check
 **Evidence:** both deadline programs that passed the gate select the earliest date. On counterfactual cases they
 lose 0.18–0.20 (`limits.shortcut_reliance`).
 **Status:** open, human decision. Proposal: add a counterfactual rule to `apex_one/lab/autolab/gate.py` (gate rules
 stay outside autonomous modification). Until then, treat deadline gate passes as untrustworthy.
+**Update (Session 21):** gate v2 (`apex_one/lab/autolab/gate_v2.py`, fresh families) adds value-permutation and
+clause-order twin checks, both drop and two-sided flip rate, plus target-absent false-positive checks. Gate v1 is
+unchanged.
 
 ## 51. Autolab research-cycle verdict depends on the search path
 **Evidence:** an earlier, uncommitted runner build verified the fee augmented cycle; the shipped build (same design,
 43 s instead of 643 s) rejects it (protected 0.897, below the +0.05 margin). The committed build is deterministic,
 and an interrupted-and-resumed run matches an uninterrupted one (`tests/test_autolab.py`).
 **Status:** open. Not claimed as a result; see AUTOLAB_REPORT.md §4 (E6) and §7.
+**Root cause (Session 21):** cue mining reused group names (`MINED_POS_<task>_<round>`), so a later mined group
+silently rebound an earlier name. The cases' `present` flags only ever grew. The pre-refactor runner re-featurised
+every step and therefore followed the rebinding; the refactored runner reused cached features and kept stale
+flags. The two diverged at cycle 3. **Fixed:** names are never rebound (`diagnostics.mine_groups`), and
+re-featurising removes stale presence (`dsl.add_group`). After the fix, the fast path and a rebuild-after-every-step
+runner are identical for 31,066 steps over 9 full-size cycles (CPU 30.5 s vs 846 s;
+`docs/autolab/REPRODUCIBILITY_V2.json`). The earlier VERIFIED fee cycle came from the rebinding path and is not
+reproduced: the fixed build's fee cycle reaches protected 1.000 but is REJECTED (expert wrong rate 0.047 >
+incumbent 0.023). The fee proposal in #49 is unaffected: those programs were each judged by the gate on their own.
+
+## 52. Production extractor misses all fresh deadline and decision wording (synthetic)
+**Evidence:** gate v2 fresh families (`AUTOLAB_V2_REPORT.md` §7). The extractor recognises 0 of 262 deadline
+phrasings ("the cut-off for applying is …", "entries will be accepted through …") and 0 of 114 decision
+phrasings. No AutoLab program does better, because cue words are learned from training wording only.
+**Status:** open. Synthetic wording, not real documents. Fixing it needs new cue knowledge from a person or from
+real evidence packs. Any extractor change goes through normal review.
+
+## 53. AutoLab limit cycle accepts visible gains that introduce new weaknesses
+**Evidence:** E12 fee: the accepted intervention (`select min`, never abstain) left six genuine challenger
+categories, and gate v2 rejected it (shuffle flip 0.20, absent FP 0.60).
+**Status:** open. Proposed rule: accept only if re-detection finds no new genuine category. It was found with the
+fresh gate, so validate it on a new fresh family (a gate v3) before relying on it.
+
+## 54. AutoLab recursive mechanism search did not transfer
+**Evidence:** E11. The meta-selected mechanism equals fixed evolution on unseen tasks (0.811) and is below adaptive
+co-evolution (0.872). The meta-learned operator prior also hid order weaknesses on unseen tasks (E10).
+**Status:** open, research. Likely cause: the meta-training tasks are dominated by lexical limits.
 
 ## Owner-listed categories — what is known
 

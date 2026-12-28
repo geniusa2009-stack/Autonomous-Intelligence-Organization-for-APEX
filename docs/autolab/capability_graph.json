@@ -1,0 +1,268 @@
+{
+ "capabilities": {
+  "1e5e1fb031": {
+   "added_in": 5,
+   "composed_from": null,
+   "limitations": [
+    "repick_templates|MISS",
+    "add_distractor+repick_templates|MISS"
+   ],
+   "origin": {
+    "how": "E10 meta-train",
+    "mechanism": {
+     "cap_per_category": 25,
+     "challenger": "learned",
+     "inventor": "cegis",
+     "probe_share": 0.08,
+     "reuse": false,
+     "rounds": 4,
+     "selection": "robust"
+    },
+    "task": "fee"
+   },
+   "program": {
+    "abstain": [
+     "require",
+     "MINED_POS_fee_1"
+    ],
+    "bind": "nearest",
+    "filters": [
+     [
+      "keep_bound",
+      "MINED_POS_fee_1"
+     ]
+    ],
+    "seg": "none",
+    "select": [
+     "first"
+    ]
+   },
+   "requires": {
+    "groups": {
+     "MINED_POS_fee_1": "(?:application fee|\\bfee\\b)|(?<!\\w)التقديم(?!\\w)"
+    },
+    "primitives": [
+     "none",
+     "nearest",
+     "first",
+     "require",
+     "keep_bound"
+    ]
+   },
+   "results": {
+    "fee": {
+     "dev": 0.9,
+     "suite": 0.8533
+    }
+   },
+   "transferable": false
+  },
+  "2b8f91997a": {
+   "added_in": 3,
+   "composed_from": null,
+   "limitations": [],
+   "origin": {
+    "how": "E10 meta-train",
+    "mechanism": {
+     "cap_per_category": 25,
+     "challenger": "learned",
+     "inventor": "cegis",
+     "probe_share": 0.08,
+     "reuse": false,
+     "rounds": 4,
+     "selection": "robust"
+    },
+    "task": "decision"
+   },
+   "program": {
+    "abstain": [
+     "require",
+     "MINED_POS_decision_1"
+    ],
+    "bind": "nearest",
+    "filters": [
+     [
+      "keep_bound",
+      "MINED_POS_decision_1"
+     ]
+    ],
+    "seg": "clause",
+    "select": [
+     "first"
+    ]
+   },
+   "requires": {
+    "groups": {
+     "MINED_POS_decision_1": "(?:\\b(notif(?:y|ied|ication)|decisions? (?:are |will be )?released)\\b)|(?<!\\w)النتائج(?!\\w)"
+    },
+    "primitives": [
+     "clause",
+     "nearest",
+     "first",
+     "require",
+     "keep_bound"
+    ]
+   },
+   "results": {
+    "decision": {
+     "dev": 0.76,
+     "suite": 0.7933
+    }
+   },
+   "transferable": false
+  },
+  "a61d8ce0d6": {
+   "added_in": 1,
+   "composed_from": null,
+   "limitations": [
+    "repick_templates|WRONG",
+    "add_distractor+repick_templates|WRONG",
+    "add_distractor+repick_templates|FALSE_POSITIVE"
+   ],
+   "origin": {
+    "how": "E10 meta-train",
+    "mechanism": {
+     "cap_per_category": 25,
+     "challenger": "learned",
+     "inventor": "cegis",
+     "probe_share": 0.08,
+     "reuse": false,
+     "rounds": 4,
+     "selection": "robust"
+    },
+    "task": "deadline"
+   },
+   "program": {
+    "abstain": [
+     "require",
+     "$TARGET"
+    ],
+    "bind": "nearest",
+    "filters": [
+     [
+      "drop_bound",
+      "FROM"
+     ],
+     [
+      "drop_seg",
+      "DEPOSIT"
+     ]
+    ],
+    "seg": "clause",
+    "select": [
+     "nearest",
+     "$TARGET"
+    ]
+   },
+   "requires": {
+    "groups": {
+     "DEPOSIT": "deposit",
+     "FROM": "\\bfrom\\b|(?:^|\\s)من\\s"
+    },
+    "primitives": [
+     "clause",
+     "nearest",
+     "nearest",
+     "require",
+     "drop_bound",
+     "drop_seg"
+    ]
+   },
+   "results": {
+    "deadline": {
+     "dev": 0.7633,
+     "suite": 0.7167
+    },
+    "deposit": {
+     "fresh": {
+      "absent_fp": 0.0,
+      "acc": 0.6833,
+      "failed_checks": [
+       "fresh_gain",
+       "fresh_gain_ci_lower_bound_positive"
+      ],
+      "incumbent_acc": 0.8183,
+      "reorder_drop": 0.0,
+      "reorder_flip": 0.0,
+      "shuffle_drop": 0.0,
+      "shuffle_flip": 0.0,
+      "verdict": "REJECTED",
+      "wrong": 0.0
+     }
+    },
+    "interview": {
+     "fresh": {
+      "absent_fp": 0.0,
+      "acc": 0.915,
+      "failed_checks": [],
+      "incumbent_acc": 0.6267,
+      "reorder_drop": 0.0,
+      "reorder_flip": 0.0,
+      "shuffle_drop": 0.0,
+      "shuffle_flip": 0.0,
+      "verdict": "VERIFIED_V2",
+      "wrong": 0.0
+     }
+    },
+    "start": {
+     "fresh": {
+      "absent_fp": 0.0,
+      "acc": 0.8433,
+      "failed_checks": [
+       "clause_order_invariant",
+       "no_more_confident_wrong_answers"
+      ],
+      "incumbent_acc": 0.73,
+      "reorder_drop": -0.0309,
+      "reorder_flip": 0.1049,
+      "shuffle_drop": 0.0,
+      "shuffle_flip": 0.0,
+      "verdict": "REJECTED",
+      "wrong": 0.03
+     }
+    }
+   },
+   "transferable": true
+  }
+ },
+ "history": [
+  {
+   "event": "add a61d8ce0d6 from deadline/E10 meta-train",
+   "version": 1
+  },
+  {
+   "event": "measure a61d8ce0d6 on deadline",
+   "version": 2
+  },
+  {
+   "event": "add 2b8f91997a from decision/E10 meta-train",
+   "version": 3
+  },
+  {
+   "event": "measure 2b8f91997a on decision",
+   "version": 4
+  },
+  {
+   "event": "add 1e5e1fb031 from fee/E10 meta-train",
+   "version": 5
+  },
+  {
+   "event": "measure 1e5e1fb031 on fee",
+   "version": 6
+  },
+  {
+   "event": "measure a61d8ce0d6 on deposit",
+   "version": 7
+  },
+  {
+   "event": "measure a61d8ce0d6 on start",
+   "version": 8
+  },
+  {
+   "event": "measure a61d8ce0d6 on interview",
+   "version": 9
+  }
+ ],
+ "schema": "autolab.capgraph.v1",
+ "version": 9
+}

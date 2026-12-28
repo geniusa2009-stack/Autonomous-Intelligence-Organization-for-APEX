@@ -990,6 +990,33 @@ def lab_autolab_experiments(out: str = typer.Option("docs/autolab"), seeds: int 
     console.print_json(json.dumps(res["total"]))
 
 
+@lab_app.command("autolab-v2-experiments")
+def lab_autolab_v2_experiments(out: str = typer.Option("docs/autolab"), state: str = typer.Option("var/autolab-v2"),
+                               quick: bool = typer.Option(False)):
+    """AutoLab v2: challenger, co-evolution, meta-mechanisms, limit cycles; the only caller of gate v2."""
+    import time
+    from pathlib import Path
+
+    from apex_one.lab.autolab.experiments_v2 import run_all
+
+    res = run_all(Path(out), Path(state) / time.strftime("run-%Y%m%d-%H%M%S"), quick=quick)
+    console.print_json(json.dumps({"compute": res["compute"], "fresh_gate_ledger": res["fresh_gate_ledger"]}))
+
+
+@lab_app.command("autolab-lockstep")
+def lab_autolab_lockstep(cycles: int = typer.Option(12), budget: int = typer.Option(300), n_train: int = typer.Option(600),
+                         n_dev: int = typer.Option(300), state: str = typer.Option("var/autolab-lockstep")):
+    """Step the runner's fast path beside a rebuild-after-every-step runner; report the first difference."""
+    import time
+    from pathlib import Path
+
+    from apex_one.lab.autolab.replay import lockstep
+
+    base = Path(state) / time.strftime("run-%Y%m%d-%H%M%S")
+    r = lockstep(base / "fast", base / "rebuild", cycles=cycles, budget_evals=budget, n_train=n_train, n_dev=n_dev)
+    console.print_json(json.dumps(r, default=str))
+
+
 @lab_app.command("train-preference")
 def lab_train_preference(approved_by: str = typer.Option(..., help="Explicit human approval for training")):
     """Train a CANDIDATE local preference scorer from recorded human rankings."""

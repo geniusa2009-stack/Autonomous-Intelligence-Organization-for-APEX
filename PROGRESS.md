@@ -350,3 +350,26 @@ Test status: `tests/test_autolab.py` 14 passed. Full suite `python -m pytest` in
 the pinned build is 1255 (KNOWN_ISSUES #26). One was confirmed failing without this session's changes. The 20th
 failure is the stale test-count check (#13). The skips are environment-dependent server tests.
 
+## Session 21: AutoLab v2, weakness discovery, co-evolution, limit crossing (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Refactor discrepancy (#51) | ROOT-CAUSED, FIXED | mined-group name rebinding + stale features; fast path = rebuild for 31,066 steps (30.5 s vs 846 s CPU) |
+| Challenger (metamorphic, 13 operators, validity classes, minimisation) | BUILT | evolved policy: 50 genuine weaknesses, 7.8 per 10k evals vs 2.6 for a fixed suite |
+| Co-evolution vs existing AutoLab, equal case-evals | BETTER on fresh | 0.815 vs 0.776 (6 tasks); unseen tasks 0.872 vs 0.811; costs 3.9× the CPU |
+| vs fixed adversarial suite / best deterministic rule | NOT BETTER | 0.816 / 0.822 |
+| Limit-crossing cycle | 2 VERIFIED on fresh | interview 0.753 → 0.915, deposit 0.835 → 0.930 (REJECTED → VERIFIED_V2); deadline UNRESOLVED_PAUSED |
+| Recursive mechanism search, meta-learned prior | NO BENEFIT | #54 |
+| v1 fee proposal (#49) | FAILS fresh validation | gate v2 E13 |
+| Gate v2 (fresh families, permutation twins, confident-error and absent-answer checks) | ADDED | pinned; only `experiments_v2.py` calls it |
+| APEX CV engine | NOT LOCATED | no computer folder connected; no accessible repo; not concluded absent |
+| Production code | UNCHANGED | |
+
+Report: `docs/autolab/AUTOLAB_V2_REPORT.md`. Tests: `tests/test_autolab.py` + `tests/test_autolab_v2.py`, 36 passed.
+Full suite (868 collected, cloud container, not green) has 20 failures:
+- 19 editorial pixel-parity tests (Chromium 1243 here; the pins are 1255, #26);
+- the stale test-count check (#13).
+
+`test_generated_reports_come_from_one_commit_with_the_current_code` failed after `ffda2f1` because the lab files
+were not in `docs/evidence/REPORT_REGENERATION_PENDING.json`. They are now listed there: no report reads them,
+and `apex-one reports` was not run.

@@ -253,7 +253,10 @@ def mine_groups(ev, lex, st, min_support: int = 4, pos_precision: float = 0.9, n
         if grams and grams not in lex.mined_terms.values():
             # a mined group EXTENDS a concept: target cues + new positive words, veto cues + new distractor words
             base = lex.groups[ev.task.target if kind == "POS" else ev.task.veto]
-            name = f"MINED_{kind}_{ev.task.name}_{rnd}"
+            name, k = f"MINED_{kind}_{ev.task.name}_{rnd}", rnd
+            while name in lex.groups:          # never rebind an existing group name to a new pattern
+                k += 1
+                name = f"MINED_{kind}_{ev.task.name}_{k}"
             lex.add(name, f"(?:{base})|{_pattern(grams)}")
             lex.mined_terms[name] = grams
             for f in ev.feats:
