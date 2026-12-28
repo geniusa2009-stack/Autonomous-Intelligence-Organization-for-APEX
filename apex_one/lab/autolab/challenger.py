@@ -40,9 +40,12 @@ class ProbeBudgetExhausted(Exception):
 class Meter:
     limit: int
     used: int = 0
+    clock: object = None
 
     def charge(self, n: int = 1) -> None:
         if self.used + n > self.limit:
+            raise ProbeBudgetExhausted
+        if self.clock is not None and not self.clock.ok(n):
             raise ProbeBudgetExhausted
         self.used += n
 

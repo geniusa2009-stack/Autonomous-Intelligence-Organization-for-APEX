@@ -15,10 +15,11 @@ Splits:
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-from apex_one.research.evidence.normalize import MONTH_NAMES_AR, MONTH_NAMES_EN, find_dates, find_money
+from apex_one.research.evidence.normalize import MONTH_NAMES_AR, MONTH_NAMES_EN, find_dates, find_money, to_ascii_digits
 
 # ------------------------------------------------------------------------------------------------ events
 # event -> (slot kind, gold field or None, chronological rank)
@@ -212,13 +213,20 @@ class Cand:
     order: float          # chronological / numeric value, for min/max selectors
 
 
+YEAR_RX = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
+
+
 def candidates(text: str, kind: str) -> list[Cand]:
     if kind == "date":
         out = [Cand(d.isoformat(), pos, pos + len(raw), d.toordinal()) for d, raw, pos in find_dates(text)]
+    elif kind == "year":                       # AutoLab v4 representation adapter: bare four-digit years 20xx
+        out = [Cand(m.group(1), m.start(1), m.end(1), int(m.group(1)))
+               for m in YEAR_RX.finditer(to_ascii_digits(text))]
     else:
         out = [Cand(f"{cur} {int(a) if a == int(a) else a}", pos, pos + len(raw), a)
                for a, cur, raw, pos in find_money(text)]
     return sorted(out, key=lambda c: c.start)
+
 
 
 # ------------------------------------------------------------------------------------------------ tasks

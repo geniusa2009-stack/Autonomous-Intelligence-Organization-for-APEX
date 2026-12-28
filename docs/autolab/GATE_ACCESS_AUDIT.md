@@ -1,4 +1,4 @@
-# AutoLab protected-gate access audit (v1, v2, v3)
+# AutoLab protected-gate access audit (v1, v2, v3, v4)
 
 Computed by `experiments_v3.e20_audit` from `RESULTS.json` (v1), `RESULTS_V2.json` (v2) and the v3 ledger. Kinds:
 
@@ -48,3 +48,38 @@ reworded and the file was rebuilt and re-pinned before any v3 research ran.
 
 Gate code is outside autonomous modification: `tests/test_autolab_v3.py::test_autonomous_modules_never_touch_a_gate`
 and `tests/test_autolab.py::test_only_the_gate_reads_protected_data`.
+
+## v4 session (Session 23): gate v3 fresh data reused, and the new gate v4
+
+Each ledger is single-use per run and deduplicates identical requests (same family, program and lexicon). One run
+has two ledgers: one for gate v3 (the six development families) and one for gate v4 (`cycle_year`,
+`fee_conflict`). Two full runs accessed the gates. The first was inspected; then analysis code changed (E21 replay
+moved outside the timing, E22 search-hypothesis test added, E24 median reach rule and fixed policies added). No
+research-selection code, policy space, gate or threshold changed between the runs.
+
+| run | gate | requests | accesses | served from record | accesses by experiment |
+|---|---|---|---|---|---|
+| first full run (superseded) | v3 | 303 | 129 | 174 | E21 65, E26 38, E27 26 |
+| first full run (superseded) | v4 | 48 | 24 | 24 | E26 16, E27 8 |
+| reported run (`RESULTS_V4.json`) | v3 | 315 | 144 | 171 | E21 66, E22 8, E26 41, E27 29 |
+| reported run (`RESULTS_V4.json`) | v4 | 50 | 26 | 24 | E22 2, E26 16, E27 8 |
+
+Kinds:
+- E21, E26 and E27 final programs: **independent evaluation**. One final program per research run, judged once;
+  nothing flows back into research.
+- E22 (search hypothesis): **repeated candidate evaluation**. Each family's found program and the exhaustive
+  best-training program are judged on the same data. No choice depends on the result; both were fixed on training
+  data before the gate.
+- Gate v4 development: one smoke evaluation of `gate_v3.SIMPLE_HEURISTIC` plus `real_source_probe` after pinning;
+  no research choice depends on it. `tests/test_autolab_v4.py` evaluates one fixed heuristic per test run.
+- Real-source probe (two CNCF pages): **report-only**; not part of any verdict.
+- Quick dry runs used stub gates (no protected access).
+
+The first v4 build was checked for template-fragment overlap with train/dev wording before pinning; none was found.
+Gate v4 has no metamorphic or material-weakness check, so its verdicts are weaker evidence than gate v3's. The gate
+v3 fresh data has now been reused across v3 and v4 (273 more accesses in this session: 129 + 144) and should be treated as development
+data from here on.
+
+Isolation: `tests/test_autolab.py::test_only_the_gate_reads_protected_data` (now covering `gate_v4.py`) and
+`tests/test_autolab_v4.py` (budget, families, transfer and ceiling never import a gate; only gate v4 reads its fresh
+file).

@@ -38,9 +38,12 @@ class Evaluator:
     best_rep: str | None = None
     proposals: int = 0
     archive: list = field(default_factory=list)  # (fitness, rep, program) of every full evaluation
+    clock: object = None                         # budget.Clock shared by a run (v4 exact CPU caps)
 
     def charge(self, n: int) -> None:
         if self.used + n > self.budget:
+            raise BudgetExhausted
+        if self.clock is not None and not self.clock.ok(n):
             raise BudgetExhausted
         self.used += n
 
@@ -237,12 +240,13 @@ def r1_random_search(ev: Evaluator, lex: Lexicon, rng: random.Random) -> None:
         pass
 
 
-def r1_genetic(ev: Evaluator, lex: Lexicon, rng: random.Random, pop_size: int = 24) -> None:
+def r1_genetic(ev: Evaluator, lex: Lexicon, rng: random.Random, pop_size: int = 24, seeds: list | None = None) -> None:
     """Steady-state genetic programming: tournament selection, filter-list crossover, one structural
     mutation, elitism. Duplicate children are re-mutated (counted in `ev.proposals` only when evaluated)."""
     seen: set[str] = set()
     try:
-        pop = [dsl.simplest_program()] + [r1_random_program(ev.task, lex, rng) for _ in range(pop_size - 1)]
+        given = [copy.deepcopy(p) for p in (seeds or [])][: pop_size - 1]     # v4 transfer: seeded population
+        pop = [dsl.simplest_program()] + given + [r1_random_program(ev.task, lex, rng) for _ in range(pop_size - 1 - len(given))]
         scored = [(ev.fitness(p, "R1"), p) for p in pop]
         for p in pop:
             seen.add(json.dumps(p, sort_keys=True))

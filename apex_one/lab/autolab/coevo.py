@@ -27,6 +27,7 @@ import random
 import time
 
 from apex_one.lab.autolab import diagnostics as D
+from apex_one.lab.autolab.budget import Clock
 from apex_one.lab.autolab import dsl
 from apex_one.lab.autolab import scenario as SC
 from apex_one.lab.autolab import search as S
@@ -79,19 +80,24 @@ def _acc(prog, rep, feats, task):
 def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_evals: int = 300,
              library: dict | None = None, prior: dict | None = None, d=None, efficiency: dict | None = None,
              budget_case_evals: int | None = None, probe_units: int | None = None, on_round=None,
-             trace: bool = False) -> dict:
+             trace: bool = False, task_obj=None, extra_groups: dict | None = None, cpu_cap_s: float | None = None,
+             stop_at: int | None = None, keep_archive: int = 0) -> dict:
     """One research run on one task under one mechanism. `library` = capabilities from earlier tasks
     (programs + mined groups) used when mech['reuse']; `prior` = the learned Challenger's operator prior,
     updated in place (meta-learning across runs)."""
+    clock = Clock(cpu_cap_s, stop_at) if (cpu_cap_s is not None or stop_at is not None) else None
     mech = {**DEFAULT_MECHANISM, **(mech or {})}
     eff = {**EFFICIENCY, **(efficiency or {})}
     mm = Memo() if eff["memo"] else NoMemo()
-    task = SC.ALL_TASKS[task_name]
+    task = task_obj or SC.ALL_TASKS[task_name]
     d = d or data(task_name)
     train_scn, train_cases = d["train"]
     dev_scn, dev_cases = d["dev"]
     lex = dsl.Lexicon()
     SC.extend_lexicon(lex)
+    for g, pat in (extra_groups or {}).items():          # a new problem family's own (initial) cue groups
+        if g not in lex.groups:
+            lex.add(g, pat)
     seeds = []
     if mech["reuse"] and library:
         for g, pat in library.get("groups", {}).items():
@@ -99,14 +105,15 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
                 lex.add(g, pat)
         seeds = [copy.deepcopy(p) for p in library.get("programs", [])]
     total = budget_case_evals if budget_case_evals is not None else budget_evals * len(train_cases)
-    suite = dev_suite(task, dev_scn, memo=mm if eff["memo"] else None)
+    scenarios = bool(dev_scn) and dev_scn[0] is not None     # families without scenarios have no metamorphic suite
+    suite = dev_suite(task, dev_scn, memo=mm if eff["memo"] else None) if scenarios else []
     n_select = 15 * (len(dev_cases) + len(suite)) if mech["selection"] == "robust" else 0
     t0 = time.process_time()
     rng = random.Random(f"research:{task_name}:{seed}:{json.dumps(mech, sort_keys=True)}")
     pool = list(train_cases)
     counter = {"inventor": 0, "challenger": 0, "selection": 0}
     rounds_log, categories = [], {}
-    if mech["challenger"] == "fixed":                       # one fixed metamorphic augmentation, no feedback
+    if mech["challenger"] == "fixed" and scenarios:         # one fixed metamorphic augmentation, no feedback
         for op in OPS:
             k = 0
             for i, s in enumerate(train_scn):
@@ -138,6 +145,7 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
         else:
             feats = [dsl.featurize(c, task, lex) for c in pool]
         ev = S.Evaluator(feats, task, max(len(feats), inv_budget))
+        ev.clock = clock
         if mech["inventor"] == "ga":
             S.r1_genetic(ev, lex, rng)
         elif mech["inventor"] == "random":
@@ -149,10 +157,13 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
             best, best_rep = ev.best_prog, ev.best_rep
         archive.extend(a for a in sorted(ev.archive, key=lambda a: a[0], reverse=True)[:40])
         log = {"round": r, "pool": len(pool), "train_fit": list(ev.best) if ev.best else None}
+        if clock is not None and clock.tripped:
+            rounds_log.append(log)
+            break
         if ch and r < rounds - 1:
-            meter = Meter(probe_budget * 2 // 3)
+            meter = Meter(probe_budget * 2 // 3, clock=clock)
             found = ch.probe(best, best_rep, task, lex, train_scn, meter, n_generators=10 ** 6, round_no=r)
-            rep_meter = Meter(max(1, probe_budget - probe_budget * 2 // 3))
+            rep_meter = Meter(max(1, probe_budget - probe_budget * 2 // 3), clock=clock)
             new_cases = 0
             for key in sorted({x["category"] for x in found}):
                 if key in retired:
@@ -177,6 +188,8 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
         rounds_log.append(log)
         if on_round is not None and r < rounds - 1 and on_round(r, best, best_rep, lex):
             break                                   # staged stopping (v3): later rounds are a pure suffix
+    if best is None:                                # a CPU cap can trip before the first evaluation
+        best, best_rep = dsl.simplest_program(), "R1"
     dev_feats = [mm.featurize(c, task, lex) for c in dev_cases]
     suite_feats = [mm.featurize(c, task, lex) for _, c in suite]
     if mech["selection"] == "robust" and archive:
@@ -209,4 +222,19 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
             "cpu_s": round(time.process_time() - t0, 3), "rounds": rounds_log,
             "categories": {k: {kk: vv for kk, vv in v.items() if kk != "examples"} | {"example": (v.get("examples") or [None])[0]}
                            for k, v in categories.items()},
-            "retired": sorted(retired), "challenger_stats": dict(ch.stats) if ch else None}
+            "retired": sorted(retired), "challenger_stats": dict(ch.stats) if ch else None,
+            **({"clock": clock.to_json()} if clock is not None else {}),
+            **({"archive": _top_unique(archive, keep_archive)} if keep_archive else {})}
+
+
+def _top_unique(archive, k: int) -> list[dict]:
+    """The k best distinct programs evaluated on the training pool (v4 transfer selects among them)."""
+    seen, out = set(), []
+    for fit, rep, p in sorted(archive, key=lambda a: a[0], reverse=True):
+        key = json.dumps(p, sort_keys=True)
+        if rep == "R1" and key not in seen:
+            seen.add(key)
+            out.append({"fit": list(fit), "program": p})
+        if len(out) >= k:
+            break
+    return out

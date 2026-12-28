@@ -385,6 +385,10 @@ spread, and on fee the visible score was anti-correlated with fresh (ρ = −0.3
 prior keyed by program structure and counting replicated weaknesses only, beat the v2-style prior on unseen tasks
 but lost to a random challenger (1.6 vs 5.0 genuine weaknesses per CPU-second). No further meta layer was added.
 Still open.
+**Update (Session 23):** v4 tested transfer instead of a meta layer. Seeded transfer from the nearest families
+reached the scratch learner's visible result with 78–87% less CPU on two held-out families. At equal CPU on fresh
+data it gained only +0.0175 (n = 6, not established), and direct reuse lost 0.138. The self-selected transfer policy
+equals the best fixed one, and its choice flipped between two runs under CPU-timing noise. Still open.
 
 ## 55. Production date parser cannot read the real CNCF LFX timeline (year-less dates)
 **Evidence:** AutoLab v3 real-source probe (`AUTOLAB_V3_REPORT.md` §1). On the official term page
@@ -399,6 +403,38 @@ A fix (inferring the year from the term heading) is an extractor change for norm
 12 of 18 runs over 3.3 s). The adaptive policy's probes overran by up to 1.0 s.
 **Status:** open, research. GA still came last, so no conclusion changes. Fix the model (non-linear GA cost) before
 any further equal-CPU claim.
+**Update (Session 23): resolved.** Root cause measured: GA µs/eval falls with budget (fee: 16.7 → 1.5 µs from 18k
+to 360k evaluations), so the affine extrapolation overshot. The model was replaced by a hard cap: `budget.Clock`,
+one counter shared by the evaluator and the challenger meter. Under it, every search phase ended within budget
+(max 0.085 s under 3.0 s). Total CPU including post-search scoring was at most 0.315 s over, and the GA mean was
+2.96 s (v3: 5.09 s). Capped runs replay exactly from the recorded stop point (6/6). V3's conclusions hold under the
+cap (`AUTOLAB_V4_REPORT.md` §2). Residual: capped runs vary between runs with machine load; only stop-point replays
+are exact.
+
+## 57. Production cycle-year detection reads ranges and some wording wrongly (synthetic)
+**Evidence:** AutoLab v4 cycle_year family (`AUTOLAB_V4_REPORT.md` §4). `research.authority.detect_cycle_year`
+always takes the second year of a range:
+- for "academic year 2026/2027" APEX means 2026;
+- for "application cycle 2026/2027" it means 2027.
+
+It scores 0.37 on visible dev wording and 0.3375 on pinned fresh wording. On the repository fixtures it misses the
+blog roundup (label 2027, answer None). It feeds `Source.cycle_year`, Verifier freshness and STALE_CYCLE.
+**Status:** open, production. Synthetic wording; labels follow the convention above, which a person should confirm.
+AutoLab's learned programs are worse on fresh wording (≤ 0.2575) and must not replace it. A fix is an extractor change
+for normal review.
+
+## 58. AutoLab ceiling is information, not search (R1 word ties, under-determined training signal)
+**Evidence:** E22 (`AUTOLAB_V4_REPORT.md` §3).
+- 4× CPU changed nothing in 7/7 families.
+- The exhaustive best-training program was no better on fresh data in any family, and worse on fee (0.89 vs
+  0.978).
+- 12–1694 programs per family tie on training data, with dev spreads up to 0.21.
+- R1 binds whole words, so "2024/2025" ties two candidates (26% of cycle_year dev cases).
+- 37 of 400 fresh cycle answers are not candidates (short ranges such as "2026/27").
+
+**Status:** open, research. More search or meta-layers will not help. What would: person-confirmed cue knowledge,
+labelled real evidence, a sub-word candidate representation for ranges, and a selection rule among
+training-equivalent programs that is validated on fresh data.
 
 ## Owner-listed categories — what is known
 

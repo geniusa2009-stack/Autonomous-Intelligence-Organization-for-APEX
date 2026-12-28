@@ -390,3 +390,23 @@ and `apex-one reports` was not run.
 Details: `docs/autolab/AUTOLAB_V3_REPORT.md`, `RESULTS_V3.json`, `REPRODUCIBILITY_V3.json`, `GATE_ACCESS_AUDIT.md`.
 New KNOWN_ISSUES #55, #56; #53 and #54 updated. Production code unchanged; `apex-one reports` not run (new lab files are
 listed in `docs/evidence/REPORT_REGENERATION_PENDING.json`).
+
+## Session 23: AutoLab v4, capability ceiling, new APEX families and cross-domain transfer (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Exact CPU cap (V3 imbalance) | FIXED, VERIFIED | `budget.Clock`; search phases ≤ budget (max 0.085 s under), GA mean 2.96 s (v3 5.09 s); stop-point replays 6/6 identical; V3 outputs unchanged (16/16 fingerprints) |
+| V3 conclusions under the exact cap | CONFIRMED | fixed adversarial best research config (0.804); simple heuristic best on unseen tasks (0.823) |
+| Capability ceiling (7 families, competing hypotheses) | ROOT-CAUSED | not search (4× CPU and exhaustive search give no fresh gain); training signal under-determines (12–1694 tied programs); cue knowledge and candidate representation bind on fresh wording (#58) |
+| New genuine families: cycle_year (production `detect_cycle_year`), fee_conflict (ContradictionHunter VALUE_CONFLICT) | BUILT | gate v4 with its own pinned fresh file; production cycle_year 0.3375 fresh (#57) |
+| Transfer: less CPU than scratch on an unfamiliar family | YES, VISIBLE ONLY | 78% (cycle_year) and 87% (fee_conflict) less CPU to reach the scratch result |
+| Transfer at equal CPU on fresh data | NOT ESTABLISHED | best policy +0.0175 vs independent (n = 6); direct reuse −0.138; no VERIFIED/USEFUL verdict on held-out families |
+| Self-improving transfer policy | NO GAIN | selected policy equals the best fixed one; choice flipped between two runs under timing noise |
+| Autonomous curriculum | NO GAIN | fresh 0.709 vs fixed order 0.709 vs independent 0.713; random 0.581 (coverage) |
+| Capability records | BUILT | 30: 10 general principles, 3 family-specific, 17 shortcuts (refused outside origin) |
+| Downstream product improvement | NONE | CNCF real-source probe: every program and the incumbent answer None |
+
+Details: `docs/autolab/AUTOLAB_V4_REPORT.md`, `RESULTS_V4.json`, `REPRODUCIBILITY_V4.json`, `GATE_ACCESS_AUDIT.md`.
+New KNOWN_ISSUES #57 and #58; #56 resolved; #54 updated. Production code unchanged (the lab's candidate generator
+gained a lab-only "year" kind); `apex-one reports` not run (new lab files are listed in
+`docs/evidence/REPORT_REGENERATION_PENDING.json`).

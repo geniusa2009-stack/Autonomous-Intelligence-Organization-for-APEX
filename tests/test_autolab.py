@@ -47,7 +47,7 @@ def test_no_dynamic_code_execution():
 
 def test_only_the_gate_reads_protected_data():
     for py in PKG.glob("*.py"):
-        if py.name not in ("gate.py", "gate_v2.py", "gate_v3.py"):
+        if py.name not in ("gate.py", "gate_v2.py", "gate_v3.py", "gate_v4.py"):
             assert "protected/" not in py.read_text(encoding="utf-8") and "PROTECTED_DIR" not in py.read_text(encoding="utf-8")
     # the protected templates live only in the build script, not in the package
     src = (PKG / "tasks.py").read_text(encoding="utf-8")

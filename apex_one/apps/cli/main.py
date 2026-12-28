@@ -1014,6 +1014,17 @@ def lab_autolab_v3_experiments(out: str = typer.Option("docs/autolab"), quick: b
     console.print_json(json.dumps({"compute": res["compute"], "gate_v3": res["E20"]["v3_fresh_gate"]}, default=str))
 
 
+@lab_app.command("autolab-v4-experiments")
+def lab_autolab_v4_experiments(out: str = typer.Option("docs/autolab"), quick: bool = typer.Option(False)):
+    """AutoLab v4: exact equal CPU, capability ceiling, cross-family transfer, curriculum; the only caller of gate v4."""
+    from pathlib import Path
+
+    from apex_one.lab.autolab.experiments_v4 import run_all
+
+    res = run_all(Path(out), quick=quick)
+    console.print_json(json.dumps({"compute": res["compute"], "gates": res["E30"]}, default=str))
+
+
 @lab_app.command("autolab-lockstep")
 def lab_autolab_lockstep(cycles: int = typer.Option(12), budget: int = typer.Option(300), n_train: int = typer.Option(600),
                          n_dev: int = typer.Option(300), state: str = typer.Option("var/autolab-lockstep")):
