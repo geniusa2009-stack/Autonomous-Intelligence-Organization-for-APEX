@@ -1,0 +1,265 @@
+{
+ "schema": "autolab-v3-reproducibility",
+ "base_commit": "151d28b",
+ "command": ".venv/bin/apex-one lab autolab-v3-experiments --out docs/autolab",
+ "fresh_v3_sha256": "7ffc8d2d9fe2d0075e7c3b76953ab15f0f248dc8e1d06537ee63e5fc8477b7e2",
+ "fresh_v3_build": "scripts/autolab_build_fresh_v3.py build(n=500, seed=20280315); tests/test_autolab_v3.py rebuilds it and checks the pin",
+ "v2_outputs_unchanged": {
+  "check": "coevo.research fingerprints (all fields but cpu_s) recorded before any v3 change and compared after; default switches and every efficiency switch",
+  "e15_runs": 120,
+  "all_identical": true
+ },
+ "cost_model": {
+  "per_config": {
+   "standard_evolution_ga": {
+    "fixed_s": 0.3713,
+    "per_eval_us": 0.704
+   },
+   "cegis": {
+    "fixed_s": 0.3755,
+    "per_eval_us": 2.931
+   },
+   "fixed_adversarial": {
+    "fixed_s": 0.4976,
+    "per_eval_us": 2.938
+   },
+   "v2_coevolution": {
+    "fixed_s": 0.5414,
+    "per_eval_us": 16.529
+   },
+   "v2_coevolution_efficient": {
+    "fixed_s": 0.2215,
+    "per_eval_us": 13.366
+   },
+   "conditioned_coevolution_efficient": {
+    "fixed_s": 0.2619,
+    "per_eval_us": 11.677
+   },
+   "cegis_efficient": {
+    "fixed_s": 0.2664,
+    "per_eval_us": 2.644
+   }
+  },
+  "calibrated_on": [
+   "deadline",
+   "decision",
+   "fee"
+  ],
+  "model": "cpu_s = fixed_s + per_eval_us * 1e-6 * case_evals"
+ },
+ "cpu_budget_per_run_s": 3.0,
+ "synthesised_policy": {
+  "engine": "coevo_evolved",
+  "sufficiency": false,
+  "staged_eps": null,
+  "simplify": false,
+  "value_delta": 0.0
+ },
+ "policy_overhead_cpu_s": 0.372,
+ "replay_without_gate": {
+  "method": "experiments_v3.replay: re-run sampled E18 rows from the stored (rounded) constants; compare final programs",
+  "rows": [
+   {
+    "config": "simple_heuristic",
+    "task": "start",
+    "seed": 0,
+    "same_program": true
+   },
+   {
+    "config": "cegis",
+    "task": "decision",
+    "seed": 1,
+    "same_program": true
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "interview",
+    "seed": 2,
+    "same_program": true
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "fee",
+    "seed": 0,
+    "same_program": true
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deposit",
+    "seed": 1,
+    "same_program": true
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deadline",
+    "seed": 2,
+    "same_program": true
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "decision",
+    "seed": 0,
+    "same_program": true
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "fee",
+    "seed": 1,
+    "same_program": true
+   }
+  ]
+ },
+ "paired_bootstrap_over_task_seed": {
+  "resamples": 4000,
+  "seed": 7,
+  "ci": "95% (2.5th-97.5th percentile); each tuple is (mean difference, lower, upper)",
+  "results": {
+   "v2_coevolution_efficient - v2_coevolution": {
+    "acc_all": [
+     0.0088,
+     -0.0002,
+     0.0208
+    ],
+    "acc_unseen": [
+     0.0018,
+     0.0,
+     0.0053
+    ],
+    "material_all": [
+     -0.2222,
+     -0.6111,
+     0.0556
+    ]
+   },
+   "fixed_adversarial - v2_coevolution": {
+    "acc_all": [
+     0.0183,
+     -0.0067,
+     0.0433
+    ],
+    "acc_unseen": [
+     0.0093,
+     -0.028,
+     0.0484
+    ],
+    "material_all": [
+     -0.7778,
+     -1.3333,
+     -0.2222
+    ]
+   },
+   "fixed_adversarial - cegis": {
+    "acc_all": [
+     0.0159,
+     -0.0047,
+     0.0353
+    ],
+    "acc_unseen": [
+     0.0127,
+     -0.0151,
+     0.0322
+    ],
+    "material_all": [
+     -0.5556,
+     -0.9444,
+     -0.2222
+    ]
+   },
+   "conditioned_coevolution_efficient - v2_coevolution_efficient": {
+    "acc_all": [
+     0.0047,
+     -0.0087,
+     0.0229
+    ],
+    "acc_unseen": [
+     0.0018,
+     -0.0209,
+     0.0364
+    ],
+    "material_all": [
+     -0.3333,
+     -0.8333,
+     0.1667
+    ]
+   },
+   "adaptive_policy - v2_coevolution_efficient": {
+    "acc_all": [
+     -0.0024,
+     -0.0127,
+     0.004
+    ],
+    "acc_unseen": [
+     0.004,
+     0.0,
+     0.008
+    ],
+    "material_all": [
+     -0.3333,
+     -0.5556,
+     -0.1111
+    ]
+   },
+   "adaptive_policy - simple_heuristic": {
+    "acc_all": [
+     0.0028,
+     -0.0184,
+     0.0229
+    ],
+    "acc_unseen": [
+     -0.0156,
+     -0.044,
+     -0.0007
+    ],
+    "material_all": [
+     0.6667,
+     0.2222,
+     1.2222
+    ]
+   },
+   "fixed_adversarial - simple_heuristic": {
+    "acc_all": [
+     0.0148,
+     -0.0078,
+     0.0364
+    ],
+    "acc_unseen": [
+     -0.012,
+     -0.0402,
+     0.006
+    ],
+    "material_all": [
+     0.4444,
+     0.1111,
+     0.8333
+    ]
+   },
+   "simple_heuristic - cegis": {
+    "acc_all": [
+     0.0011,
+     -0.0177,
+     0.0197
+    ],
+    "acc_unseen": [
+     0.0247,
+     0.0129,
+     0.0362
+    ],
+    "material_all": [
+     -1.0,
+     -1.4444,
+     -0.5556
+    ]
+   }
+  }
+ },
+ "nondeterministic": "measured CPU seconds; the calibration constants and E17's CPU term are measured, so a fresh run (new calibration) gives different budgets. Replays use the stored constants.",
+ "compute": {
+  "wall_s": 844.2,
+  "cpu_s": 843.3
+ },
+ "environment": {
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "zero_token": true
+}

@@ -22,14 +22,14 @@ DISTRACTORS = ("OPEN", "INTERVIEW", "DECISION", "DEPOSIT_DUE", "START", "DEADLIN
 
 
 def _perm(s: Scenario, order: list[int]) -> Scenario:
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     for name in ("events", "tpl", "values", "dstyle", "mstyle"):
         setattr(t, name, [getattr(s, name)[i] for i in order])
     return t
 
 
 def shuffle_values(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     for kind in ("date", "money"):
         idx = [i for i, e in enumerate(t.events) if EVENTS[e][0] == kind]
         vals = [t.values[i] for i in idx]
@@ -40,7 +40,7 @@ def shuffle_values(s, rng, field):
 
 
 def reverse_values(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     for kind in ("date", "money"):
         idx = [i for i, e in enumerate(t.events) if EVENTS[e][0] == kind]
         vals = sorted((t.values[i] for i in idx), key=str if kind == "date" else int, reverse=True)
@@ -57,45 +57,45 @@ def reorder_events(s, rng, field):
 
 
 def swap_lang(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     t.lang = "en" if s.lang == "ar" else "ar"
     return t
 
 
 def restyle_dates(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     k = rng.randrange(5)
     t.dstyle = [k] * len(t.events)
     return t
 
 
 def restyle_money(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     k = rng.randrange(4)
     t.mstyle = [k] * len(t.events)
     return t
 
 
 def change_connectors(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     t.conn = [rng.randrange(4) for _ in t.conn]
     return t
 
 
 def repick_templates(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     t.tpl = [x + 1 + rng.randrange(3) for x in t.tpl]
     return t
 
 
 def change_case(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     t.case = rng.choice(["lower", "upper"])
     return t
 
 
 def add_distractor(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     pool = [e for e in DISTRACTORS if e not in FIELDS[field] and not (field == "deadline" and e == "EXTENSION")]
     ev = rng.choice(pool)
     if EVENTS[ev][0] == "date":
@@ -123,7 +123,7 @@ def drop_target(s, rng, field):
 
 
 def extreme_values(s, rng, field):
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     for i, e in enumerate(t.events):
         if EVENTS[e][0] == "money":
             t.values[i] = rng.choice([5, 9995, 12500, 49000]) + 5 * i
@@ -136,7 +136,7 @@ def extreme_values(s, rng, field):
 def duplicate_value(s, rng, field):
     """Deliberately degenerate: another event gets the gold value. Kept so the validity filter has
     something to reject; the challenger must learn not to spend budget on it."""
-    t = Scenario.from_json(s.to_json())
+    t = s.clone()
     gi = [i for i, e in enumerate(t.events) if e in FIELDS[field]]
     other = [i for i, e in enumerate(t.events) if e not in FIELDS[field] and
              gi and EVENTS[e][0] == EVENTS[t.events[gi[0]]][0]]
@@ -164,13 +164,14 @@ def apply(ops: list[str], s: Scenario, seed: str, field: str) -> Scenario | None
     return t
 
 
-def classify(base: Scenario, new: Scenario | None, field: str):
+def classify(base: Scenario, new: Scenario | None, field: str, memo=None):
     """('VALID', case) | ('INVALID', reason) | ('MEANINGLESS', reason)."""
     if new is None:
         return "INVALID", "operator not applicable"
     if sum(1 for e in new.events if e in FIELDS[field]) > 1:
         return "INVALID", "contradictory: two events answer the field"
-    case = render(new)
+    rend = memo.render if memo is not None else render
+    case = rend(new)
     if case is None:
         return "INVALID", "cannot be written (no template) or parsers disagree"
     gold = case.gold[field]
@@ -178,7 +179,7 @@ def classify(base: Scenario, new: Scenario | None, field: str):
         same = [v for v, e in zip(new.values, new.events) if (v if isinstance(v, str) else f"USD {v}") == gold]
         if len(same) > 1:
             return "MEANINGLESS", "gold value appears for two events"
-    b = render(base)
+    b = rend(base)
     if b is not None and b.text == case.text:
         return "MEANINGLESS", "no change"
     return "VALID", case

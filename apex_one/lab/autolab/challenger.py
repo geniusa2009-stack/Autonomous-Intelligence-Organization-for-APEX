@@ -68,10 +68,21 @@ class Challenger:
     stats: dict = field(default_factory=lambda: {"generators": 0, "tests": 0, "valid": 0, "invalid": 0,
                                                  "meaningless": 0, "skipped_base_wrong": 0, "induced": 0})
     population: list = field(default_factory=list)       # [[fitness, ops]]
+    memo: object = None                                  # memo.Memo: skip recomputation, same results (v3)
 
     def __post_init__(self):
         self.rng = random.Random(f"challenger:{self.policy}:{self.seed}")
         self._fixed = [[op] for op in OPS]
+        self._key = "*"
+
+    def _table(self) -> dict:
+        """Operator statistics the proposal reads and updates: the whole prior, or (conditioned, v3) the row for
+        the program's structure, falling back to the pooled row for structures never seen."""
+        if self.policy != "conditioned":
+            return self.prior
+        if self._key not in self.prior:
+            self.prior[self._key] = {op: list(v) for op, v in self.prior.get("*", {}).items()}
+        return self.prior[self._key]
 
     # ------------------------------------------------------------------ proposal policies
     def propose(self) -> list[str]:
@@ -80,10 +91,12 @@ class Challenger:
             return self._fixed[self.stats["generators"] % len(self._fixed)]
         if self.policy == "random":
             return [r.choice(names) for _ in range(r.randint(1, 3))]
-        if self.policy == "learned":
+        if self.policy in ("learned", "conditioned"):
+            tbl = self._table()
+
             def draw():
-                return max(names, key=lambda o: r.betavariate(1 + self.prior.get(o, [0, 0])[0],
-                                                               1 + self.prior.get(o, [0, 0])[1] - self.prior.get(o, [0, 0])[0]))
+                return max(names, key=lambda o: r.betavariate(1 + tbl.get(o, [0, 0])[0],
+                                                               1 + max(0, tbl.get(o, [0, 0])[1] - tbl.get(o, [0, 0])[0])))
             return sorted({draw() for _ in range(r.randint(1, 2))})
         # evolved
         if len(self.population) < 6 or r.random() < 0.25:
@@ -102,11 +115,14 @@ class Challenger:
     # ------------------------------------------------------------------ testing
     def _feat(self, case, task, lex, meter):
         meter.charge()
-        return dsl.featurize(case, task, lex)
+        return self.memo.featurize(case, task, lex) if self.memo is not None else dsl.featurize(case, task, lex)
+
+    def _render(self, s):
+        return self.memo.render(s) if self.memo is not None else render(s)
 
     def _fails(self, ops, base, seed, prog, rep, task, lex, meter):
         new = apply(ops, base, seed, task.field)
-        status, payload = classify(base, new, task.field)
+        status, payload = classify(base, new, task.field, self.memo)
         if status != "VALID":
             return status, None, None
         f = self._feat(payload, task, lex, meter)
@@ -133,6 +149,7 @@ class Challenger:
         from apex_one.lab.autolab.tasks import EVENTS
         bases = [b for b in bases if any(EVENTS[e][0] == task.kind for e in b.events)] or bases
         rich = informative(bases, task)
+        self._key = program_key(prog, rep)
         try:
             for _ in range(n_generators):
                 ops = self.propose()
@@ -142,7 +159,7 @@ class Challenger:
                 for j in range(per_generator):
                     pick = rich if rich and self.rng.random() < 0.8 else bases
                     base = pick[self.rng.randrange(len(pick))]
-                    bc = render(base)
+                    bc = self._render(base)
                     if bc is None:
                         continue
                     fb = self._feat(bc, task, lex, meter)
@@ -171,10 +188,11 @@ class Challenger:
                         rec["rounds"].append(round_no)
                     if len(rec["examples"]) < 3:
                         rec["examples"].append(case.text)
-                    m_case = render(apply(minimal, base, seed, task.field)) or case
+                    m_case = self._render(apply(minimal, base, seed, task.field)) or case
                     found.append({"category": key, "case": m_case, "base": bc})
+                tbl = self._table()
                 for op in set(ops):
-                    p = self.prior.setdefault(op, [0, 0])
+                    p = tbl.setdefault(op, [0, 0])
                     p[1] += 1
                     p[0] += int(new_cats > 0 or induced > 0)
                 fit = 3 * new_cats + (induced / tests if tests else 0) - 0.5 * (invalid / tests if tests else 1)
@@ -203,7 +221,7 @@ class Challenger:
                     break
                 src = rich if j % 5 else dev_bases
                 base = src[(j * 7919 + len(key)) % len(src)]
-                bc = render(base)
+                bc = self._render(base)
                 if bc is None:
                     continue
                 st, err, _ = self._fails(rec["ops"], base, f"rep:{key}:{j}", prog, rep, task, lex, meter)
@@ -219,6 +237,16 @@ class Challenger:
         rec["replication"] = {"tried": tried, "violations": fails, "rate": round(rate, 3),
                               "genuine": tried >= 10 and fails >= 2 and rate >= 0.05}
         return rec["replication"]
+
+
+def program_key(prog: dict | None, rep: str = "R1") -> str:
+    """Structure of a program, without task-specific groups: what the conditioned prior is keyed by (v3).
+    The hypothesis (from v2, KNOWN_ISSUES #54): which operator breaks a program depends on its structure
+    (first/last -> order, min/max -> values, abstain never -> absent answer), not on the task."""
+    if not prog or rep != "R1":
+        return f"{rep}"
+    return (f"select={prog['select'][0]}|abstain={prog['abstain'][0]}|seg={prog['seg']}|"
+            f"filters={'yes' if prog['filters'] else 'no'}")
 
 
 def informative(bases: list[Scenario], task) -> list[Scenario]:

@@ -1,3 +1,5 @@
+> **Followed by `AUTOLAB_V3_REPORT.md` (Session 22): research cost, equal-CPU comparison, gate v3. The v2 results below are kept unchanged.**
+
 # AutoLab v2: weakness discovery, co-evolution, recursive mechanisms, limit crossing
 
 Continues from `ffda2f1` (AutoLab v1, `AUTOLAB_REPORT.md`). v1 results, files and the v1 gate are unchanged.

@@ -1,0 +1,8998 @@
+{
+ "schema": "autolab-v3",
+ "zero_token": true,
+ "gate_version": 3,
+ "cpu_budget_per_run_s": 3.0,
+ "environment": {
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "E14": {
+  "profiles": [
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "efficiency": {},
+    "cpu_s": 1.393,
+    "case_evals": {
+     "inventor": 89504,
+     "challenger": 0,
+     "selection": 0,
+     "total": 89504,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 1.578,
+    "share": {
+     "inventor_cegis": 0.527,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.0,
+     "challenger_minimise": 0.0,
+     "challenger_replicate": 0.0,
+     "featurize": 0.352,
+     "render": 0.096,
+     "metamorphic_apply": 0.016,
+     "metamorphic_classify": 0.098,
+     "dev_suite_build": 0.115,
+     "production_parsers": 0.064
+    },
+    "calls": {
+     "featurize": 1800,
+     "render": 1201
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 9.3,
+     "challenger_phase": null
+    }
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "efficiency": {},
+    "cpu_s": 1.636,
+    "case_evals": {
+     "inventor": 89981,
+     "challenger": 0,
+     "selection": 0,
+     "total": 89981,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 1.821,
+    "share": {
+     "inventor_cegis": 0.411,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.0,
+     "challenger_minimise": 0.0,
+     "challenger_replicate": 0.0,
+     "featurize": 0.382,
+     "render": 0.163,
+     "metamorphic_apply": 0.033,
+     "metamorphic_classify": 0.165,
+     "dev_suite_build": 0.1,
+     "production_parsers": 0.082
+    },
+    "calls": {
+     "featurize": 2097,
+     "render": 2405
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 8.32,
+     "challenger_phase": null
+    }
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "efficiency": {},
+    "cpu_s": 4.747,
+    "case_evals": {
+     "inventor": 85732,
+     "challenger": 3840,
+     "selection": 0,
+     "total": 89572,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 4.934,
+    "share": {
+     "inventor_cegis": 0.155,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.515,
+     "challenger_minimise": 0.03,
+     "challenger_replicate": 0.04,
+     "featurize": 0.562,
+     "render": 0.211,
+     "metamorphic_apply": 0.042,
+     "metamorphic_classify": 0.152,
+     "dev_suite_build": 0.038,
+     "production_parsers": 0.112
+    },
+    "calls": {
+     "featurize": 7521,
+     "render": 7694
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 8.93,
+     "challenger_phase": 713.8
+    }
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "efficiency": {
+     "memo": true,
+     "reuse_pool_features": true
+    },
+    "cpu_s": 2.877,
+    "case_evals": {
+     "inventor": 85732,
+     "challenger": 3840,
+     "selection": 0,
+     "total": 89572,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 3.033,
+    "share": {
+     "inventor_cegis": 0.249,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.521,
+     "challenger_minimise": 0.034,
+     "challenger_replicate": 0.045,
+     "featurize": 0.383,
+     "render": 0.126,
+     "metamorphic_apply": 0.092,
+     "metamorphic_classify": 0.195,
+     "dev_suite_build": 0.051,
+     "production_parsers": 0.073
+    },
+    "calls": {
+     "featurize": 2866,
+     "render": 2642
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 8.79,
+     "challenger_phase": 446.88
+    }
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "efficiency": {},
+    "cpu_s": 1.08,
+    "case_evals": {
+     "inventor": 89977,
+     "challenger": 0,
+     "selection": 0,
+     "total": 89977,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 1.258,
+    "share": {
+     "inventor_cegis": 0.53,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.0,
+     "challenger_minimise": 0.0,
+     "challenger_replicate": 0.0,
+     "featurize": 0.319,
+     "render": 0.119,
+     "metamorphic_apply": 0.017,
+     "metamorphic_classify": 0.122,
+     "dev_suite_build": 0.141,
+     "production_parsers": 0.032
+    },
+    "calls": {
+     "featurize": 1800,
+     "render": 1206
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 7.41,
+     "challenger_phase": null
+    }
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "efficiency": {},
+    "cpu_s": 1.294,
+    "case_evals": {
+     "inventor": 89303,
+     "challenger": 0,
+     "selection": 0,
+     "total": 89303,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 1.478,
+    "share": {
+     "inventor_cegis": 0.353,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.0,
+     "challenger_minimise": 0.0,
+     "challenger_replicate": 0.0,
+     "featurize": 0.385,
+     "render": 0.206,
+     "metamorphic_apply": 0.035,
+     "metamorphic_classify": 0.21,
+     "dev_suite_build": 0.122,
+     "production_parsers": 0.054
+    },
+    "calls": {
+     "featurize": 2100,
+     "render": 2432
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 5.85,
+     "challenger_phase": null
+    }
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "efficiency": {},
+    "cpu_s": 4.763,
+    "case_evals": {
+     "inventor": 85720,
+     "challenger": 3840,
+     "selection": 0,
+     "total": 89560,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 5.052,
+    "share": {
+     "inventor_cegis": 0.163,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.585,
+     "challenger_minimise": 0.004,
+     "challenger_replicate": 0.041,
+     "featurize": 0.492,
+     "render": 0.251,
+     "metamorphic_apply": 0.04,
+     "metamorphic_classify": 0.183,
+     "dev_suite_build": 0.054,
+     "production_parsers": 0.047
+    },
+    "calls": {
+     "featurize": 7440,
+     "render": 7410
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 9.58,
+     "challenger_phase": 823.44
+    }
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "efficiency": {
+     "memo": true,
+     "reuse_pool_features": true
+    },
+    "cpu_s": 2.463,
+    "case_evals": {
+     "inventor": 85720,
+     "challenger": 3840,
+     "selection": 0,
+     "total": 89560,
+     "budget": 90000
+    },
+    "profiled_cpu_s": 2.615,
+    "share": {
+     "inventor_cegis": 0.269,
+     "inventor_ga": 0.0,
+     "challenger_probe": 0.54,
+     "challenger_minimise": 0.005,
+     "challenger_replicate": 0.036,
+     "featurize": 0.357,
+     "render": 0.135,
+     "metamorphic_apply": 0.063,
+     "metamorphic_classify": 0.214,
+     "dev_suite_build": 0.058,
+     "production_parsers": 0.028
+    },
+    "calls": {
+     "featurize": 2702,
+     "render": 2458
+    },
+    "cpu_per_case_eval_us": {
+     "inventor_phase": 8.2,
+     "challenger_phase": 392.45
+    }
+   }
+  ],
+  "redundancy": [
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "render_calls": 7694,
+    "render_repeats": 5052,
+    "featurize_calls_memoised_paths": 5040,
+    "featurize_repeats": 2484,
+    "pool_featurisations": 2481,
+    "pool_unique_cases": 627,
+    "pool_refeaturisation_share": 0.747
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "render_calls": 7410,
+    "render_repeats": 4952,
+    "featurize_calls_memoised_paths": 5040,
+    "featurize_repeats": 2495,
+    "pool_featurisations": 2400,
+    "pool_unique_cases": 600,
+    "pool_refeaturisation_share": 0.75
+   }
+  ]
+ },
+ "E15": {
+  "rows": [
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "b8216d18b83bcdb7",
+    "identical": true,
+    "cpu_s": 0.465
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "b8216d18b83bcdb7",
+    "identical": true,
+    "cpu_s": 0.419
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "b8216d18b83bcdb7",
+    "identical": true,
+    "cpu_s": 0.323
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "b8216d18b83bcdb7",
+    "identical": true,
+    "cpu_s": 0.332
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "0f151f4b0337c8cf",
+    "identical": true,
+    "cpu_s": 0.395
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "0f151f4b0337c8cf",
+    "identical": true,
+    "cpu_s": 0.357
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "0f151f4b0337c8cf",
+    "identical": true,
+    "cpu_s": 0.292
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "0f151f4b0337c8cf",
+    "identical": true,
+    "cpu_s": 0.267
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "c68b4f8b2b1adaff",
+    "identical": true,
+    "cpu_s": 0.336
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "c68b4f8b2b1adaff",
+    "identical": true,
+    "cpu_s": 0.34
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "c68b4f8b2b1adaff",
+    "identical": true,
+    "cpu_s": 0.309
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "c68b4f8b2b1adaff",
+    "identical": true,
+    "cpu_s": 0.317
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "8ca7396324b7039a",
+    "identical": true,
+    "cpu_s": 0.238
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "8ca7396324b7039a",
+    "identical": true,
+    "cpu_s": 0.262
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "8ca7396324b7039a",
+    "identical": true,
+    "cpu_s": 0.212
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "8ca7396324b7039a",
+    "identical": true,
+    "cpu_s": 0.189
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "33a5fe926cbd300e",
+    "identical": true,
+    "cpu_s": 0.25
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "33a5fe926cbd300e",
+    "identical": true,
+    "cpu_s": 0.195
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "33a5fe926cbd300e",
+    "identical": true,
+    "cpu_s": 0.234
+   },
+   {
+    "task": "deadline",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "33a5fe926cbd300e",
+    "identical": true,
+    "cpu_s": 0.168
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "1a69659496f5d17c",
+    "identical": true,
+    "cpu_s": 0.473
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "1a69659496f5d17c",
+    "identical": true,
+    "cpu_s": 0.324
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "1a69659496f5d17c",
+    "identical": true,
+    "cpu_s": 0.364
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "1a69659496f5d17c",
+    "identical": true,
+    "cpu_s": 0.233
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "ea948acebf613598",
+    "identical": true,
+    "cpu_s": 0.469
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "ea948acebf613598",
+    "identical": true,
+    "cpu_s": 0.31
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "ea948acebf613598",
+    "identical": true,
+    "cpu_s": 0.345
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "ea948acebf613598",
+    "identical": true,
+    "cpu_s": 0.22
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "f6a7c48b55981295",
+    "identical": true,
+    "cpu_s": 0.376
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "f6a7c48b55981295",
+    "identical": true,
+    "cpu_s": 0.286
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "f6a7c48b55981295",
+    "identical": true,
+    "cpu_s": 0.358
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "f6a7c48b55981295",
+    "identical": true,
+    "cpu_s": 0.261
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "1de3618d3044029e",
+    "identical": true,
+    "cpu_s": 0.261
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "1de3618d3044029e",
+    "identical": true,
+    "cpu_s": 0.248
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "1de3618d3044029e",
+    "identical": true,
+    "cpu_s": 0.291
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "1de3618d3044029e",
+    "identical": true,
+    "cpu_s": 0.303
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "82a8352ee57e488c",
+    "identical": true,
+    "cpu_s": 0.3
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "82a8352ee57e488c",
+    "identical": true,
+    "cpu_s": 0.321
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "82a8352ee57e488c",
+    "identical": true,
+    "cpu_s": 0.263
+   },
+   {
+    "task": "decision",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "82a8352ee57e488c",
+    "identical": true,
+    "cpu_s": 0.211
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "0224df01aded3cb2",
+    "identical": true,
+    "cpu_s": 0.354
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "0224df01aded3cb2",
+    "identical": true,
+    "cpu_s": 0.27
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "0224df01aded3cb2",
+    "identical": true,
+    "cpu_s": 0.285
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "0224df01aded3cb2",
+    "identical": true,
+    "cpu_s": 0.202
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "da03e07543a27924",
+    "identical": true,
+    "cpu_s": 0.275
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "da03e07543a27924",
+    "identical": true,
+    "cpu_s": 0.25
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "da03e07543a27924",
+    "identical": true,
+    "cpu_s": 0.208
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "da03e07543a27924",
+    "identical": true,
+    "cpu_s": 0.198
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "b5e86a176f3e7187",
+    "identical": true,
+    "cpu_s": 0.304
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "b5e86a176f3e7187",
+    "identical": true,
+    "cpu_s": 0.326
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "b5e86a176f3e7187",
+    "identical": true,
+    "cpu_s": 0.288
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "b5e86a176f3e7187",
+    "identical": true,
+    "cpu_s": 0.254
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "d45a4ee86e68a7c2",
+    "identical": true,
+    "cpu_s": 0.248
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "d45a4ee86e68a7c2",
+    "identical": true,
+    "cpu_s": 0.184
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "d45a4ee86e68a7c2",
+    "identical": true,
+    "cpu_s": 0.18
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "d45a4ee86e68a7c2",
+    "identical": true,
+    "cpu_s": 0.207
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "b277225824d7748f",
+    "identical": true,
+    "cpu_s": 0.174
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "b277225824d7748f",
+    "identical": true,
+    "cpu_s": 0.155
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "b277225824d7748f",
+    "identical": true,
+    "cpu_s": 0.208
+   },
+   {
+    "task": "fee",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "b277225824d7748f",
+    "identical": true,
+    "cpu_s": 0.136
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "5c12071d2a65b2ad",
+    "identical": true,
+    "cpu_s": 0.356
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "5c12071d2a65b2ad",
+    "identical": true,
+    "cpu_s": 0.349
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "5c12071d2a65b2ad",
+    "identical": true,
+    "cpu_s": 0.279
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "5c12071d2a65b2ad",
+    "identical": true,
+    "cpu_s": 0.288
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "394c1d3f660a63c6",
+    "identical": true,
+    "cpu_s": 0.3
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "394c1d3f660a63c6",
+    "identical": true,
+    "cpu_s": 0.282
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "394c1d3f660a63c6",
+    "identical": true,
+    "cpu_s": 0.225
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "394c1d3f660a63c6",
+    "identical": true,
+    "cpu_s": 0.236
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "7a3a6f43d23ead29",
+    "identical": true,
+    "cpu_s": 0.293
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "7a3a6f43d23ead29",
+    "identical": true,
+    "cpu_s": 0.314
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "7a3a6f43d23ead29",
+    "identical": true,
+    "cpu_s": 0.272
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "7a3a6f43d23ead29",
+    "identical": true,
+    "cpu_s": 0.24
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "a022badc134bdd3c",
+    "identical": true,
+    "cpu_s": 0.237
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "a022badc134bdd3c",
+    "identical": true,
+    "cpu_s": 0.172
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "a022badc134bdd3c",
+    "identical": true,
+    "cpu_s": 0.174
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "a022badc134bdd3c",
+    "identical": true,
+    "cpu_s": 0.192
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "2ae444ada300819d",
+    "identical": true,
+    "cpu_s": 0.167
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "2ae444ada300819d",
+    "identical": true,
+    "cpu_s": 0.147
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "2ae444ada300819d",
+    "identical": true,
+    "cpu_s": 0.191
+   },
+   {
+    "task": "deposit",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "2ae444ada300819d",
+    "identical": true,
+    "cpu_s": 0.129
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "9d3f07136067a863",
+    "identical": true,
+    "cpu_s": 0.415
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "9d3f07136067a863",
+    "identical": true,
+    "cpu_s": 0.39
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "9d3f07136067a863",
+    "identical": true,
+    "cpu_s": 0.365
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "9d3f07136067a863",
+    "identical": true,
+    "cpu_s": 0.266
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "3981f373ba42686e",
+    "identical": true,
+    "cpu_s": 0.402
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "3981f373ba42686e",
+    "identical": true,
+    "cpu_s": 0.275
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "3981f373ba42686e",
+    "identical": true,
+    "cpu_s": 0.294
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "3981f373ba42686e",
+    "identical": true,
+    "cpu_s": 0.242
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "d09b28d448d15709",
+    "identical": true,
+    "cpu_s": 0.572
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "d09b28d448d15709",
+    "identical": true,
+    "cpu_s": 0.444
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "d09b28d448d15709",
+    "identical": true,
+    "cpu_s": 0.524
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "d09b28d448d15709",
+    "identical": true,
+    "cpu_s": 0.405
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "35eca56407e98252",
+    "identical": true,
+    "cpu_s": 0.246
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "35eca56407e98252",
+    "identical": true,
+    "cpu_s": 0.208
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "35eca56407e98252",
+    "identical": true,
+    "cpu_s": 0.17
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "35eca56407e98252",
+    "identical": true,
+    "cpu_s": 0.154
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "ff6710f65fbdfda6",
+    "identical": true,
+    "cpu_s": 0.251
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "ff6710f65fbdfda6",
+    "identical": true,
+    "cpu_s": 0.19
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "ff6710f65fbdfda6",
+    "identical": true,
+    "cpu_s": 0.23
+   },
+   {
+    "task": "start",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "ff6710f65fbdfda6",
+    "identical": true,
+    "cpu_s": 0.154
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "off",
+    "fingerprint": "c93b8a768e92f04a",
+    "identical": true,
+    "cpu_s": 0.628
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "memo",
+    "fingerprint": "c93b8a768e92f04a",
+    "identical": true,
+    "cpu_s": 0.535
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "reuse",
+    "fingerprint": "c93b8a768e92f04a",
+    "identical": true,
+    "cpu_s": 0.556
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "evolved"
+    },
+    "switches": "both",
+    "fingerprint": "c93b8a768e92f04a",
+    "identical": true,
+    "cpu_s": 0.425
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "off",
+    "fingerprint": "066ca8f440c75405",
+    "identical": true,
+    "cpu_s": 0.62
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "memo",
+    "fingerprint": "066ca8f440c75405",
+    "identical": true,
+    "cpu_s": 0.388
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "reuse",
+    "fingerprint": "066ca8f440c75405",
+    "identical": true,
+    "cpu_s": 0.348
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "learned",
+     "selection": "robust"
+    },
+    "switches": "both",
+    "fingerprint": "066ca8f440c75405",
+    "identical": true,
+    "cpu_s": 0.223
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "off",
+    "fingerprint": "eaa190e9c10e9c16",
+    "identical": true,
+    "cpu_s": 0.364
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "memo",
+    "fingerprint": "eaa190e9c10e9c16",
+    "identical": true,
+    "cpu_s": 0.352
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "reuse",
+    "fingerprint": "eaa190e9c10e9c16",
+    "identical": true,
+    "cpu_s": 0.296
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "fixed"
+    },
+    "switches": "both",
+    "fingerprint": "eaa190e9c10e9c16",
+    "identical": true,
+    "cpu_s": 0.253
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "c9d20d1f44b52f81",
+    "identical": true,
+    "cpu_s": 0.279
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "c9d20d1f44b52f81",
+    "identical": true,
+    "cpu_s": 0.221
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "c9d20d1f44b52f81",
+    "identical": true,
+    "cpu_s": 0.265
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "c9d20d1f44b52f81",
+    "identical": true,
+    "cpu_s": 0.189
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "off",
+    "fingerprint": "84bcc3aa7a61b5fb",
+    "identical": true,
+    "cpu_s": 0.203
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "memo",
+    "fingerprint": "84bcc3aa7a61b5fb",
+    "identical": true,
+    "cpu_s": 0.218
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "reuse",
+    "fingerprint": "84bcc3aa7a61b5fb",
+    "identical": true,
+    "cpu_s": 0.17
+   },
+   {
+    "task": "interview",
+    "mechanism": {
+     "inventor": "ga",
+     "challenger": "none"
+    },
+    "switches": "both",
+    "fingerprint": "84bcc3aa7a61b5fb",
+    "identical": true,
+    "cpu_s": 0.15
+   }
+  ],
+  "all_identical": true,
+  "cpu_total_by_switches": {
+   "off": 10.25,
+   "memo": 8.73,
+   "reuse": 8.52,
+   "both": 7.04
+  }
+ },
+ "cost_model": {
+  "per_config": {
+   "standard_evolution_ga": {
+    "fixed_s": 0.3713,
+    "per_eval_us": 0.704
+   },
+   "cegis": {
+    "fixed_s": 0.3755,
+    "per_eval_us": 2.931
+   },
+   "fixed_adversarial": {
+    "fixed_s": 0.4976,
+    "per_eval_us": 2.938
+   },
+   "v2_coevolution": {
+    "fixed_s": 0.5414,
+    "per_eval_us": 16.529
+   },
+   "v2_coevolution_efficient": {
+    "fixed_s": 0.2215,
+    "per_eval_us": 13.366
+   },
+   "conditioned_coevolution_efficient": {
+    "fixed_s": 0.2619,
+    "per_eval_us": 11.677
+   },
+   "cegis_efficient": {
+    "fixed_s": 0.2664,
+    "per_eval_us": 2.644
+   }
+  },
+  "calibrated_on": [
+   "deadline",
+   "decision",
+   "fee"
+  ],
+  "model": "cpu_s = fixed_s + per_eval_us * 1e-6 * case_evals"
+ },
+ "E16_prior": {
+  "probes": 54,
+  "structures": [
+   "*",
+   "select=first|abstain=require|seg=clause|filters=yes",
+   "select=first|abstain=require|seg=none|filters=no",
+   "select=first|abstain=require|seg=none|filters=yes",
+   "select=last|abstain=require|seg=none|filters=no",
+   "select=last|abstain=require|seg=none|filters=yes",
+   "select=max|abstain=require|seg=none|filters=no",
+   "select=min|abstain=require|seg=none|filters=no",
+   "select=min|abstain=require|seg=none|filters=yes",
+   "select=nearest|abstain=never|seg=none|filters=no",
+   "select=nearest|abstain=require|seg=clause|filters=no",
+   "select=nearest|abstain=require|seg=none|filters=no",
+   "select=nearest|abstain=require|seg=none|filters=yes"
+  ],
+  "conditioned": {
+   "select=first|abstain=require|seg=none|filters=no": {
+    "change_case": [
+     0,
+     168
+    ],
+    "restyle_dates": [
+     0,
+     197
+    ],
+    "duplicate_value": [
+     0,
+     184
+    ],
+    "change_connectors": [
+     0,
+     164
+    ],
+    "reverse_values": [
+     0,
+     173
+    ],
+    "drop_target": [
+     2,
+     183
+    ],
+    "swap_lang": [
+     2,
+     196
+    ],
+    "shuffle_values": [
+     0,
+     171
+    ],
+    "add_distractor": [
+     7,
+     183
+    ],
+    "restyle_money": [
+     0,
+     182
+    ],
+    "extreme_values": [
+     0,
+     171
+    ],
+    "reorder_events": [
+     3,
+     186
+    ],
+    "repick_templates": [
+     0,
+     197
+    ]
+   },
+   "*": {
+    "change_case": [
+     0,
+     1243
+    ],
+    "restyle_dates": [
+     0,
+     1326
+    ],
+    "duplicate_value": [
+     0,
+     1344
+    ],
+    "change_connectors": [
+     0,
+     1216
+    ],
+    "reverse_values": [
+     12,
+     1294
+    ],
+    "drop_target": [
+     21,
+     1307
+    ],
+    "swap_lang": [
+     32,
+     1411
+    ],
+    "shuffle_values": [
+     21,
+     1295
+    ],
+    "add_distractor": [
+     57,
+     1313
+    ],
+    "restyle_money": [
+     0,
+     1323
+    ],
+    "extreme_values": [
+     16,
+     1305
+    ],
+    "reorder_events": [
+     21,
+     1313
+    ],
+    "repick_templates": [
+     29,
+     1284
+    ]
+   },
+   "select=last|abstain=require|seg=none|filters=no": {
+    "swap_lang": [
+     2,
+     164
+    ],
+    "restyle_dates": [
+     0,
+     160
+    ],
+    "repick_templates": [
+     0,
+     109
+    ],
+    "change_connectors": [
+     0,
+     132
+    ],
+    "drop_target": [
+     3,
+     149
+    ],
+    "reorder_events": [
+     8,
+     133
+    ],
+    "shuffle_values": [
+     0,
+     140
+    ],
+    "change_case": [
+     0,
+     145
+    ],
+    "add_distractor": [
+     8,
+     123
+    ],
+    "reverse_values": [
+     0,
+     149
+    ],
+    "restyle_money": [
+     0,
+     138
+    ],
+    "extreme_values": [
+     0,
+     141
+    ],
+    "duplicate_value": [
+     0,
+     135
+    ]
+   },
+   "select=min|abstain=require|seg=none|filters=no": {
+    "swap_lang": [
+     2,
+     186
+    ],
+    "restyle_dates": [
+     0,
+     173
+    ],
+    "drop_target": [
+     3,
+     165
+    ],
+    "reorder_events": [
+     3,
+     157
+    ],
+    "change_connectors": [
+     0,
+     141
+    ],
+    "restyle_money": [
+     0,
+     157
+    ],
+    "change_case": [
+     0,
+     133
+    ],
+    "extreme_values": [
+     11,
+     185
+    ],
+    "duplicate_value": [
+     0,
+     171
+    ],
+    "reverse_values": [
+     5,
+     134
+    ],
+    "repick_templates": [
+     0,
+     152
+    ],
+    "shuffle_values": [
+     10,
+     129
+    ],
+    "add_distractor": [
+     12,
+     139
+    ]
+   },
+   "select=max|abstain=require|seg=none|filters=no": {
+    "add_distractor": [
+     7,
+     172
+    ],
+    "swap_lang": [
+     3,
+     172
+    ],
+    "extreme_values": [
+     5,
+     169
+    ],
+    "change_case": [
+     0,
+     154
+    ],
+    "reverse_values": [
+     5,
+     163
+    ],
+    "repick_templates": [
+     0,
+     159
+    ],
+    "duplicate_value": [
+     0,
+     180
+    ],
+    "reorder_events": [
+     0,
+     176
+    ],
+    "restyle_money": [
+     0,
+     150
+    ],
+    "shuffle_values": [
+     8,
+     165
+    ],
+    "restyle_dates": [
+     0,
+     148
+    ],
+    "drop_target": [
+     0,
+     167
+    ],
+    "change_connectors": [
+     0,
+     144
+    ]
+   },
+   "select=nearest|abstain=require|seg=none|filters=no": {
+    "drop_target": [
+     2,
+     128
+    ],
+    "add_distractor": [
+     5,
+     160
+    ],
+    "change_connectors": [
+     0,
+     132
+    ],
+    "restyle_money": [
+     0,
+     139
+    ],
+    "extreme_values": [
+     0,
+     139
+    ],
+    "reorder_events": [
+     1,
+     142
+    ],
+    "swap_lang": [
+     5,
+     141
+    ],
+    "shuffle_values": [
+     0,
+     150
+    ],
+    "change_case": [
+     0,
+     134
+    ],
+    "duplicate_value": [
+     0,
+     127
+    ],
+    "restyle_dates": [
+     0,
+     132
+    ],
+    "repick_templates": [
+     4,
+     143
+    ],
+    "reverse_values": [
+     0,
+     114
+    ]
+   },
+   "select=nearest|abstain=require|seg=clause|filters=no": {
+    "drop_target": [
+     3,
+     138
+    ],
+    "add_distractor": [
+     5,
+     131
+    ],
+    "change_case": [
+     0,
+     134
+    ],
+    "reorder_events": [
+     0,
+     128
+    ],
+    "shuffle_values": [
+     0,
+     139
+    ],
+    "restyle_dates": [
+     0,
+     133
+    ],
+    "reverse_values": [
+     0,
+     136
+    ],
+    "change_connectors": [
+     0,
+     120
+    ],
+    "restyle_money": [
+     0,
+     117
+    ],
+    "swap_lang": [
+     3,
+     136
+    ],
+    "duplicate_value": [
+     0,
+     141
+    ],
+    "extreme_values": [
+     0,
+     117
+    ],
+    "repick_templates": [
+     0,
+     122
+    ]
+   },
+   "select=first|abstain=require|seg=clause|filters=yes": {
+    "duplicate_value": [
+     0,
+     147
+    ],
+    "change_connectors": [
+     0,
+     122
+    ],
+    "extreme_values": [
+     0,
+     127
+    ],
+    "reorder_events": [
+     1,
+     133
+    ],
+    "add_distractor": [
+     6,
+     133
+    ],
+    "swap_lang": [
+     5,
+     123
+    ],
+    "restyle_money": [
+     0,
+     141
+    ],
+    "repick_templates": [
+     6,
+     123
+    ],
+    "change_case": [
+     0,
+     125
+    ],
+    "reverse_values": [
+     0,
+     145
+    ],
+    "shuffle_values": [
+     0,
+     126
+    ],
+    "restyle_dates": [
+     0,
+     134
+    ],
+    "drop_target": [
+     2,
+     140
+    ]
+   },
+   "select=last|abstain=require|seg=none|filters=yes": {
+    "repick_templates": [
+     9,
+     42
+    ],
+    "duplicate_value": [
+     0,
+     37
+    ],
+    "extreme_values": [
+     0,
+     42
+    ],
+    "shuffle_values": [
+     0,
+     43
+    ],
+    "restyle_dates": [
+     0,
+     42
+    ],
+    "reverse_values": [
+     0,
+     52
+    ],
+    "change_connectors": [
+     0,
+     45
+    ],
+    "swap_lang": [
+     4,
+     46
+    ],
+    "restyle_money": [
+     0,
+     49
+    ],
+    "add_distractor": [
+     3,
+     35
+    ],
+    "change_case": [
+     0,
+     42
+    ],
+    "drop_target": [
+     3,
+     34
+    ],
+    "reorder_events": [
+     4,
+     33
+    ]
+   },
+   "select=min|abstain=require|seg=none|filters=yes": {
+    "reverse_values": [
+     2,
+     33
+    ],
+    "restyle_dates": [
+     0,
+     44
+    ],
+    "reorder_events": [
+     1,
+     39
+    ],
+    "swap_lang": [
+     6,
+     53
+    ],
+    "extreme_values": [
+     0,
+     45
+    ],
+    "drop_target": [
+     3,
+     41
+    ],
+    "restyle_money": [
+     0,
+     46
+    ],
+    "change_connectors": [
+     0,
+     29
+    ],
+    "repick_templates": [
+     10,
+     45
+    ],
+    "add_distractor": [
+     4,
+     38
+    ],
+    "duplicate_value": [
+     0,
+     42
+    ],
+    "shuffle_values": [
+     3,
+     50
+    ],
+    "change_case": [
+     0,
+     47
+    ]
+   },
+   "select=first|abstain=require|seg=none|filters=yes": {
+    "repick_templates": [
+     0,
+     88
+    ],
+    "duplicate_value": [
+     0,
+     98
+    ],
+    "restyle_money": [
+     0,
+     107
+    ],
+    "swap_lang": [
+     0,
+     92
+    ],
+    "reverse_values": [
+     0,
+     104
+    ],
+    "add_distractor": [
+     0,
+     106
+    ],
+    "change_case": [
+     0,
+     85
+    ],
+    "extreme_values": [
+     0,
+     86
+    ],
+    "shuffle_values": [
+     0,
+     90
+    ],
+    "reorder_events": [
+     0,
+     98
+    ],
+    "change_connectors": [
+     0,
+     112
+    ],
+    "drop_target": [
+     0,
+     77
+    ],
+    "restyle_dates": [
+     0,
+     90
+    ]
+   },
+   "select=nearest|abstain=require|seg=none|filters=yes": {
+    "reverse_values": [
+     0,
+     45
+    ],
+    "restyle_dates": [
+     0,
+     34
+    ],
+    "extreme_values": [
+     0,
+     46
+    ],
+    "duplicate_value": [
+     0,
+     44
+    ],
+    "add_distractor": [
+     0,
+     43
+    ],
+    "reorder_events": [
+     0,
+     41
+    ],
+    "change_connectors": [
+     0,
+     31
+    ],
+    "swap_lang": [
+     0,
+     54
+    ],
+    "repick_templates": [
+     0,
+     55
+    ],
+    "change_case": [
+     0,
+     37
+    ],
+    "drop_target": [
+     0,
+     37
+    ],
+    "shuffle_values": [
+     0,
+     43
+    ],
+    "restyle_money": [
+     0,
+     48
+    ]
+   },
+   "select=nearest|abstain=never|seg=none|filters=no": {
+    "reverse_values": [
+     0,
+     46
+    ],
+    "restyle_dates": [
+     0,
+     39
+    ],
+    "repick_templates": [
+     0,
+     49
+    ],
+    "drop_target": [
+     0,
+     48
+    ],
+    "swap_lang": [
+     0,
+     48
+    ],
+    "shuffle_values": [
+     0,
+     49
+    ],
+    "reorder_events": [
+     0,
+     47
+    ],
+    "restyle_money": [
+     0,
+     49
+    ],
+    "change_connectors": [
+     0,
+     44
+    ],
+    "add_distractor": [
+     0,
+     50
+    ],
+    "extreme_values": [
+     0,
+     37
+    ],
+    "change_case": [
+     0,
+     39
+    ],
+    "duplicate_value": [
+     0,
+     38
+    ]
+   }
+  }
+ },
+ "E17": {
+  "best": {
+   "engine": "coevo_evolved",
+   "sufficiency": false,
+   "staged_eps": null,
+   "simplify": false,
+   "value_delta": 0.0
+  },
+  "objective": 0.80992,
+  "signal_tasks": [
+   "deadline",
+   "decision",
+   "fee"
+  ],
+  "visible_spread": {
+   "deadline": 0.1399999999999999,
+   "decision": 0.12,
+   "fee": 0.31999999999999995
+  },
+  "n_structures": 84,
+  "top5": [
+   {
+    "structure": {
+     "engine": "coevo_evolved",
+     "sufficiency": false,
+     "staged_eps": null,
+     "simplify": false,
+     "value_delta": 0.0
+    },
+    "objective": 0.80992
+   },
+   {
+    "structure": {
+     "engine": "coevo_evolved",
+     "sufficiency": false,
+     "staged_eps": null,
+     "simplify": false,
+     "value_delta": 0.02
+    },
+    "objective": 0.80992
+   },
+   {
+    "structure": {
+     "engine": "coevo_evolved",
+     "sufficiency": false,
+     "staged_eps": null,
+     "simplify": true,
+     "value_delta": null
+    },
+    "objective": 0.8089
+   },
+   {
+    "structure": {
+     "engine": "coevo_evolved",
+     "sufficiency": false,
+     "staged_eps": null,
+     "simplify": true,
+     "value_delta": 0.0
+    },
+    "objective": 0.80822
+   },
+   {
+    "structure": {
+     "engine": "coevo_evolved",
+     "sufficiency": false,
+     "staged_eps": null,
+     "simplify": true,
+     "value_delta": 0.02
+    },
+    "objective": 0.80822
+   }
+  ],
+  "reference": {
+   "always_evolve_coevo_evolved": 0.76891,
+   "always_cegis": 0.7555
+  },
+  "mean_policy_overhead_cpu_s": 0.372,
+  "runs": {
+   "deadline:100": {
+    "h_visible": 0.6367,
+    "h_weak": [
+     "add_distractor+drop_target|FALSE_POSITIVE",
+     "add_distractor+swap_lang|WRONG"
+    ],
+    "engines": {
+     "cegis": [
+      0.7
+     ],
+     "coevo_evolved": [
+      0.7533,
+      0.7767,
+      0.7767,
+      0.7767
+     ],
+     "coevo_conditioned": [
+      0.7167,
+      0.7167,
+      0.7167,
+      0.7167
+     ]
+    }
+   },
+   "deadline:101": {
+    "h_visible": 0.6367,
+    "h_weak": [
+     "add_distractor+swap_lang|WRONG"
+    ],
+    "engines": {
+     "cegis": [
+      0.7
+     ],
+     "coevo_evolved": [
+      0.7533,
+      0.7767,
+      0.7767,
+      0.7767
+     ],
+     "coevo_conditioned": [
+      0.72,
+      0.72,
+      0.72,
+      0.72
+     ]
+    }
+   },
+   "decision:100": {
+    "h_visible": 0.64,
+    "h_weak": [],
+    "engines": {
+     "cegis": [
+      0.7367
+     ],
+     "coevo_evolved": [
+      0.64,
+      0.64,
+      0.7367,
+      0.76
+     ],
+     "coevo_conditioned": [
+      0.7367,
+      0.7367,
+      0.7367,
+      0.7367
+     ]
+    }
+   },
+   "decision:101": {
+    "h_visible": 0.64,
+    "h_weak": [],
+    "engines": {
+     "cegis": [
+      0.76
+     ],
+     "coevo_evolved": [
+      0.76,
+      0.76,
+      0.76,
+      0.76
+     ],
+     "coevo_conditioned": [
+      0.76,
+      0.76,
+      0.76,
+      0.76
+     ]
+    }
+   },
+   "fee:100": {
+    "h_visible": 0.9733,
+    "h_weak": [
+     "swap_lang|MISS"
+    ],
+    "engines": {
+     "cegis": [
+      1.0
+     ],
+     "coevo_evolved": [
+      0.8533,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "coevo_conditioned": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "fee:101": {
+    "h_visible": 0.9733,
+    "h_weak": [
+     "swap_lang|MISS"
+    ],
+    "engines": {
+     "cegis": [
+      0.83
+     ],
+     "coevo_evolved": [
+      0.93,
+      0.68,
+      0.68,
+      0.68
+     ],
+     "coevo_conditioned": [
+      0.8533,
+      0.8533,
+      0.8533,
+      0.8533
+     ]
+    }
+   }
+  }
+ },
+ "E18": {
+  "budget_cpu_s": 3.0,
+  "rows": [
+   {
+    "config": "simple_heuristic",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 0.093,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 0.003,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 0.003,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 11.294,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "keep_seg",
+       "$TARGET"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 6.564,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "keep_seg",
+       "$TARGET"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 9.648,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 2.696,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 894807,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 3.278,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895286,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 3.12,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895284,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 2.793,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_bound",
+       "TUITION"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_deadline_1"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851424,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 2.629,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "drop_prev",
+       "TUITION"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_prev",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851806,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 2.954,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_seg",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851392,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 3.476,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_seg",
+       "DEPOSIT"
+      ],
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148735,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 3.175,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148529,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 3.522,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148379,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 3.196,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_seg",
+       "DEPOSIT"
+      ],
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207398,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 2.866,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207240,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 3.116,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_seg",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207716,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 3.456,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_prev",
+       "FROM"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234320,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 1.657,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 233929,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 3.349,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "drop_prev",
+       "FROM"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234484,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deadline",
+    "seed": 0,
+    "cpu_s": 3.926,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deadline",
+    "seed": 1,
+    "cpu_s": 3.892,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_prev",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.54,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 1.0,
+     "material": [
+      "absent"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deadline",
+    "seed": 2,
+    "cpu_s": 4.037,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_seg",
+       "MINED_POS_deadline_1"
+      ],
+      [
+       "drop_bound",
+       "FROM"
+      ],
+      [
+       "drop_seg",
+       "DEPOSIT"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deadline_1"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.606,
+     "wrong": 0.0,
+     "incumbent_acc": 0.564,
+     "simple_acc": 0.596,
+     "max_flip": 0.8608,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 0.086,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 0.001,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 4.965,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 5.157,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 5.174,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.752,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 2.811,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895293,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.788,
+     "wrong": 0.028,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.8673,
+     "material": [
+      "add_distractor",
+      "shuffle_values"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 3.017,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 894983,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 2.976,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895293,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 2.935,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_2"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851843,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 2.671,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 850985,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 2.839,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_2"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851226,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 3.23,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_2"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148692,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 3.244,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "drop_prev",
+       "TO"
+      ],
+      [
+       "drop_bound",
+       "START"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148720,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 3.187,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_3"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148144,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 3.004,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_2"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207824,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 2.675,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207631,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 3.076,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_3"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207870,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 2.152,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_2"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234381,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 3.906,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234021,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 2.872,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234462,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "decision",
+    "seed": 0,
+    "cpu_s": 3.554,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_2"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "decision",
+    "seed": 1,
+    "cpu_s": 3.344,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_decision_1"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_1"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "USEFUL_DISCOVERY_V3",
+     "acc": 0.816,
+     "wrong": 0.0,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7245,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "decision",
+    "seed": 2,
+    "cpu_s": 3.751,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_decision_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_decision_3"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.806,
+     "wrong": 0.01,
+     "incumbent_acc": 0.752,
+     "simple_acc": 0.752,
+     "max_flip": 0.7755,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 0.062,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.874,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.874,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.874,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 3.246,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.89,
+     "wrong": 0.11,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3704,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.3704,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 3.258,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.89,
+     "wrong": 0.11,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3704,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.3704,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 3.291,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": []
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.89,
+     "wrong": 0.11,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3704,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.3704,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 2.549,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895299,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.958,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0741,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.12,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895227,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.89,
+     "wrong": 0.11,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3704,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.3704,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 2.357,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895291,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.878,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3951,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 2.372,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_fee_1"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851837,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.878,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3951,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.512,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851609,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.022,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0536,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0741,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 2.343,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_fee_2"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851538,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.958,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0741,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 2.656,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148717,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.954,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0988,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.399,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148698,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.878,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3951,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 2.535,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148728,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.878,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.3951,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 2.063,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207328,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.954,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0988,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.13,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_2"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207354,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.958,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0741,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 1.96,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207293,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.874,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4198,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 3.213,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234466,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.022,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0536,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0741,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.952,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234096,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.022,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0536,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0741,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 1.976,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_fee_2"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234472,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.878,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0247,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "fee",
+    "seed": 0,
+    "cpu_s": 2.476,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.874,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "fee",
+    "seed": 1,
+    "cpu_s": 2.451,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_fee_2"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.958,
+     "wrong": 0.01,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.0741,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.0617,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "fee",
+    "seed": 2,
+    "cpu_s": 2.554,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.874,
+     "wrong": 0.0,
+     "incumbent_acc": 0.768,
+     "simple_acc": 0.874,
+     "max_flip": 0.4815,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 0.059,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 0.001,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 3.129,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 3.068,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 3.06,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 2.257,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895289,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 2.246,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895169,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.234,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895308,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 2.044,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851334,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [
+      "add_distractor"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 1.942,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_deposit_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851811,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [
+      "add_distractor"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.072,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$VETO"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851565,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.862,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.6923,
+     "material": [
+      "absent",
+      "add_distractor"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 2.388,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148725,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.95,
+     "wrong": 0.028,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3333,
+     "material": [
+      "absent",
+      "add_distractor",
+      "shuffle_values"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 2.383,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148382,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [
+      "add_distractor"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.312,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148216,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 1.803,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_prev",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_deposit_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207627,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 2.107,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_deposit_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207799,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.183,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_prev",
+       "$VETO"
+      ],
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207438,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [
+      "add_distractor"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 2.793,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234472,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.966,
+     "wrong": 0.012,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 2.726,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234296,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.85,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234479,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.946,
+     "wrong": 0.032,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.3714,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deposit",
+    "seed": 0,
+    "cpu_s": 2.265,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deposit",
+    "seed": 1,
+    "cpu_s": 2.401,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "deposit",
+    "seed": 2,
+    "cpu_s": 2.595,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.978,
+     "wrong": 0.0,
+     "incumbent_acc": 0.978,
+     "simple_acc": 0.946,
+     "max_flip": 0.1154,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 0.081,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 0.003,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 5.888,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "keep_bound",
+       "$TARGET"
+      ],
+      [
+       "drop_seg",
+       "NOTIFY"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.724,
+     "wrong": 0.032,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 1.0,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0865,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 6.167,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "drop_seg",
+       "NOTIFY"
+      ],
+      [
+       "keep_bound",
+       "$TARGET"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.724,
+     "wrong": 0.032,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 1.0,
+     "material": [
+      "add_distractor",
+      "shuffle_values"
+     ],
+     "absent_fp": 0.0865,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 5.825,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "never"
+     ],
+     "filters": [
+      [
+       "keep_bound",
+       "$TARGET"
+      ],
+      [
+       "drop_seg",
+       "NOTIFY"
+      ]
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.724,
+     "wrong": 0.032,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 1.0,
+     "material": [
+      "add_distractor",
+      "shuffle_values"
+     ],
+     "absent_fp": 0.0865,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 3.012,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "filters": [
+      [
+       "drop_bound",
+       "MINED_NEG_start_1"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "MINED_POS_start_1"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895289,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 2.634,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "MINED_NEG_start_1"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895102,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 2.676,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "MINED_NEG_start_1"
+      ],
+      [
+       "keep_seg",
+       "MINED_POS_start_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_start_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895288,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 1.846,
+    "program": {
+     "seg": "clause",
+     "bind": "preceding",
+     "filters": [
+      [
+       "drop_bound",
+       "MINED_NEG_start_1"
+      ],
+      [
+       "keep_prev",
+       "$TARGET"
+      ]
+     ],
+     "select": [
+      "min"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851100,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 2.633,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_start_1"
+      ],
+      [
+       "keep_bound",
+       "MINED_POS_start_1"
+      ]
+     ],
+     "select": [
+      "max"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851840,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.718,
+     "wrong": 0.038,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.9231,
+     "material": [
+      "change_connectors"
+     ],
+     "absent_fp": 0.0865,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 1.768,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_start_1"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851260,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.706,
+     "wrong": 0.05,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.9135,
+     "material": [
+      "add_distractor"
+     ],
+     "absent_fp": 0.0865,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 2.673,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_seg",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148578,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.066,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.8846,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.1154,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 3.073,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "TO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148387,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 2.835,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "NOTIFY"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148628,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 2.115,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_seg",
+       "$VETO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207859,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.066,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.8846,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.1154,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 2.978,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "TO"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207381,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 2.7,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "NOTIFY"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207184,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 3.682,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_seg",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "MINED_NEG_start_1"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234469,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.064,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.8942,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.1058,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 2.984,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_bound",
+       "$VETO"
+      ],
+      [
+       "drop_seg",
+       "$VETO"
+      ],
+      [
+       "keep_prev",
+       "$TARGET"
+      ]
+     ],
+     "select": [
+      "last"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234371,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 3.573,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "drop_seg",
+       "$VETO"
+      ],
+      [
+       "drop_prev",
+       "MINED_NEG_start_1"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234395,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "start",
+    "seed": 0,
+    "cpu_s": 2.406,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "start",
+    "seed": 1,
+    "cpu_s": 3.451,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "start",
+    "seed": 2,
+    "cpu_s": 3.383,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "kept heuristic: research did not pay",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.696,
+     "wrong": 0.068,
+     "incumbent_acc": 0.738,
+     "simple_acc": 0.696,
+     "max_flip": 0.875,
+     "material": [
+      "reorder_events"
+     ],
+     "absent_fp": 0.125,
+     "failed_checks": [
+      "abstains_when_answer_absent",
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive",
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 0.077,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "simple_heuristic",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 0.002,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 4.064,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 3.871,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "standard_evolution_ga",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 3.917,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 3733800,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 3.254,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895307,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 3.371,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895053,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "cegis",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 3.26,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 895304,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 2.57,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "MINED_POS_interview_1"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851857,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 2.915,
+    "program": {
+     "seg": "none",
+     "bind": "preceding",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851574,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 2.467,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 851128,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 2.906,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148712,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 2.735,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_interview_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148668,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.668,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 2.825,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 148494,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 2.809,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207318,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 2.286,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_interview_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207443,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.668,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 2.208,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 207856,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 3.501,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 233907,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 3.385,
+    "program": {
+     "seg": "clause",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_bound",
+       "MINED_POS_interview_1"
+      ]
+     ],
+     "select": [
+      "nearest",
+      "$TARGET"
+     ],
+     "abstain": [
+      "never"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 234031,
+    "fresh": {
+     "verdict": "VERIFIED_V3",
+     "acc": 0.796,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6187,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": []
+    }
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 3.294,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "case_evals": 233931,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.754,
+     "wrong": 0.042,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.7698,
+     "material": [
+      "add_distractor",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_more_confident_wrong_answers",
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "interview",
+    "seed": 0,
+    "cpu_s": 2.89,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "interview",
+    "seed": 1,
+    "cpu_s": 2.811,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [
+      [
+       "keep_prev",
+       "MINED_POS_interview_1"
+      ]
+     ],
+     "select": [
+      "first"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.668,
+     "wrong": 0.0,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 1.0,
+     "material": [],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "fresh_gain",
+      "fresh_gain_ci_lower_bound_positive"
+     ]
+    }
+   },
+   {
+    "config": "adaptive_policy",
+    "task": "interview",
+    "seed": 2,
+    "cpu_s": 2.649,
+    "program": {
+     "seg": "none",
+     "bind": "nearest",
+     "filters": [],
+     "select": [
+      "nearest",
+      "MINED_POS_interview_1"
+     ],
+     "abstain": [
+      "require",
+      "$TARGET"
+     ]
+    },
+    "rep": "R1",
+    "decision": "researched program",
+    "rounds_run": 4,
+    "fresh": {
+     "verdict": "REJECTED",
+     "acc": 0.79,
+     "wrong": 0.006,
+     "incumbent_acc": 0.668,
+     "simple_acc": 0.79,
+     "max_flip": 0.6403,
+     "material": [
+      "add_distractor",
+      "change_connectors",
+      "reorder_events"
+     ],
+     "absent_fp": 0.0,
+     "failed_checks": [
+      "no_new_material_weakness"
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "all_tasks": {
+    "simple_heuristic": {
+     "runs": 18,
+     "fresh_acc": 0.7837,
+     "wrong_rate": 0.0113,
+     "gain_over_incumbent": 0.039,
+     "gain_over_simple_heuristic": 0.008,
+     "mean_max_flip": 0.6586,
+     "mean_material_weaknesses": 0.167,
+     "verified_v3": 6,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 0.027,
+     "cpu_s_max": 0.093,
+     "gain_over_incumbent_per_cpu_hour": 5232.3,
+     "gain_over_simple_per_cpu_hour": 1073.3,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "standard_evolution_ga": {
+     "runs": 18,
+     "fresh_acc": 0.7787,
+     "wrong_rate": 0.036,
+     "gain_over_incumbent": 0.034,
+     "gain_over_simple_heuristic": 0.003,
+     "mean_max_flip": 0.7287,
+     "mean_material_weaknesses": 1.333,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 5.088,
+     "cpu_s_max": 11.294,
+     "gain_over_incumbent_per_cpu_hour": 24.1,
+     "gain_over_simple_per_cpu_hour": 2.1,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "cegis": {
+     "runs": 18,
+     "fresh_acc": 0.7826,
+     "wrong_rate": 0.0324,
+     "gain_over_incumbent": 0.0379,
+     "gain_over_simple_heuristic": 0.0069,
+     "mean_max_flip": 0.6626,
+     "mean_material_weaknesses": 1.167,
+     "verified_v3": 2,
+     "useful_discoveries_v3": 2,
+     "cpu_s_mean": 2.77,
+     "cpu_s_max": 3.371,
+     "gain_over_incumbent_per_cpu_hour": 49.2,
+     "gain_over_simple_per_cpu_hour": 9.0,
+     "useful_discoveries_per_cpu_hour": 144.4,
+     "decisions": {}
+    },
+    "fixed_adversarial": {
+     "runs": 18,
+     "fresh_acc": 0.7984,
+     "wrong_rate": 0.0129,
+     "gain_over_incumbent": 0.0538,
+     "gain_over_simple_heuristic": 0.0228,
+     "mean_max_flip": 0.6011,
+     "mean_material_weaknesses": 0.611,
+     "verified_v3": 5,
+     "useful_discoveries_v3": 2,
+     "cpu_s_mean": 2.461,
+     "cpu_s_max": 2.954,
+     "gain_over_incumbent_per_cpu_hour": 78.7,
+     "gain_over_simple_per_cpu_hour": 33.3,
+     "useful_discoveries_per_cpu_hour": 162.5,
+     "decisions": {}
+    },
+    "v2_coevolution": {
+     "runs": 18,
+     "fresh_acc": 0.7801,
+     "wrong_rate": 0.0176,
+     "gain_over_incumbent": 0.0354,
+     "gain_over_simple_heuristic": 0.0044,
+     "mean_max_flip": 0.6391,
+     "mean_material_weaknesses": 1.389,
+     "verified_v3": 1,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 2.864,
+     "cpu_s_max": 3.522,
+     "gain_over_incumbent_per_cpu_hour": 44.6,
+     "gain_over_simple_per_cpu_hour": 5.6,
+     "useful_discoveries_per_cpu_hour": 69.8,
+     "decisions": {}
+    },
+    "v2_coevolution_efficient": {
+     "runs": 18,
+     "fresh_acc": 0.7889,
+     "wrong_rate": 0.0167,
+     "gain_over_incumbent": 0.0442,
+     "gain_over_simple_heuristic": 0.0132,
+     "mean_max_flip": 0.6028,
+     "mean_material_weaknesses": 1.167,
+     "verified_v3": 1,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 2.515,
+     "cpu_s_max": 3.196,
+     "gain_over_incumbent_per_cpu_hour": 63.3,
+     "gain_over_simple_per_cpu_hour": 18.9,
+     "useful_discoveries_per_cpu_hour": 79.5,
+     "decisions": {}
+    },
+    "conditioned_coevolution_efficient": {
+     "runs": 18,
+     "fresh_acc": 0.7936,
+     "wrong_rate": 0.0224,
+     "gain_over_incumbent": 0.0489,
+     "gain_over_simple_heuristic": 0.0179,
+     "mean_max_flip": 0.6191,
+     "mean_material_weaknesses": 0.833,
+     "verified_v3": 4,
+     "useful_discoveries_v3": 3,
+     "cpu_s_mean": 3.018,
+     "cpu_s_max": 3.906,
+     "gain_over_incumbent_per_cpu_hour": 58.3,
+     "gain_over_simple_per_cpu_hour": 21.3,
+     "useful_discoveries_per_cpu_hour": 198.8,
+     "decisions": {}
+    },
+    "adaptive_policy": {
+     "runs": 18,
+     "fresh_acc": 0.7864,
+     "wrong_rate": 0.0137,
+     "gain_over_incumbent": 0.0418,
+     "gain_over_simple_heuristic": 0.0108,
+     "mean_max_flip": 0.627,
+     "mean_material_weaknesses": 0.833,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 3.046,
+     "cpu_s_max": 4.037,
+     "gain_over_incumbent_per_cpu_hour": 49.4,
+     "gain_over_simple_per_cpu_hour": 12.7,
+     "useful_discoveries_per_cpu_hour": 65.7,
+     "decisions": {
+      "researched program": 10,
+      "kept heuristic: research did not pay": 8
+     }
+    }
+   },
+   "meta_train": {
+    "simple_heuristic": {
+     "runs": 9,
+     "fresh_acc": 0.744,
+     "wrong_rate": 0.0,
+     "gain_over_incumbent": 0.0493,
+     "gain_over_simple_heuristic": 0.0033,
+     "mean_max_flip": 0.7808,
+     "mean_material_weaknesses": 0.0,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 0.028,
+     "cpu_s_max": 0.093,
+     "gain_over_incumbent_per_cpu_hour": 6292.9,
+     "gain_over_simple_per_cpu_hour": 425.2,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "standard_evolution_ga": {
+     "runs": 9,
+     "fresh_acc": 0.7493,
+     "wrong_rate": 0.0367,
+     "gain_over_incumbent": 0.0547,
+     "gain_over_simple_heuristic": 0.0087,
+     "mean_max_flip": 0.7437,
+     "mean_material_weaknesses": 0.667,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 5.844,
+     "cpu_s_max": 11.294,
+     "gain_over_incumbent_per_cpu_hour": 33.7,
+     "gain_over_simple_per_cpu_hour": 5.3,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "cegis": {
+     "runs": 9,
+     "fresh_acc": 0.7664,
+     "wrong_rate": 0.0176,
+     "gain_over_incumbent": 0.0718,
+     "gain_over_simple_heuristic": 0.0258,
+     "mean_max_flip": 0.6531,
+     "mean_material_weaknesses": 0.778,
+     "verified_v3": 2,
+     "useful_discoveries_v3": 2,
+     "cpu_s_mean": 2.769,
+     "cpu_s_max": 3.278,
+     "gain_over_incumbent_per_cpu_hour": 93.3,
+     "gain_over_simple_per_cpu_hour": 33.5,
+     "useful_discoveries_per_cpu_hour": 288.9,
+     "decisions": {}
+    },
+    "fixed_adversarial": {
+     "runs": 9,
+     "fresh_acc": 0.7856,
+     "wrong_rate": 0.0058,
+     "gain_over_incumbent": 0.0909,
+     "gain_over_simple_heuristic": 0.0449,
+     "mean_max_flip": 0.5922,
+     "mean_material_weaknesses": 0.556,
+     "verified_v3": 2,
+     "useful_discoveries_v3": 2,
+     "cpu_s_mean": 2.672,
+     "cpu_s_max": 2.954,
+     "gain_over_incumbent_per_cpu_hour": 122.5,
+     "gain_over_simple_per_cpu_hour": 60.5,
+     "useful_discoveries_per_cpu_hour": 299.4,
+     "decisions": {}
+    },
+    "v2_coevolution": {
+     "runs": 9,
+     "fresh_acc": 0.7582,
+     "wrong_rate": 0.0056,
+     "gain_over_incumbent": 0.0636,
+     "gain_over_simple_heuristic": 0.0176,
+     "mean_max_flip": 0.6695,
+     "mean_material_weaknesses": 1.0,
+     "verified_v3": 1,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 3.047,
+     "cpu_s_max": 3.522,
+     "gain_over_incumbent_per_cpu_hour": 75.1,
+     "gain_over_simple_per_cpu_hour": 20.7,
+     "useful_discoveries_per_cpu_hour": 131.3,
+     "decisions": {}
+    },
+    "v2_coevolution_efficient": {
+     "runs": 9,
+     "fresh_acc": 0.774,
+     "wrong_rate": 0.0056,
+     "gain_over_incumbent": 0.0793,
+     "gain_over_simple_heuristic": 0.0333,
+     "mean_max_flip": 0.6211,
+     "mean_material_weaknesses": 0.889,
+     "verified_v3": 1,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 2.676,
+     "cpu_s_max": 3.196,
+     "gain_over_incumbent_per_cpu_hour": 106.7,
+     "gain_over_simple_per_cpu_hour": 44.8,
+     "useful_discoveries_per_cpu_hour": 149.5,
+     "decisions": {}
+    },
+    "conditioned_coevolution_efficient": {
+     "runs": 9,
+     "fresh_acc": 0.7816,
+     "wrong_rate": 0.0049,
+     "gain_over_incumbent": 0.0869,
+     "gain_over_simple_heuristic": 0.0409,
+     "mean_max_flip": 0.6093,
+     "mean_material_weaknesses": 0.556,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 3,
+     "cpu_s_mean": 2.837,
+     "cpu_s_max": 3.906,
+     "gain_over_incumbent_per_cpu_hour": 110.3,
+     "gain_over_simple_per_cpu_hour": 51.9,
+     "useful_discoveries_per_cpu_hour": 423.0,
+     "decisions": {}
+    },
+    "adaptive_policy": {
+     "runs": 9,
+     "fresh_acc": 0.7651,
+     "wrong_rate": 0.0033,
+     "gain_over_incumbent": 0.0704,
+     "gain_over_simple_heuristic": 0.0244,
+     "mean_max_flip": 0.6705,
+     "mean_material_weaknesses": 0.667,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 1,
+     "cpu_s_mean": 3.332,
+     "cpu_s_max": 4.037,
+     "gain_over_incumbent_per_cpu_hour": 76.1,
+     "gain_over_simple_per_cpu_hour": 26.4,
+     "useful_discoveries_per_cpu_hour": 120.1,
+     "decisions": {
+      "researched program": 7,
+      "kept heuristic: research did not pay": 2
+     }
+    }
+   },
+   "unseen": {
+    "simple_heuristic": {
+     "runs": 9,
+     "fresh_acc": 0.8233,
+     "wrong_rate": 0.0227,
+     "gain_over_incumbent": 0.0287,
+     "gain_over_simple_heuristic": 0.0127,
+     "mean_max_flip": 0.5364,
+     "mean_material_weaknesses": 0.333,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 0.025,
+     "cpu_s_max": 0.081,
+     "gain_over_incumbent_per_cpu_hour": 4055.9,
+     "gain_over_simple_per_cpu_hour": 1792.1,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "standard_evolution_ga": {
+     "runs": 9,
+     "fresh_acc": 0.808,
+     "wrong_rate": 0.0353,
+     "gain_over_incumbent": 0.0133,
+     "gain_over_simple_heuristic": -0.0027,
+     "mean_max_flip": 0.7137,
+     "mean_material_weaknesses": 2.0,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 4.332,
+     "cpu_s_max": 6.167,
+     "gain_over_incumbent_per_cpu_hour": 11.1,
+     "gain_over_simple_per_cpu_hour": -2.2,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "cegis": {
+     "runs": 9,
+     "fresh_acc": 0.7987,
+     "wrong_rate": 0.0473,
+     "gain_over_incumbent": 0.004,
+     "gain_over_simple_heuristic": -0.012,
+     "mean_max_flip": 0.6721,
+     "mean_material_weaknesses": 1.556,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 2.772,
+     "cpu_s_max": 3.371,
+     "gain_over_incumbent_per_cpu_hour": 5.2,
+     "gain_over_simple_per_cpu_hour": -15.6,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "fixed_adversarial": {
+     "runs": 9,
+     "fresh_acc": 0.8113,
+     "wrong_rate": 0.02,
+     "gain_over_incumbent": 0.0167,
+     "gain_over_simple_heuristic": 0.0007,
+     "mean_max_flip": 0.6101,
+     "mean_material_weaknesses": 0.667,
+     "verified_v3": 3,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 2.251,
+     "cpu_s_max": 2.915,
+     "gain_over_incumbent_per_cpu_hour": 26.7,
+     "gain_over_simple_per_cpu_hour": 1.1,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "v2_coevolution": {
+     "runs": 9,
+     "fresh_acc": 0.802,
+     "wrong_rate": 0.0296,
+     "gain_over_incumbent": 0.0073,
+     "gain_over_simple_heuristic": -0.0087,
+     "mean_max_flip": 0.6088,
+     "mean_material_weaknesses": 1.778,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 2.681,
+     "cpu_s_max": 3.073,
+     "gain_over_incumbent_per_cpu_hour": 9.8,
+     "gain_over_simple_per_cpu_hour": -11.6,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "v2_coevolution_efficient": {
+     "runs": 9,
+     "fresh_acc": 0.8038,
+     "wrong_rate": 0.0278,
+     "gain_over_incumbent": 0.0091,
+     "gain_over_simple_heuristic": -0.0069,
+     "mean_max_flip": 0.5846,
+     "mean_material_weaknesses": 1.444,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 2.354,
+     "cpu_s_max": 2.978,
+     "gain_over_incumbent_per_cpu_hour": 13.9,
+     "gain_over_simple_per_cpu_hour": -10.5,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "conditioned_coevolution_efficient": {
+     "runs": 9,
+     "fresh_acc": 0.8056,
+     "wrong_rate": 0.04,
+     "gain_over_incumbent": 0.0109,
+     "gain_over_simple_heuristic": -0.0051,
+     "mean_max_flip": 0.629,
+     "mean_material_weaknesses": 1.111,
+     "verified_v3": 1,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 3.199,
+     "cpu_s_max": 3.682,
+     "gain_over_incumbent_per_cpu_hour": 12.3,
+     "gain_over_simple_per_cpu_hour": -5.8,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {}
+    },
+    "adaptive_policy": {
+     "runs": 9,
+     "fresh_acc": 0.8078,
+     "wrong_rate": 0.024,
+     "gain_over_incumbent": 0.0131,
+     "gain_over_simple_heuristic": -0.0029,
+     "mean_max_flip": 0.5835,
+     "mean_material_weaknesses": 1.0,
+     "verified_v3": 0,
+     "useful_discoveries_v3": 0,
+     "cpu_s_mean": 2.761,
+     "cpu_s_max": 3.451,
+     "gain_over_incumbent_per_cpu_hour": 17.1,
+     "gain_over_simple_per_cpu_hour": -3.8,
+     "useful_discoveries_per_cpu_hour": 0.0,
+     "decisions": {
+      "kept heuristic: research did not pay": 6,
+      "researched program": 3
+     }
+    }
+   }
+  }
+ },
+ "E16": {
+  "unseen": {
+   "fixed": {
+    "programs": 36,
+    "genuine_weaknesses": 22,
+    "cpu_s": 8.46,
+    "genuine_per_cpu_s": 2.601,
+    "fresh_material_precision": 0.857,
+    "fresh_material_recall": 0.316,
+    "tp": 12,
+    "fp": 2,
+    "fn": 26
+   },
+   "random": {
+    "programs": 36,
+    "genuine_weaknesses": 51,
+    "cpu_s": 10.2,
+    "genuine_per_cpu_s": 5.001,
+    "fresh_material_precision": 0.714,
+    "fresh_material_recall": 0.395,
+    "tp": 15,
+    "fp": 6,
+    "fn": 23
+   },
+   "evolved": {
+    "programs": 36,
+    "genuine_weaknesses": 46,
+    "cpu_s": 10.95,
+    "genuine_per_cpu_s": 4.202,
+    "fresh_material_precision": 0.857,
+    "fresh_material_recall": 0.316,
+    "tp": 12,
+    "fp": 2,
+    "fn": 26
+   },
+   "learned_flat_v2_style": {
+    "programs": 36,
+    "genuine_weaknesses": 12,
+    "cpu_s": 12.95,
+    "genuine_per_cpu_s": 0.926,
+    "fresh_material_precision": 0.714,
+    "fresh_material_recall": 0.132,
+    "tp": 5,
+    "fp": 2,
+    "fn": 33
+   },
+   "conditioned_v3": {
+    "programs": 36,
+    "genuine_weaknesses": 18,
+    "cpu_s": 11.25,
+    "genuine_per_cpu_s": 1.6,
+    "fresh_material_precision": 0.846,
+    "fresh_material_recall": 0.289,
+    "tp": 11,
+    "fp": 2,
+    "fn": 27
+   }
+  },
+  "meta_train_in_sample": {
+   "fixed": {
+    "programs": 50,
+    "genuine_weaknesses": 20,
+    "cpu_s": 15.05,
+    "genuine_per_cpu_s": 1.329,
+    "fresh_material_precision": 0.385,
+    "fresh_material_recall": 0.161,
+    "tp": 5,
+    "fp": 8,
+    "fn": 26
+   },
+   "random": {
+    "programs": 50,
+    "genuine_weaknesses": 34,
+    "cpu_s": 17.21,
+    "genuine_per_cpu_s": 1.976,
+    "fresh_material_precision": 0.3,
+    "fresh_material_recall": 0.194,
+    "tp": 6,
+    "fp": 14,
+    "fn": 25
+   },
+   "evolved": {
+    "programs": 50,
+    "genuine_weaknesses": 34,
+    "cpu_s": 18.4,
+    "genuine_per_cpu_s": 1.848,
+    "fresh_material_precision": 0.333,
+    "fresh_material_recall": 0.258,
+    "tp": 8,
+    "fp": 16,
+    "fn": 23
+   },
+   "learned_flat_v2_style": {
+    "programs": 50,
+    "genuine_weaknesses": 0,
+    "cpu_s": 20.61,
+    "genuine_per_cpu_s": 0.0,
+    "fresh_material_precision": null,
+    "fresh_material_recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 31
+   },
+   "conditioned_v3": {
+    "programs": 50,
+    "genuine_weaknesses": 11,
+    "cpu_s": 20.4,
+    "genuine_per_cpu_s": 0.539,
+    "fresh_material_precision": 0.222,
+    "fresh_material_recall": 0.065,
+    "tp": 2,
+    "fp": 7,
+    "fn": 29
+   }
+  }
+ },
+ "E19": {
+  "deadline": {
+   "runs": 21,
+   "meta_role": "meta-train",
+   "fresh_spread": 0.0,
+   "visible_spread": 0.183,
+   "spearman_visible_vs_fresh": null,
+   "spearman_dev_vs_fresh": null,
+   "spearman_neg_size_vs_fresh": null
+  },
+  "decision": {
+   "runs": 21,
+   "meta_role": "meta-train",
+   "fresh_spread": 0.0,
+   "visible_spread": 0.12,
+   "spearman_visible_vs_fresh": null,
+   "spearman_dev_vs_fresh": null,
+   "spearman_neg_size_vs_fresh": null
+  },
+  "deposit": {
+   "runs": 42,
+   "meta_role": "unseen",
+   "fresh_spread": 0.228,
+   "visible_spread": 0.187,
+   "spearman_visible_vs_fresh": 0.345,
+   "spearman_dev_vs_fresh": 0.427,
+   "spearman_neg_size_vs_fresh": -0.633
+  },
+  "fee": {
+   "runs": 21,
+   "meta_role": "meta-train",
+   "fresh_spread": 0.43,
+   "visible_spread": 0.173,
+   "spearman_visible_vs_fresh": -0.351,
+   "spearman_dev_vs_fresh": -0.504,
+   "spearman_neg_size_vs_fresh": -0.013
+  },
+  "interview": {
+   "runs": 42,
+   "meta_role": "unseen",
+   "fresh_spread": 0.323,
+   "visible_spread": 0.083,
+   "spearman_visible_vs_fresh": 0.991,
+   "spearman_dev_vs_fresh": 0.991,
+   "spearman_neg_size_vs_fresh": -0.585
+  },
+  "start": {
+   "runs": 42,
+   "meta_role": "unseen",
+   "fresh_spread": 0.168,
+   "visible_spread": 0.167,
+   "spearman_visible_vs_fresh": 0.552,
+   "spearman_dev_vs_fresh": 0.744,
+   "spearman_neg_size_vs_fresh": -0.174
+  }
+ },
+ "real_source_probe": {
+  "report_only": true,
+  "results": {
+   "deadline": {
+    "task": "deadline",
+    "label": "2027-02-16",
+    "label_status": "from the official timeline table; not confirmed by a person",
+    "candidates_parsed": 1,
+    "gold_among_candidates": false,
+    "answer": null,
+    "correct": false
+   },
+   "decision": {
+    "task": "decision",
+    "label": "2027-03-03",
+    "label_status": "from the official timeline table; not confirmed by a person",
+    "candidates_parsed": 1,
+    "gold_among_candidates": false,
+    "answer": null,
+    "correct": false
+   },
+   "start": {
+    "task": "start",
+    "label": "2027-03-08",
+    "label_status": "from the official timeline table; not confirmed by a person",
+    "candidates_parsed": 1,
+    "gold_among_candidates": false,
+    "answer": null,
+    "correct": false
+   }
+  }
+ },
+ "E20": {
+  "v1_gate (protected 400 + expert 43, one fixed set)": {
+   "independent_final_program": {
+    "E1 final + validation-selected (2 per run)": 186,
+    "E3 reuse": 20
+   },
+   "repeated_candidate_evaluation": {
+    "E5 four selection policies per run, all on the same protected set": 120
+   },
+   "repeated_candidate_selection": {
+    "E6 runner cycles: failed-check names fed the next cycle's paradigm choice; VERIFIED programs seeded the library": 9
+   },
+   "total_recorded": 335,
+   "not_recorded": "gate calls during v1 development and tests were not logged"
+  },
+  "v2_fresh_gate": {
+   "independent_final_program": 220,
+   "report_only_prediction_target": 12,
+   "discarded_before_fix": {
+    "E13 calls before the candidate-loading fix": 6
+   },
+   "gate_development": {
+    "baseline evaluations while building the gate (one-sided order check found)": 12
+   },
+   "total": 250,
+   "note": "E13 candidates had been selected by gate v1 on the v1 protected set; their v2 evaluation is independent of that selection. v2 fresh data was inspected while v2 was analysed and is now development data."
+  },
+  "v3_fresh_gate": {
+   "requests": 144,
+   "accesses": 86,
+   "duplicates_served_from_record": 58,
+   "accesses_by_purpose": {
+    "E18 final program adaptive_policy": 1,
+    "E18 final program cegis": 13,
+    "E18 final program conditioned_coevolution_efficient": 12,
+    "E18 final program fixed_adversarial": 18,
+    "E18 final program simple_heuristic": 6,
+    "E18 final program standard_evolution_ga": 12,
+    "E18 final program v2_coevolution": 16,
+    "E18 final program v2_coevolution_efficient": 8
+   },
+   "gate_development": [
+    {
+     "data": "first build of the v3 fresh file (superseded)",
+     "task": "interview",
+     "program": "nearest_target heuristic",
+     "purpose": "smoke test of the gate implementation; no gate rule changed afterwards"
+    },
+    {
+     "data": "first build (superseded)",
+     "event": "tests/test_autolab_v3.py found two template fragments shared with train/dev wording; two templates were reworded and the file rebuilt and re-pinned before any v3 research"
+    },
+    {
+     "data": "pinned build",
+     "task": "interview",
+     "program": "nearest_target heuristic",
+     "purpose": "tests/test_autolab_v3.py::test_gate_v3_output_is_aggregate_only (fixed program, every test run)"
+    }
+   ],
+   "tests": "tests/test_autolab_v3.py reads the gate file for pin/tamper checks and evaluates one fixed heuristic (no selection)"
+  }
+ },
+ "compute": {
+  "wall_s": 844.2,
+  "cpu_s": 843.3
+ }
+}

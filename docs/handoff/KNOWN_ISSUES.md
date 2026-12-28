@@ -371,11 +371,34 @@ real evidence packs. Any extractor change goes through normal review.
 categories, and gate v2 rejected it (shuffle flip 0.20, absent FP 0.60).
 **Status:** open. Proposed rule: accept only if re-detection finds no new genuine category. It was found with the
 fresh gate, so validate it on a new fresh family (a gate v3) before relying on it.
+**Update (Session 22):** gate v3 adds the rule as a gate check (no new material weakness on eight frozen
+relations). In AutoLab the matching rule is the policy's value check: it kept the heuristic 8 times, and all 8 were
+right by gate v3's criteria. Its decisions to evolve were mostly wrong (1 of 10 clearly paid), because visible data
+understates fresh weaknesses (`AUTOLAB_V3_REPORT.md` §5).
 
 ## 54. AutoLab recursive mechanism search did not transfer
 **Evidence:** E11. The meta-selected mechanism equals fixed evolution on unseen tasks (0.811) and is below adaptive
 co-evolution (0.872). The meta-learned operator prior also hid order weaknesses on unseen tasks (E10).
 **Status:** open, research. Likely cause: the meta-training tasks are dominated by lexical limits.
+**Update (Session 22): root cause measured.** On v2 fresh data, deadline and decision (meta-train) had zero outcome
+spread, and on fee the visible score was anti-correlated with fresh (ρ = −0.35). The v3 replacement, an operator
+prior keyed by program structure and counting replicated weaknesses only, beat the v2-style prior on unseen tasks
+but lost to a random challenger (1.6 vs 5.0 genuine weaknesses per CPU-second). No further meta layer was added.
+Still open.
+
+## 55. Production date parser cannot read the real CNCF LFX timeline (year-less dates)
+**Evidence:** AutoLab v3 real-source probe (`AUTOLAB_V3_REPORT.md` §1). On the official term page
+(`artifacts/real_sources/cncf-lfx-2027-term1/term-2027-01.md`), `find_dates` returns one date (`by January 27, 2027`).
+It returns none of the year-less timeline rows ("Wed, Feb 3 … Tue, Feb 16"). So no extractor program can answer
+deadline, decision or start from that page.
+**Status:** open, production. Labels for the page are not confirmed by a person (the real job is AWAITING_HUMAN).
+A fix (inferring the year from the term heading) is an extractor change for normal review; AutoLab must not make it.
+
+## 56. AutoLab equal-CPU budgets are approximate; GA overran
+**Evidence:** E18. The affine cost model under-predicts the genetic algorithm (mean 5.09 s against a 3.0 s budget,
+12 of 18 runs over 3.3 s). The adaptive policy's probes overran by up to 1.0 s.
+**Status:** open, research. GA still came last, so no conclusion changes. Fix the model (non-linear GA cost) before
+any further equal-CPU claim.
 
 ## Owner-listed categories — what is known
 

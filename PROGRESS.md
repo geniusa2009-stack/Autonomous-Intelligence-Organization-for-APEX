@@ -373,3 +373,20 @@ Full suite (868 collected, cloud container, not green) has 20 failures:
 `test_generated_reports_come_from_one_commit_with_the_current_code` failed after `ffda2f1` because the lab files
 were not in `docs/evidence/REPORT_REGENERATION_PENDING.json`. They are now listed there: no report reads them,
 and `apex-one reports` was not run.
+
+## Session 22: AutoLab v3, research efficiency and learning when not to evolve (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Why co-evolution cost 3.9× CPU | ROOT-CAUSED | challenger case-eval 714–823 µs vs inventor 6–10 µs; 66% of renders, 49% of featurisations, 75% of pool featurisations repeated |
+| Memoisation + pool-feature reuse | BUILT, VERIFIED | identical outputs in 120/120 runs; full co-evolution run CPU −40–48% |
+| Equal-CPU comparison (8 configs × 6 tasks × 3 seeds, gate v3) | DONE | fixed adversarial best research config (0.798, fewest material weaknesses); simple heuristic best on unseen tasks (0.823) |
+| Synthesised "when not to evolve" policy | PARTIAL | keep-heuristic decisions 8/8 right; evolve decisions 1/10 clearly paid; fewer weaknesses than its engine, not better than fixed adversarial |
+| v2 meta-learning failure | ROOT-CAUSED | zero fresh spread on 2 of 3 meta-train tasks; visible score anti-correlated on fee |
+| Structure-conditioned learning from failure | NO TRANSFER | beats v2-style prior, loses to a random challenger on unseen tasks; no new recursive layer |
+| Gate v3 (no new material weakness, beats-simple-heuristic) + access audit | BUILT | 86 accesses + 58 duplicates served from record; v1 had 9 in-loop selection accesses |
+| Real source (CNCF page) | REPORT-ONLY | production parser reads 1 date; year-less rows unread (#55) |
+
+Details: `docs/autolab/AUTOLAB_V3_REPORT.md`, `RESULTS_V3.json`, `REPRODUCIBILITY_V3.json`, `GATE_ACCESS_AUDIT.md`.
+New KNOWN_ISSUES #55, #56; #53 and #54 updated. Production code unchanged; `apex-one reports` not run (new lab files are
+listed in `docs/evidence/REPORT_REGENERATION_PENDING.json`).

@@ -64,8 +64,10 @@ class Lexicon:
         self.groups: dict[str, str] = dict(groups or BASE_GROUPS)
         self._re = {k: re.compile(v, re.I) for k, v in self.groups.items()}
         self.mined_terms: dict[str, list[str]] = {}
+        self.version = 0                   # bumped on every change (memo keys depend on it)
 
     def add(self, name: str, pattern: str) -> None:
+        self.version += 1
         self.groups[name] = pattern
         self._re[name] = re.compile(pattern, re.I)
 

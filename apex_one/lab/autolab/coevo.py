@@ -31,10 +31,13 @@ from apex_one.lab.autolab import dsl
 from apex_one.lab.autolab import scenario as SC
 from apex_one.lab.autolab import search as S
 from apex_one.lab.autolab.challenger import Challenger, Meter, error_type, predict
+from apex_one.lab.autolab.memo import Memo, NoMemo
 from apex_one.lab.autolab.metamorphic import OPS, apply, classify
 
 DEFAULT_MECHANISM = {"inventor": "cegis", "challenger": "evolved", "rounds": 4, "probe_share": 0.08,
                      "cap_per_category": 25, "selection": "pool", "reuse": False}
+# v3 efficiency switches: change CPU only, never results (verified against v2 outputs in tests/test_autolab_v3.py)
+EFFICIENCY = {"memo": False, "reuse_pool_features": False}
 RETIRE_AFTER = 2
 N_TRAIN, N_DEV, DATA_SEED = 600, 300, 0
 
@@ -54,7 +57,7 @@ def data(task_name: str, n_train: int = N_TRAIN, n_dev: int = N_DEV, seed: int =
     return out
 
 
-def dev_suite(task, dev_scn, per_op: int = 25) -> list:
+def dev_suite(task, dev_scn, per_op: int = 25, memo=None) -> list:
     """Visible robustness probe: every single operator applied to dev scenarios (valid results only)."""
     out = []
     for op in OPS:
@@ -62,7 +65,7 @@ def dev_suite(task, dev_scn, per_op: int = 25) -> list:
         for i, s in enumerate(dev_scn):
             if k >= per_op:
                 break
-            st, case = classify(s, apply([op], s, f"devsuite:{i}", task.field), task.field)
+            st, case = classify(s, apply([op], s, f"devsuite:{i}", task.field), task.field, memo)
             if st == "VALID":
                 out.append((op, case))
                 k += 1
@@ -74,11 +77,15 @@ def _acc(prog, rep, feats, task):
 
 
 def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_evals: int = 300,
-             library: dict | None = None, prior: dict | None = None, d=None) -> dict:
+             library: dict | None = None, prior: dict | None = None, d=None, efficiency: dict | None = None,
+             budget_case_evals: int | None = None, probe_units: int | None = None, on_round=None,
+             trace: bool = False) -> dict:
     """One research run on one task under one mechanism. `library` = capabilities from earlier tasks
     (programs + mined groups) used when mech['reuse']; `prior` = the learned Challenger's operator prior,
     updated in place (meta-learning across runs)."""
     mech = {**DEFAULT_MECHANISM, **(mech or {})}
+    eff = {**EFFICIENCY, **(efficiency or {})}
+    mm = Memo() if eff["memo"] else NoMemo()
     task = SC.ALL_TASKS[task_name]
     d = d or data(task_name)
     train_scn, train_cases = d["train"]
@@ -91,8 +98,8 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
             if g not in lex.groups:
                 lex.add(g, pat)
         seeds = [copy.deepcopy(p) for p in library.get("programs", [])]
-    total = budget_evals * len(train_cases)
-    suite = dev_suite(task, dev_scn)
+    total = budget_case_evals if budget_case_evals is not None else budget_evals * len(train_cases)
+    suite = dev_suite(task, dev_scn, memo=mm if eff["memo"] else None)
     n_select = 15 * (len(dev_cases) + len(suite)) if mech["selection"] == "robust" else 0
     t0 = time.process_time()
     rng = random.Random(f"research:{task_name}:{seed}:{json.dumps(mech, sort_keys=True)}")
@@ -105,15 +112,19 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
             for i, s in enumerate(train_scn):
                 if k >= mech["cap_per_category"]:
                     break
-                st, case = classify(s, apply([op], s, f"fixedaug:{i}", task.field), task.field)
+                st, case = classify(s, apply([op], s, f"fixedaug:{i}", task.field), task.field, mm if eff["memo"] else None)
                 if st == "VALID":
                     pool.append(case)
                     k += 1
     ch = None
-    if mech["challenger"] in ("random", "evolved", "learned"):
-        ch = Challenger(mech["challenger"], seed, prior=prior if prior is not None else {})
+    if mech["challenger"] in ("random", "evolved", "learned", "conditioned"):
+        ch = Challenger(mech["challenger"], seed, prior=prior if prior is not None else {},
+                        memo=mm if eff["memo"] else None)
     rounds = mech["rounds"] if ch else 1
     probe_budget = int(total * mech["probe_share"] / rounds) if ch else 0
+    if ch and probe_units is not None:          # v3 cost regime: the probe share is set in its own units
+        probe_budget = probe_units // max(1, rounds - 1)
+    pool_feats: list = []
     best, best_rep, archive = None, "R1", []
     fed: dict[str, list[int]] = {}
     retired: set[str] = set()
@@ -121,7 +132,11 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
         remaining = total - n_select - sum(counter.values())
         # the inventor's share of what is left is split evenly over the rounds still to run
         inv_budget = (remaining - probe_budget * (rounds - 1 - r)) // (rounds - r) if ch else remaining
-        feats = [dsl.featurize(c, task, lex) for c in pool]
+        if eff["reuse_pool_features"]:      # earlier features already carry every group mined since
+            pool_feats += [dsl.featurize(c, task, lex) for c in pool[len(pool_feats):]]
+            feats = list(pool_feats)
+        else:
+            feats = [dsl.featurize(c, task, lex) for c in pool]
         ev = S.Evaluator(feats, task, max(len(feats), inv_budget))
         if mech["inventor"] == "ga":
             S.r1_genetic(ev, lex, rng)
@@ -156,9 +171,14 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
             counter["challenger"] += meter.used + rep_meter.used
             log.update({"probe_evals": meter.used + rep_meter.used, "categories_seen": len(ch.categories),
                         "added_counterexamples": new_cases, "retired": sorted(retired)})
+        if trace:
+            log["program"] = copy.deepcopy(best)
+            log["cpu_s"] = round(time.process_time() - t0, 4)
         rounds_log.append(log)
-    dev_feats = [dsl.featurize(c, task, lex) for c in dev_cases]
-    suite_feats = [dsl.featurize(c, task, lex) for _, c in suite]
+        if on_round is not None and r < rounds - 1 and on_round(r, best, best_rep, lex):
+            break                                   # staged stopping (v3): later rounds are a pure suffix
+    dev_feats = [mm.featurize(c, task, lex) for c in dev_cases]
+    suite_feats = [mm.featurize(c, task, lex) for _, c in suite]
     if mech["selection"] == "robust" and archive:
         seen, cands = set(), []
         for fit, rep, p in sorted(archive, key=lambda a: a[0], reverse=True):
@@ -180,7 +200,8 @@ def research(task_name: str, mech: dict | None = None, seed: int = 0, budget_eva
         by_op.setdefault(op, []).append(predict(best, best_rep, f, task) == f.gold_idx)
     return {"task": task_name, "seed": seed, "mechanism": mech, "program": best, "rep": best_rep,
             "lexicon": dict(lex.groups), "mined": dict(lex.mined_terms),
-            "train_acc": round(_acc(best, best_rep, [dsl.featurize(c, task, lex) for c in train_cases], task), 4),
+            "train_acc": round(_acc(best, best_rep, (pool_feats[:len(train_cases)] if eff["reuse_pool_features"] and pool_feats
+                                                     else [mm.featurize(c, task, lex) for c in train_cases]), task), 4),
             "dev_acc": round(_acc(best, best_rep, dev_feats, task), 4),
             "dev_suite_acc": round(_acc(best, best_rep, suite_feats, task), 4),
             "dev_suite_by_op": {k: round(sum(v) / len(v), 3) for k, v in sorted(by_op.items())},

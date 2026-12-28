@@ -64,6 +64,12 @@ class Scenario:
     def to_json(self) -> dict:
         return asdict(self)
 
+    def clone(self) -> Scenario:
+        """Same as Scenario.from_json(self.to_json()), without the generic deep copy (v3 efficiency)."""
+        return Scenario(list(self.events), self.lang, list(self.tpl), list(self.values), self.d0, list(self.dstyle),
+                        list(self.mstyle), list(self.conn), self.case, self.pool,
+                        copy.deepcopy(self.meta) if self.meta else {})
+
     @classmethod
     def from_json(cls, d: dict) -> Scenario:
         return cls(**copy.deepcopy(d))
