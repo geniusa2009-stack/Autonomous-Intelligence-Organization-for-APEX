@@ -1,0 +1,165 @@
+{
+ "schema": "autolab-v4-reproducibility",
+ "base_commit": "e4bcb60",
+ "command": ".venv/bin/apex-one lab autolab-v4-experiments --out docs/autolab",
+ "quick_command": ".venv/bin/apex-one lab autolab-v4-experiments --out <dir> --quick (about 70 s; smaller caps and spaces; not the reported numbers)",
+ "fresh_v4_sha256": "5af1fa40bf205f189a1c9f8082d442407a60808875872a0953622ec1eb4c6aeb",
+ "fresh_v4_build": "scripts/autolab_build_fresh_v4.py build(n_cycle=400, n_pairs=300, seed=20290101); tests/test_autolab_v4.py rebuilds it and checks the pin",
+ "seeds": {
+  "E26_E24_E27": [
+   0,
+   1,
+   2
+  ],
+  "E25_policy_search": [
+   0,
+   1
+  ],
+  "library": "seed 0 per family"
+ },
+ "cpu_caps_s": {
+  "E21_budget": 3.0,
+  "family_learning": 1.0,
+  "E26_validation": 1.5,
+  "E24_caps": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "E27_slice": 0.5
+ },
+ "cpu_cap_mechanism": "budget.Clock: one counter shared by the evaluator and the challenger meter; BudgetExhausted at the first charge past the cap; the stop point (count of charged evaluations) is recorded",
+ "exact_replay": {
+  "method": "re-run with Clock(stop_at=<recorded stop point>) instead of a CPU cap: the run stops at the same evaluation, independent of machine speed",
+  "E21_replays": [
+   {
+    "config": "standard_evolution_ga",
+    "task": "deadline",
+    "stop_point": 1200600,
+    "identical_program": true,
+    "identical_dev": true
+   },
+   {
+    "config": "cegis",
+    "task": "deadline",
+    "stop_point": 1021687,
+    "identical_program": true,
+    "identical_dev": true
+   },
+   {
+    "config": "fixed_adversarial",
+    "task": "deadline",
+    "stop_point": 841246,
+    "identical_program": true,
+    "identical_dev": true
+   },
+   {
+    "config": "v2_coevolution",
+    "task": "deadline",
+    "stop_point": 700850,
+    "identical_program": true,
+    "identical_dev": true
+   },
+   {
+    "config": "v2_coevolution_efficient",
+    "task": "deadline",
+    "stop_point": 752008,
+    "identical_program": true,
+    "identical_dev": true
+   },
+   {
+    "config": "conditioned_coevolution_efficient",
+    "task": "deadline",
+    "stop_point": 898926,
+    "identical_program": true,
+    "identical_dev": true
+   }
+  ],
+  "all_identical": true
+ },
+ "v3_outputs_unchanged": {
+  "check": "coevo.research fingerprints (sha256 of all fields but cpu_s) for 4 task/config pairs x 4 efficiency settings, recorded before any v4 change and re-checked on the final code; default arguments add no new output keys (tests/test_autolab_v4.py)",
+  "runs": 16,
+  "all_identical": true
+ },
+ "run_to_run_variation": {
+  "cause": "CPU-capped runs stop at a machine- and load-dependent evaluation, so two runs of identical code can return different programs. Only stop_at replays are exact.",
+  "two_full_runs_compared": "the first full run (before the E21 timing, E22 and E24 changes) and the reported run; library and E25 code were identical in both",
+  "library_programs_identical_per_family": {
+   "deadline": true,
+   "decision": true,
+   "fee": true,
+   "deposit": true,
+   "start": false,
+   "interview": true
+  },
+  "capabilities_identical": "20 of 30",
+  "E25_selected_policy": {
+   "first_run": {
+    "sources": "none",
+    "use": "seed",
+    "select": "train",
+    "hedge": 0.0
+   },
+   "reported_run": {
+    "sources": "nearest3",
+    "use": "seed",
+    "select": "general07",
+    "hedge": 0.0
+   },
+   "note": "in the first run every transfer policy had a negative-transfer rate of at least 0.083, so the objective selected no transfer; the policy choice is not stable under timing noise"
+  },
+  "E21_best_research_config": {
+   "first_run": "fixed_adversarial",
+   "reported_run": "fixed_adversarial"
+  },
+  "E21_simple_heuristic_best_on_unseen": {
+   "first_run": true,
+   "reported_run": true
+  }
+ },
+ "compute": {
+  "wall_s": 1555.9,
+  "cpu_s": 1552.3,
+  "peak_rss_mb": 289.9
+ },
+ "resources_by_experiment": {
+  "E21": {
+   "cpu_s": 462.64,
+   "peak_rss_mb": 102.7
+  },
+  "setup": {
+   "cpu_s": 2.79,
+   "peak_rss_mb": 136.8
+  },
+  "E22": {
+   "cpu_s": 392.63,
+   "peak_rss_mb": 177.6
+  },
+  "library": {
+   "cpu_s": 6.98,
+   "peak_rss_mb": 187.7
+  },
+  "E25": {
+   "cpu_s": 148.93,
+   "peak_rss_mb": 212.1
+  },
+  "E24": {
+   "cpu_s": 90.48,
+   "peak_rss_mb": 237.1
+  },
+  "E26": {
+   "cpu_s": 295.59,
+   "peak_rss_mb": 259.7
+  },
+  "E27": {
+   "cpu_s": 151.81,
+   "peak_rss_mb": 289.9
+  }
+ },
+ "zero_tokens": "no hosted or local model inference, no model-generated code, no model training",
+ "production_changes": "none: tasks.candidates gained a 'year' kind used only by the lab; production extraction rules and research.authority.detect_cycle_year are unchanged"
+}

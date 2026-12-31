@@ -1,0 +1,58 @@
+{
+ "command": "apex-one lab autolab-lockstep --cycles 12 --budget 300 --n-train 600 --n-dev 300",
+ "before_fix": {
+  "equivalent": false,
+  "first_divergent_step": 18014,
+  "cycle": 6,
+  "phase": "r1",
+  "state_diff": [
+   "state.cegis.cur.abstain[1]: MINED_POS_decision_1 != MINED_POS_decision_2",
+   "state.cegis.cur_fit[0]: 1388 != 1486",
+   "state.cegis.edit_log[7][2]: False != True",
+   "state.cegis.gains: length 0 != 1",
+   "state.cegis.queue: length 142 != 0",
+   "state.ev.archive: length 3 != 4",
+   "state.ev.best[0]: 1388 != 1486",
+   "state.ev.best_prog.abstain[1]: MINED_POS_decision_1 != MINED_POS_decision_2"
+  ]
+ },
+ "after_fix": {
+  "equivalent": true,
+  "steps_compared": 31066,
+  "cycles": 9,
+  "cpu_fast_s": 30.45,
+  "cpu_rebuild_s": 846.37,
+  "note": "no objective left",
+  "library_fingerprint": "f0999547f0863640",
+  "wall_s": 886.7
+ },
+ "runs_12_cycles": {
+  "pre_refactor_reconstructed": {
+   "summary": "{'interrupted': False, 'steps': 29135, 'cycles': 8} 411.5 409.5",
+   "programs": [
+    "1 deadline REJECTED 0.385 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_bound\", \"FROM\"], [\"drop_prev\", \"DEPOSIT\"]], \"select\": [\"nearest\", \"$TARGET\"], \"abstain\": [\"require\", \"$TARGET\"]}",
+    "2 deadline REJECTED 0.3425 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_bound\", \"FROM\"], [\"keep_bound\", \"MINED_POS_deadline_1\"], [\"drop_prev\", \"DEPOSIT\"]], \"select\": [\"first\"], \"abstain\": [\"require\", \"MINED_POS_deadline_1\"]}",
+    "3 deadline REJECTED 0.365 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_bound\", \"FROM\"], [\"keep_bound\", \"MINED_POS_deadline_1\"], [\"drop_prev\", \"DEPOSIT\"]], \"select\": [\"min\"], \"abstain\": [\"require\", \"MINED_POS_deadline_1\"]}",
+    "4 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [], \"select\": [\"nearest\", \"MINED_POS_decision_1\"], \"abstain\": [\"never\"]}",
+    "5 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"nearest\", \"filters\": [[\"keep_prev\", \"MINED_POS_decision_2\"]], \"select\": [\"first\"], \"abstain\": [\"require\", \"MINED_POS_decision_2\"]}",
+    "6 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"keep_bound\", \"MINED_POS_decision_2\"]], \"select\": [\"first\"], \"abstain\": [\"require\", \"MINED_POS_decision_2\"]}",
+    "7 fee REJECTED 0.9975 {\"veto\": \"off\", \"pick\": \"min\", \"range\": false, \"require\": false, \"kind\": false, \"atoms\": 0}",
+    "8 fee VERIFIED_CANDIDATE 1.0 {\"seg\": \"none\", \"bind\": \"nearest\", \"filters\": [[\"drop_prev\", \"STEM_DEPOSIT\"], [\"drop_bound\", \"STEM_DEPOSIT\"]], \"select\": [\"first\"], \"abstain\": [\"never\"]}"
+   ]
+  },
+  "current_after_fix": {
+   "summary": "{'interrupted': False, 'steps': 31048, 'cycles': 9} 47.9 46.0",
+   "programs": [
+    "1 deadline REJECTED 0.385 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_bound\", \"FROM\"], [\"drop_prev\", \"DEPOSIT\"]], \"select\": [\"nearest\", \"$TARGET\"], \"abstain\": [\"require\", \"$TARGET\"]}",
+    "2 deadline REJECTED 0.3425 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_bound\", \"FROM\"], [\"keep_bound\", \"MINED_POS_deadline_1\"], [\"drop_prev\", \"DEPOSIT\"]], \"select\": [\"first\"], \"abstain\": [\"require\", \"MINED_POS_deadline_1\"]}",
+    "3 deadline REJECTED 0.3425 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"keep_bound\", \"MINED_POS_deadline_1\"], [\"drop_prev\", \"DEPOSIT\"], [\"keep_prev\", \"MINED_POS_deadline_1\"]], \"select\": [\"last\"], \"abstain\": [\"require\", \"MINED_POS_deadline_1\"]}",
+    "4 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_prev\", \"MINED_POS_deadline_1\"]], \"select\": [\"nearest\", \"MINED_POS_decision_2\"], \"abstain\": [\"require\", \"MINED_POS_decision_2\"]}",
+    "5 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_prev\", \"STEM_MINED_POS_deadline_3\"]], \"select\": [\"nearest\", \"MINED_POS_decision_2\"], \"abstain\": [\"require\", \"MINED_POS_decision_2\"]}",
+    "6 decision REJECTED 0.5825 {\"seg\": \"none\", \"bind\": \"preceding\", \"filters\": [[\"drop_prev\", \"STEM_MINED_POS_deadline_3\"]], \"select\": [\"nearest\", \"MINED_POS_decision_3\"], \"abstain\": [\"require\", \"MINED_POS_decision_3\"]}",
+    "7 fee REJECTED 0.9975 {\"veto\": \"off\", \"pick\": \"min\", \"range\": false, \"require\": false, \"kind\": false, \"atoms\": 0}",
+    "8 fee REJECTED 1.0 {\"seg\": \"none\", \"bind\": \"nearest\", \"filters\": [[\"drop_bound\", \"STEM_DEPOSIT\"], [\"drop_bound\", \"TO\"]], \"select\": [\"first\"], \"abstain\": [\"never\"]}",
+    "9 fee REJECTED 0.9325 {\"seg\": \"none\", \"bind\": \"nearest\", \"filters\": [[\"drop_prev\", \"MINED_NEG_fee_4\"]], \"select\": [\"first\"], \"abstain\": [\"never\"]}"
+   ]
+  }
+ }
+}

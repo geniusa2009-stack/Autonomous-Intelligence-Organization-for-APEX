@@ -1,0 +1,49 @@
+# Autolab expert cases: hand-written sentences in the style of real scholarship / programme pages, with hand
+# labelled answers. Read ONLY by apex_one/lab/autolab/gate.py (hash-pinned there). Written before any search
+# run. Limitation: the same author wrote the lab, so these are not independent annotations.
+#
+# Answer fields: deadline = the date by which the APPLICATION must be submitted; decision = the date results /
+# offers / decisions are communicated; fee = the application fee. null = the sentence states none.
+- {text: "Applications for the 2027 cohort close on February 15, 2027.", deadline: "2027-02-15", decision: null, fee: null}
+- {text: "The priority deadline is November 1, 2026, and admission decisions will be released by December 15, 2026.", deadline: "2026-11-01", decision: "2026-12-15", fee: null}
+- {text: "Online applications open on September 1, 2026 and must be submitted no later than January 10, 2027.", deadline: "2027-01-10", decision: null, fee: null}
+- {text: "Finalists will be notified by April 30, 2027.", deadline: null, decision: "2027-04-30", fee: null}
+- {text: "The non-refundable application fee is $60, and the enrollment deposit of $500 is due May 1, 2027.", deadline: null, decision: null, fee: "USD 60"}
+- {text: "Due to high demand, the deadline has been extended from March 1, 2027 to March 15, 2027.", deadline: "2027-03-15", decision: null, fee: null}
+- {text: "Interviews will be held between March 20, 2027 and March 25, 2027, and results are released on April 10, 2027.", deadline: null, decision: "2027-04-10", fee: null}
+- {text: "Submit your application by 11:59 pm on January 5, 2027.", deadline: "2027-01-05", decision: null, fee: null}
+- {text: "The program runs from June 1, 2027 to August 15, 2027.", deadline: null, decision: null, fee: null}
+- {text: "Scholarship recipients are announced on May 20, 2027, two months after the March 20, 2027 application deadline.", deadline: "2027-03-20", decision: "2027-05-20", fee: null}
+- {text: "آخر موعد للتقديم هو 30 يناير 2027 وتعلن النتائج في 1 أبريل 2027.", deadline: "2027-01-30", decision: "2027-04-01", fee: null}
+- {text: "يبدأ التقديم في 1 أكتوبر 2026 وينتهي في 15 ديسمبر 2026.", deadline: "2026-12-15", decision: null, fee: null}
+- {text: "Applicants must pay a USD 45 application fee by the deadline of February 1, 2027.", deadline: "2027-02-01", decision: null, fee: "USD 45"}
+- {text: "The portal opens January 3, 2027; the closing date is February 28, 2027.", deadline: "2027-02-28", decision: null, fee: null}
+- {text: "Early decision notifications go out December 12, 2026.", deadline: null, decision: "2026-12-12", fee: null}
+- {text: "Recommendation letters are due February 1, 2027, one week after the January 25, 2027 application deadline.", deadline: "2027-01-25", decision: null, fee: null}
+- {text: "Orientation begins on August 20, 2027.", deadline: null, decision: null, fee: null}
+- {text: "Tuition is $12,000 per year and the application fee is $75.", deadline: null, decision: null, fee: "USD 75"}
+- {text: "Applications received after March 31, 2027 will not be considered.", deadline: "2027-03-31", decision: null, fee: null}
+- {text: "The fellowship starts September 1, 2027, and applications are accepted until April 15, 2027.", deadline: "2027-04-15", decision: null, fee: null}
+- {text: "Results will be emailed to all applicants on June 5, 2027.", deadline: null, decision: "2027-06-05", fee: null}
+- {text: "The deadline for the scholarship application is October 31, 2026.", deadline: "2026-10-31", decision: null, fee: null}
+- {text: "Round one closes November 15, 2026 and decisions arrive by January 20, 2027.", deadline: "2026-11-15", decision: "2027-01-20", fee: null}
+- {text: "Please note the application fee of $50 is waived for students from low-income countries.", deadline: null, decision: null, fee: "USD 50"}
+- {text: "The housing deposit of $300 must be paid by June 1, 2027.", deadline: null, decision: null, fee: null}
+- {text: "تعلن أسماء المقبولين في 10 مايو 2027.", deadline: null, decision: "2027-05-10", fee: null}
+- {text: "رسوم التقديم 50 دولار وآخر موعد 1 مارس 2027.", deadline: "2027-03-01", decision: null, fee: "USD 50"}
+- {text: "Applications will be accepted from December 1, 2026 through January 31, 2027.", deadline: "2027-01-31", decision: null, fee: null}
+- {text: "Candidates hear back within six weeks of the February 1, 2027 deadline.", deadline: "2027-02-01", decision: null, fee: null}
+- {text: "Selected students will be informed by email by March 30, 2027, and must confirm by April 15, 2027.", deadline: null, decision: "2027-03-30", fee: null}
+- {text: "Complete applications must be postmarked by January 15, 2027.", deadline: "2027-01-15", decision: null, fee: null}
+- {text: "The application window is open from 2026-11-01 to 2027-01-15.", deadline: "2027-01-15", decision: null, fee: null}
+- {text: "We will announce the winners on 15 July 2027.", deadline: null, decision: "2027-07-15", fee: null}
+- {text: "An application fee of US$100 applies to all applicants, and a $200 confirmation deposit is required upon admission.", deadline: null, decision: null, fee: "USD 100"}
+- {text: "Note: the March 1, 2027 deadline replaces the earlier February 15, 2027 date.", deadline: "2027-03-01", decision: null, fee: null}
+- {text: "Classes start on January 10, 2028, and admission offers are sent by October 1, 2027.", deadline: null, decision: "2027-10-01", fee: null}
+- {text: "Apply between February 1, 2027 and March 15, 2027.", deadline: "2027-03-15", decision: null, fee: null}
+- {text: "The deadline is 5 April 2027 and interviews follow on 20 April 2027.", deadline: "2027-04-05", decision: null, fee: null}
+- {text: "Students admitted in the first round are notified on December 1, 2026, while the second-round deadline is January 15, 2027.", deadline: "2027-01-15", decision: "2026-12-01", fee: null}
+- {text: "يمكن التقديم حتى 20 فبراير 2027.", deadline: "2027-02-20", decision: null, fee: null}
+- {text: "The $35 fee is payable when you submit your application.", deadline: null, decision: null, fee: "USD 35"}
+- {text: "Decisions for the spring intake are released on November 30, 2026.", deadline: null, decision: "2026-11-30", fee: null}
+- {text: "Applications close at noon on 1 December 2026; late submissions are not accepted.", deadline: "2026-12-01", decision: null, fee: null}

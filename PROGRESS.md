@@ -336,7 +336,7 @@ Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed,
 
 ---
 
-## Session 20: intelligent composition engine (2026-12-27)
+## Session 20 (local Mac): intelligent composition engine (2026-12-27)
 
 | Item | Status | Evidence |
 |---|---|---|
@@ -344,10 +344,10 @@ Test status: editorial tests (`tests/test_editorial*.py`): 573 passed, 0 failed,
 | Culver, AFS, Exeter on Letter and A4 | COMPLETE, 0 editorial QA findings | `scripts/composition_validate.py`; same words as the manual pages (independent word count) |
 | Completeness, integrity, balance, bounded repair | ADDED (REPORT_ONLY) | 18 rendered negative controls (`tests/test_composition_controls.py`), stress tests on both papers |
 | Held-out comparison | engine 10/10 right on the first pass, fixed layout 6/10 | `scripts/composition_benchmark.py holdout` |
-| Learning | NO MEASURED BENEFIT, rejected by its gate, inactive | KNOWN_ISSUES #50 |
+| Learning | NO MEASURED BENEFIT, rejected by its gate, inactive | KNOWN_ISSUES #60 |
 | Transparent text in new documents | FIXED | an inline `color:transparent` hid text once its class lost the gradient (`pdf_safe.py`) |
 | References | UNCHANGED | files equal; 14 reference compiles byte-identical to 137c3d5; their pixel tests pass |
-| Known remainder | OPEN | KNOWN_ISSUES #49 (hand-made blocks too tall for Letter), #51 (balance is not a design judgement) |
+| Known remainder | OPEN | KNOWN_ISSUES #59 (hand-made blocks too tall for Letter), #61 (balance is not a design judgement) |
 
 Test status: every test file, run in parts because of the machine's memory: 939 passed, 3 failed, 1 skipped of 943 collected (2 server-reliability tests that need more free memory and also fail on 137c3d5, and the stale test-count check; not green).
 
@@ -362,3 +362,93 @@ Test status: every test file, run in parts because of the machine's memory: 939 
 | STAR on Letter | still UNRESOLVED | 39 → 41 pages around two worksheets taller than the page |
 
 Test status: every test file, run in parts: 946 passed, 3 failed, 1 skipped of 950 collected (the same 3 as above; not green).
+
+---
+
+## Session 20: autolab, zero-token limit discovery (2026-12-27, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Measured weakness | CHOSEN | rule extractor takes the first date or amount in multi-value sentences (deadline 0.343, decision 0.583, fee 0.870 on protected) |
+| Limit detection | DONE | plateau, then exact R0 ceiling (deadline 0.800 overall, 0.623 multi-candidate, target 0.95), then switch; a counterfactual shortcut test |
+| Alternative algorithm | FOUND for fee | deposit veto in the cue–candidate graph; gate VERIFIED in 6 runs; not adopted (KNOWN_ISSUES #49) |
+| Deadline / decision | NOT IMPROVED | deadline passes rely on a date-order shortcut (#50); decision limited by unseen cue wording |
+| Reuse and policy learning | MEASURED | exact-check policy: 110.5 → 28.6 evaluations; warm start from other tasks and the learned diagnostic did NOT help |
+| Production code | UNCHANGED | `apex_one/lab/autolab/` only; CLI `apex-one lab autolab-*`; `docs/autolab/` |
+
+Test status: `tests/test_autolab.py` 14 passed. Full suite `python -m pytest` in the cloud container: 802 passed, 20 failed,
+24 skipped of 846 collected (not green). 19 editorial pixel-parity tests fail on this container's Chromium 1243;
+the pinned build is 1255 (KNOWN_ISSUES #26). One was confirmed failing without this session's changes. The 20th
+failure is the stale test-count check (#13). The skips are environment-dependent server tests.
+
+## Session 21: AutoLab v2, weakness discovery, co-evolution, limit crossing (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Refactor discrepancy (#51) | ROOT-CAUSED, FIXED | mined-group name rebinding + stale features; fast path = rebuild for 31,066 steps (30.5 s vs 846 s CPU) |
+| Challenger (metamorphic, 13 operators, validity classes, minimisation) | BUILT | evolved policy: 50 genuine weaknesses, 7.8 per 10k evals vs 2.6 for a fixed suite |
+| Co-evolution vs existing AutoLab, equal case-evals | BETTER on fresh | 0.815 vs 0.776 (6 tasks); unseen tasks 0.872 vs 0.811; costs 3.9× the CPU |
+| vs fixed adversarial suite / best deterministic rule | NOT BETTER | 0.816 / 0.822 |
+| Limit-crossing cycle | 2 VERIFIED on fresh | interview 0.753 → 0.915, deposit 0.835 → 0.930 (REJECTED → VERIFIED_V2); deadline UNRESOLVED_PAUSED |
+| Recursive mechanism search, meta-learned prior | NO BENEFIT | #54 |
+| v1 fee proposal (#49) | FAILS fresh validation | gate v2 E13 |
+| Gate v2 (fresh families, permutation twins, confident-error and absent-answer checks) | ADDED | pinned; only `experiments_v2.py` calls it |
+| APEX CV engine | NOT LOCATED | no computer folder connected; no accessible repo; not concluded absent |
+| Production code | UNCHANGED | |
+
+Report: `docs/autolab/AUTOLAB_V2_REPORT.md`. Tests: `tests/test_autolab.py` + `tests/test_autolab_v2.py`, 36 passed.
+Full suite (868 collected, cloud container, not green) has 20 failures:
+- 19 editorial pixel-parity tests (Chromium 1243 here; the pins are 1255, #26);
+- the stale test-count check (#13).
+
+`test_generated_reports_come_from_one_commit_with_the_current_code` failed after `ffda2f1` because the lab files
+were not in `docs/evidence/REPORT_REGENERATION_PENDING.json`. They are now listed there: no report reads them,
+and `apex-one reports` was not run.
+
+## Session 22: AutoLab v3, research efficiency and learning when not to evolve (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Why co-evolution cost 3.9× CPU | ROOT-CAUSED | challenger case-eval 714–823 µs vs inventor 6–10 µs; 66% of renders, 49% of featurisations, 75% of pool featurisations repeated |
+| Memoisation + pool-feature reuse | BUILT, VERIFIED | identical outputs in 120/120 runs; full co-evolution run CPU −40–48% |
+| Equal-CPU comparison (8 configs × 6 tasks × 3 seeds, gate v3) | DONE | fixed adversarial best research config (0.798, fewest material weaknesses); simple heuristic best on unseen tasks (0.823) |
+| Synthesised "when not to evolve" policy | PARTIAL | keep-heuristic decisions 8/8 right; evolve decisions 1/10 clearly paid; fewer weaknesses than its engine, not better than fixed adversarial |
+| v2 meta-learning failure | ROOT-CAUSED | zero fresh spread on 2 of 3 meta-train tasks; visible score anti-correlated on fee |
+| Structure-conditioned learning from failure | NO TRANSFER | beats v2-style prior, loses to a random challenger on unseen tasks; no new recursive layer |
+| Gate v3 (no new material weakness, beats-simple-heuristic) + access audit | BUILT | 86 accesses + 58 duplicates served from record; v1 had 9 in-loop selection accesses |
+| Real source (CNCF page) | REPORT-ONLY | production parser reads 1 date; year-less rows unread (#55) |
+
+Details: `docs/autolab/AUTOLAB_V3_REPORT.md`, `RESULTS_V3.json`, `REPRODUCIBILITY_V3.json`, `GATE_ACCESS_AUDIT.md`.
+New KNOWN_ISSUES #55, #56; #53 and #54 updated. Production code unchanged; `apex-one reports` not run (new lab files are
+listed in `docs/evidence/REPORT_REGENERATION_PENDING.json`).
+
+## Session 23: AutoLab v4, capability ceiling, new APEX families and cross-domain transfer (2026-12-28, cloud container)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Exact CPU cap (V3 imbalance) | FIXED, VERIFIED | `budget.Clock`; search phases ≤ budget (max 0.085 s under), GA mean 2.96 s (v3 5.09 s); stop-point replays 6/6 identical; V3 outputs unchanged (16/16 fingerprints) |
+| V3 conclusions under the exact cap | CONFIRMED | fixed adversarial best research config (0.804); simple heuristic best on unseen tasks (0.823) |
+| Capability ceiling (7 families, competing hypotheses) | ROOT-CAUSED | not search (4× CPU and exhaustive search give no fresh gain); training signal under-determines (12–1694 tied programs); cue knowledge and candidate representation bind on fresh wording (#58) |
+| New genuine families: cycle_year (production `detect_cycle_year`), fee_conflict (ContradictionHunter VALUE_CONFLICT) | BUILT | gate v4 with its own pinned fresh file; production cycle_year 0.3375 fresh (#57) |
+| Transfer: less CPU than scratch on an unfamiliar family | YES, VISIBLE ONLY | 78% (cycle_year) and 87% (fee_conflict) less CPU to reach the scratch result |
+| Transfer at equal CPU on fresh data | NOT ESTABLISHED | best policy +0.0175 vs independent (n = 6); direct reuse −0.138; no VERIFIED/USEFUL verdict on held-out families |
+| Self-improving transfer policy | NO GAIN | selected policy equals the best fixed one; choice flipped between two runs under timing noise |
+| Autonomous curriculum | NO GAIN | fresh 0.709 vs fixed order 0.709 vs independent 0.713; random 0.581 (coverage) |
+| Capability records | BUILT | 30: 10 general principles, 3 family-specific, 17 shortcuts (refused outside origin) |
+| Downstream product improvement | NONE | CNCF real-source probe: every program and the incumbent answer None |
+
+Details: `docs/autolab/AUTOLAB_V4_REPORT.md`, `RESULTS_V4.json`, `REPRODUCIBILITY_V4.json`, `GATE_ACCESS_AUDIT.md`.
+New KNOWN_ISSUES #57 and #58; #56 resolved; #54 updated. Production code unchanged (the lab's candidate generator
+gained a lab-only "year" kind); `apex-one reports` not run (new lab files are listed in
+`docs/evidence/REPORT_REGENERATION_PENDING.json`).
+
+---
+
+## Session 24: composition engine and AutoLab merged (2026-12-31, local Mac)
+
+| Item | Status | Evidence |
+|---|---|---|
+| `claude/intelligent-composition-engine` + `claude/charming-archimedes-2guzc9` | MERGED on `claude/merge-composition-autolab` (local) | engine, QA and lab files byte-identical to their own branch |
+| Issue numbers used twice | RENUMBERED | AutoLab keeps #49 to #58 (its code cites them); the composition issues #49, #50, #51 are now #59, #60, #61 |
+
+Test status: `python -m pytest`, one process per file → 1013 passed, 3 failed, 1 skipped of 1017 collected (2 server-reliability tests that need more free memory, and the test-count check; not green).

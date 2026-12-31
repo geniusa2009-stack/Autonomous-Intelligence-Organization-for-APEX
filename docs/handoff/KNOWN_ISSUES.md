@@ -324,20 +324,132 @@ height, so the page overflows and `page_integrity` reports it). In every documen
 - A cut of 2 px or less is tolerated.
 - AFS page 5 had been squeezed by 14 px without losing text. Its candidate was re-spaced to fit.
 
-## 49. Hand-made blocks can be too tall for Letter
+## 49. Autolab: the fee extractor improvement is a proposal, not adopted
+**Evidence:** `docs/autolab/AUTOLAB_REPORT.md` §4. Six R1 programs (a deposit veto bound in the cue–candidate graph)
+passed the protected gate: protected 0.9475–1.000 vs the incumbent's 0.870, expert 0.977–1.000 vs 0.930, zero
+confident wrong answers.
+**Status:** open, human decision. Adopting it means changing `apex_one/research/evidence/extractor.py` (production)
+through normal review, with tests on real evidence packs. The lab never changes production.
+**Update (Session 21): fails independent validation.** All six programs are REJECTED by gate v2 on fresh wording
+(`docs/autolab/AUTOLAB_V2_REPORT.md` §7, E13). The best gains +0.10 accuracy but answers a fee in 25% of
+target-absent cases, and flips under clause reordering 11.7% of the time. It never abstains, which was safe on v1
+data only. Do not adopt as is.
+
+## 50. Autolab gate has no value-order shortcut check
+**Evidence:** both deadline programs that passed the gate select the earliest date. On counterfactual cases they
+lose 0.18–0.20 (`limits.shortcut_reliance`).
+**Status:** open, human decision. Proposal: add a counterfactual rule to `apex_one/lab/autolab/gate.py` (gate rules
+stay outside autonomous modification). Until then, treat deadline gate passes as untrustworthy.
+**Update (Session 21):** gate v2 (`apex_one/lab/autolab/gate_v2.py`, fresh families) adds value-permutation and
+clause-order twin checks, both drop and two-sided flip rate, plus target-absent false-positive checks. Gate v1 is
+unchanged.
+
+## 51. Autolab research-cycle verdict depends on the search path
+**Evidence:** an earlier, uncommitted runner build verified the fee augmented cycle; the shipped build (same design,
+43 s instead of 643 s) rejects it (protected 0.897, below the +0.05 margin). The committed build is deterministic,
+and an interrupted-and-resumed run matches an uninterrupted one (`tests/test_autolab.py`).
+**Status:** open. Not claimed as a result; see AUTOLAB_REPORT.md §4 (E6) and §7.
+**Root cause (Session 21):** cue mining reused group names (`MINED_POS_<task>_<round>`), so a later mined group
+silently rebound an earlier name. The cases' `present` flags only ever grew. The pre-refactor runner re-featurised
+every step and therefore followed the rebinding; the refactored runner reused cached features and kept stale
+flags. The two diverged at cycle 3. **Fixed:** names are never rebound (`diagnostics.mine_groups`), and
+re-featurising removes stale presence (`dsl.add_group`). After the fix, the fast path and a rebuild-after-every-step
+runner are identical for 31,066 steps over 9 full-size cycles (CPU 30.5 s vs 846 s;
+`docs/autolab/REPRODUCIBILITY_V2.json`). The earlier VERIFIED fee cycle came from the rebinding path and is not
+reproduced: the fixed build's fee cycle reaches protected 1.000 but is REJECTED (expert wrong rate 0.047 >
+incumbent 0.023). The fee proposal in #49 is unaffected: those programs were each judged by the gate on their own.
+
+## 52. Production extractor misses all fresh deadline and decision wording (synthetic)
+**Evidence:** gate v2 fresh families (`AUTOLAB_V2_REPORT.md` §7). The extractor recognises 0 of 262 deadline
+phrasings ("the cut-off for applying is …", "entries will be accepted through …") and 0 of 114 decision
+phrasings. No AutoLab program does better, because cue words are learned from training wording only.
+**Status:** open. Synthetic wording, not real documents. Fixing it needs new cue knowledge from a person or from
+real evidence packs. Any extractor change goes through normal review.
+
+## 53. AutoLab limit cycle accepts visible gains that introduce new weaknesses
+**Evidence:** E12 fee: the accepted intervention (`select min`, never abstain) left six genuine challenger
+categories, and gate v2 rejected it (shuffle flip 0.20, absent FP 0.60).
+**Status:** open. Proposed rule: accept only if re-detection finds no new genuine category. It was found with the
+fresh gate, so validate it on a new fresh family (a gate v3) before relying on it.
+**Update (Session 22):** gate v3 adds the rule as a gate check (no new material weakness on eight frozen
+relations). In AutoLab the matching rule is the policy's value check: it kept the heuristic 8 times, and all 8 were
+right by gate v3's criteria. Its decisions to evolve were mostly wrong (1 of 10 clearly paid), because visible data
+understates fresh weaknesses (`AUTOLAB_V3_REPORT.md` §5).
+
+## 54. AutoLab recursive mechanism search did not transfer
+**Evidence:** E11. The meta-selected mechanism equals fixed evolution on unseen tasks (0.811) and is below adaptive
+co-evolution (0.872). The meta-learned operator prior also hid order weaknesses on unseen tasks (E10).
+**Status:** open, research. Likely cause: the meta-training tasks are dominated by lexical limits.
+**Update (Session 22): root cause measured.** On v2 fresh data, deadline and decision (meta-train) had zero outcome
+spread, and on fee the visible score was anti-correlated with fresh (ρ = −0.35). The v3 replacement, an operator
+prior keyed by program structure and counting replicated weaknesses only, beat the v2-style prior on unseen tasks
+but lost to a random challenger (1.6 vs 5.0 genuine weaknesses per CPU-second). No further meta layer was added.
+Still open.
+**Update (Session 23):** v4 tested transfer instead of a meta layer. Seeded transfer from the nearest families
+reached the scratch learner's visible result with 78–87% less CPU on two held-out families. At equal CPU on fresh
+data it gained only +0.0175 (n = 6, not established), and direct reuse lost 0.138. The self-selected transfer policy
+equals the best fixed one, and its choice flipped between two runs under CPU-timing noise. Still open.
+
+## 55. Production date parser cannot read the real CNCF LFX timeline (year-less dates)
+**Evidence:** AutoLab v3 real-source probe (`AUTOLAB_V3_REPORT.md` §1). On the official term page
+(`artifacts/real_sources/cncf-lfx-2027-term1/term-2027-01.md`), `find_dates` returns one date (`by January 27, 2027`).
+It returns none of the year-less timeline rows ("Wed, Feb 3 … Tue, Feb 16"). So no extractor program can answer
+deadline, decision or start from that page.
+**Status:** open, production. Labels for the page are not confirmed by a person (the real job is AWAITING_HUMAN).
+A fix (inferring the year from the term heading) is an extractor change for normal review; AutoLab must not make it.
+
+## 56. AutoLab equal-CPU budgets are approximate; GA overran
+**Evidence:** E18. The affine cost model under-predicts the genetic algorithm (mean 5.09 s against a 3.0 s budget,
+12 of 18 runs over 3.3 s). The adaptive policy's probes overran by up to 1.0 s.
+**Status:** open, research. GA still came last, so no conclusion changes. Fix the model (non-linear GA cost) before
+any further equal-CPU claim.
+**Update (Session 23): resolved.** Root cause measured: GA µs/eval falls with budget (fee: 16.7 → 1.5 µs from 18k
+to 360k evaluations), so the affine extrapolation overshot. The model was replaced by a hard cap: `budget.Clock`,
+one counter shared by the evaluator and the challenger meter. Under it, every search phase ended within budget
+(max 0.085 s under 3.0 s). Total CPU including post-search scoring was at most 0.315 s over, and the GA mean was
+2.96 s (v3: 5.09 s). Capped runs replay exactly from the recorded stop point (6/6). V3's conclusions hold under the
+cap (`AUTOLAB_V4_REPORT.md` §2). Residual: capped runs vary between runs with machine load; only stop-point replays
+are exact.
+
+## 57. Production cycle-year detection reads ranges and some wording wrongly (synthetic)
+**Evidence:** AutoLab v4 cycle_year family (`AUTOLAB_V4_REPORT.md` §4). `research.authority.detect_cycle_year`
+always takes the second year of a range:
+- for "academic year 2026/2027" APEX means 2026;
+- for "application cycle 2026/2027" it means 2027.
+
+It scores 0.37 on visible dev wording and 0.3375 on pinned fresh wording. On the repository fixtures it misses the
+blog roundup (label 2027, answer None). It feeds `Source.cycle_year`, Verifier freshness and STALE_CYCLE.
+**Status:** open, production. Synthetic wording; labels follow the convention above, which a person should confirm.
+AutoLab's learned programs are worse on fresh wording (≤ 0.2575) and must not replace it. A fix is an extractor change
+for normal review.
+
+## 58. AutoLab ceiling is information, not search (R1 word ties, under-determined training signal)
+**Evidence:** E22 (`AUTOLAB_V4_REPORT.md` §3).
+- 4× CPU changed nothing in 7/7 families.
+- The exhaustive best-training program was no better on fresh data in any family, and worse on fee (0.89 vs
+  0.978).
+- 12–1694 programs per family tie on training data, with dev spreads up to 0.21.
+- R1 binds whole words, so "2024/2025" ties two candidates (26% of cycle_year dev cases).
+- 37 of 400 fresh cycle answers are not candidates (short ranges such as "2026/27").
+
+**Status:** open, research. More search or meta-layers will not help. What would: person-confirmed cue knowledge,
+labelled real evidence, a sub-word candidate representation for ranges, and a selection rule among
+training-equivalent programs that is validated on fresh data.
+
+## 59. Hand-made blocks can be too tall for Letter
 **Evidence:** the STAR guide recomposed on Letter: two worksheets need 898 and 912 px, the page body has 853 px.
 **Current behavior:** the composition engine reports both blocks and returns `UNRESOLVED`; it never cuts or shrinks them. On A4 they fit. The same
 content also sets 12.5 px text itself, which QA reports as critical; author-made blocks are kept as they are.
 **Workaround:** use A4, or have the author divide the block. The approved STAR guide is not affected.
 **Status:** by design.
 
-## 50. Learning brings no measured benefit
+## 60. Learning brings no measured benefit
 **Evidence:** `scripts/composition_benchmark.py holdout`: the learned state chose the same components as the rules in 10 of 10 held-out documents.
 **Current behavior:** the gate rejects it; no learned state is active.
 **Expected behavior:** real use and human feedback may supply cases the rules decide badly. There is no such evidence yet.
 **Status:** open (needs human feedback; none is recorded).
 
-## 51. The balance score is a defect detector, not a judgement of design
+## 61. The balance score is a defect detector, not a judgement of design
 **Evidence:** until engine 1.1.0 an AFS page only 49% full scored 100. Emptiness now lowers the score, but a full page is not thereby a good one.
 **Current behavior:** report only.
 **Status:** open; a person has to judge the pages.
